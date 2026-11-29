@@ -154,5 +154,14 @@ module.exports = [
     badges: [{ t: 'Closes in fiscal 2028', icon: 'clock' }, { t: 'Needs regulator approval', icon: 'gavel' }] },
   { slug: 'whatsapp-scams-police-warning-november-2026', cat: 'scams-safety', bg: 'citynight', kicker: 'POLICE WARNING', h: ['5 WhatsApp scams', 'right now'], hs: 72, sub: 'One message from a friend, and your account is gone. Here is the 10-minute fix', logos: ['whatsapp', 'whatsapp'],
     screen: { type: 'notif', date: 'WhatsApp', items: [{ logo: 'whatsapp', app: 'Sarah', title: 'Please vote for my niece Mia', text: 'Just tap and enter the code you get: vote-mia.top' }, { logo: 'whatsapp', app: 'WhatsApp', title: 'Your code: 482-913', text: 'Do not share this code with anyone' }, { logo: 'whatsapp', app: 'Unknown number', title: 'Hi Mum, new phone!', text: 'Can you send money today? It is urgent' }] },
-    badges: [{ t: 'Never share the code', icon: 'x', c: '#dc2626' }, { t: 'Turn on two-step', icon: 'lock' }], sticker: { big: '10 MIN', small: 'TO LOCK IT', bg: '#16a34a' } }
+    badges: [{ t: 'Never share the code', icon: 'x', c: '#dc2626' }, { t: 'Turn on two-step', icon: 'lock' }], sticker: { big: '10 MIN', small: 'TO LOCK IT', bg: '#16a34a' } },
+  { slug: 'chatgpt-custom-gpts-voice-retire-december-11', cat: 'ai', bg: 'nightsky', lay: 'left', kicker: '11 DECEMBER', h: ['Custom GPTs', 'shut down'], hs: 78, sub: 'ChatGPT swaps GPTs for plugins and retires two voice modes the same day', logos: [],
+    screen: { type: 'list', title: 'Moving to a plugin', rows: [{ t: 'Instructions', ok: true }, { t: 'Knowledge files', ok: true }, { t: 'Connected apps', ok: true }, { t: 'Custom actions', ok: false }, { t: 'Chosen model', ok: false }] },
+    badges: [{ t: 'Old chats are kept', icon: 'check' }, { t: 'Voice moves to GPT-Live', icon: 'clock' }] },
+  { slug: 'urban-vpn-extensions-ai-chats-legal-investigation', cat: 'privacy-vpn', bg: 'hacker', lay: 'browser', kicker: 'FREE VPN EXTENSIONS', h: ['Your AI chats,', 'copied'], hs: 70, sub: 'Lawyers probe free VPN add-ons said to copy chats of 8M+ users', logos: ['chrome', 'edge'],
+    screen: { type: 'list', title: 'Urban VPN Proxy', rows: [{ t: 'AI chats sent out', ok: false }, { t: 'Even with VPN off', ok: false }, { t: '8 AI services', ok: false }] },
+    badges: [{ t: 'Check your extensions', icon: 'check' }, { t: 'Allegations, no ruling', icon: 'gavel', c: '#d97706' }] },
+  { slug: 'how-to-stop-spam-calls-android-iphone', cat: 'how-to', bg: 'citynight', lay: 'right', kicker: 'STEP BY STEP', h: ['Stop spam', 'calls today'], hs: 84, sub: 'The exact settings on Pixel, Samsung Galaxy and iPhone', logos: ['android', 'samsung', 'apple'],
+    screen: { type: 'notif', date: 'Incoming call', items: [{ icon: 'warn', c: '#dc2626', app: 'Phone', title: 'Suspected spam caller', text: 'Filtered, no ring' }, { icon: 'warn', c: '#dc2626', app: 'Phone', title: 'Spam call blocked', text: 'Spam filter is on' }, { icon: 'check', c: '#16a34a', app: 'Phone', title: 'Unknown caller silenced', text: 'Sent to voicemail' }] },
+    badges: [{ t: 'Never press a number', icon: 'x', c: '#dc2626' }, { t: 'Report the call', icon: 'check' }] }
 ];
