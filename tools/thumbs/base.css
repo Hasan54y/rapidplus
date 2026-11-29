@@ -1,0 +1,32 @@
+*{box-sizing:border-box;margin:0}
+html,body{width:1200px;height:630px;overflow:hidden;background:#0b0c10;font-family:"Segoe UI",system-ui,sans-serif}
+:root{--glow:255,96,64;--glow2:60,90,170}
+.scene{position:relative;width:1200px;height:630px;overflow:hidden;
+ background:radial-gradient(900px 520px at 72% 18%,rgba(var(--glow),.34),transparent 62%),radial-gradient(700px 480px at 12% 92%,rgba(var(--glow2),.30),transparent 60%),linear-gradient(160deg,#16181f 0%,#0c0d12 60%,#08090c 100%)}
+.grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+.vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%);pointer-events:none}
+.stage{position:absolute;inset:0;perspective:1700px;perspective-origin:50% 45%}
+.win{position:absolute;border-radius:20px;overflow:hidden;background:#f7f7f8;
+ box-shadow:0 0 0 1.5px rgba(255,255,255,.35) inset,0 2px 0 rgba(255,255,255,.55) inset,0 60px 90px -20px rgba(0,0,0,.85),0 30px 50px -10px rgba(0,0,0,.6),-40px 40px 120px rgba(var(--glow),.18)}
+.tabs{height:46px;background:linear-gradient(#dfe1e6,#d3d5db);display:flex;align-items:flex-end;padding:0 14px;gap:10px;border-bottom:1px solid #c2c4cb}
+.dots{display:flex;gap:8px;align-self:center;margin-right:10px}
+.dots i{width:12px;height:12px;border-radius:50%;display:block;box-shadow:inset 0 -1px 1px rgba(0,0,0,.25)}
+.dots i:nth-child(1){background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.tab{height:34px;min-width:190px;background:#fff;border-radius:11px 11px 0 0;padding:0 14px;display:flex;align-items:center;gap:9px;font-size:12.5px;color:#222}
+.tab .fv{width:14px;height:14px;border-radius:4px;background:#ff6b00}
+.bar{height:50px;background:#fff;display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid #e4e5e9}
+.nav{display:flex;gap:16px;color:#6a6d75;font-size:18px}
+.url{flex:1;height:32px;border-radius:16px;background:#eef0f4;display:flex;align-items:center;padding:0 16px;font-size:13.5px;color:#3a3d45;gap:8px;white-space:nowrap;overflow:hidden}
+.url b{font-weight:500;color:#111}
+.content{position:absolute;top:96px;left:0;right:0;bottom:0;background:linear-gradient(#fafafb,#f1f2f5)}
+.glare{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,0) 34%,rgba(255,255,255,0) 70%,rgba(255,255,255,.08) 100%);pointer-events:none}
+.chip{position:absolute;border-radius:18px;color:#fff;font-weight:700;display:flex;align-items:center;gap:12px;backdrop-filter:blur(14px)}
+.chip small{display:block;font-size:11.5px;font-weight:600;letter-spacing:1.3px;text-transform:uppercase;opacity:.85;margin-bottom:2px}
+.red{background:linear-gradient(145deg,rgba(255,92,70,.96),rgba(196,38,40,.96));box-shadow:0 30px 50px -14px rgba(0,0,0,.8),0 0 60px rgba(255,80,60,.45),inset 0 1.5px 0 rgba(255,255,255,.55)}
+.dark{background:linear-gradient(145deg,rgba(40,44,56,.92),rgba(20,22,30,.94));border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 50px -14px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.2)}
+.green{background:linear-gradient(145deg,#37c46e,#1e9a4f);box-shadow:0 30px 50px -14px rgba(0,0,0,.8),0 0 50px rgba(55,196,110,.4),inset 0 1.5px 0 rgba(255,255,255,.5)}
+.orange{background:linear-gradient(145deg,#ff9540,#ff6b00);box-shadow:0 30px 50px -14px rgba(0,0,0,.8),0 0 60px rgba(255,107,0,.45),inset 0 1.5px 0 rgba(255,255,255,.5)}
+.ic{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
+.ic svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.mono{font-family:Consolas,"Cascadia Mono",monospace}
+.floor{position:absolute;left:-100px;right:-100px;bottom:-260px;height:420px;background:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.07),transparent 62%);transform:perspective(600px) rotateX(70deg)}

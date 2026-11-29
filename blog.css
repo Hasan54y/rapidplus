@@ -689,3 +689,48 @@ body.noscroll{overflow:hidden}
   .hx-side strong{font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){.hx::before,.hx-ph1,.hx-ph2{animation:none}}
+
+/* ---------- ad motion graphics */
+.hx-fx{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.hx-fx i{position:absolute;display:block}
+.hx-b1,.hx-b2{width:420px;height:420px;border-radius:50%;filter:blur(40px);opacity:.55}
+.hx-b1{left:-120px;top:-180px;background:radial-gradient(circle,color-mix(in srgb,var(--ac) 70%,transparent),transparent 70%);animation:hxdrift1 14s ease-in-out infinite alternate}
+.hx-b2{right:-140px;bottom:-220px;background:radial-gradient(circle,color-mix(in srgb,var(--b2) 90%,#fff 10%),transparent 70%);animation:hxdrift2 17s ease-in-out infinite alternate}
+.hx-beam{top:-50%;bottom:-50%;width:120px;left:-30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);transform:rotate(18deg);animation:hxbeam 6.5s ease-in-out infinite}
+.hx-spark{width:4px;height:4px;border-radius:50%;background:var(--ac);box-shadow:0 0 8px var(--ac);bottom:-10px;opacity:0;animation:hxspark 7s linear infinite}
+.hx-spark:nth-of-type(4){left:52%;animation-delay:0s}.hx-spark:nth-of-type(5){left:60%;animation-delay:1.2s;width:3px;height:3px}.hx-spark:nth-of-type(6){left:68%;animation-delay:2.6s}.hx-spark:nth-of-type(7){left:75%;animation-delay:3.4s;width:5px;height:5px}
+.hx-spark:nth-of-type(8){left:82%;animation-delay:4.6s}.hx-spark:nth-of-type(9){left:89%;animation-delay:5.5s;width:3px;height:3px}.hx-spark:nth-of-type(10){left:57%;animation-delay:6.2s}.hx-spark:nth-of-type(11){left:94%;animation-delay:2s}
+@keyframes hxdrift1{to{transform:translate(160px,90px) scale(1.15)}}
+@keyframes hxdrift2{to{transform:translate(-180px,-60px) scale(1.2)}}
+@keyframes hxbeam{0%,30%{left:-30%}70%,100%{left:130%}}
+@keyframes hxspark{0%{transform:translateY(0);opacity:0}12%{opacity:.9}100%{transform:translateY(-320px);opacity:0}}
+.hx-art{perspective:900px}
+.hx-ph1{animation:hxfloat 5s ease-in-out infinite,hxsway 9s ease-in-out infinite}
+.hx-ph2{animation:hxfloat 5s ease-in-out -2.5s infinite,hxsway 9s ease-in-out -4.5s infinite}
+@keyframes hxsway{0%,100%{rotate:y -10deg}50%{rotate:y 10deg}}
+.hx-ring{position:absolute;left:50%;top:50%;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;border:2px solid color-mix(in srgb,var(--ac) 70%,transparent);animation:adripple 3.8s ease-out infinite;pointer-events:none}
+.hx-toast{position:absolute;z-index:5;left:-8%;display:flex;align-items:center;gap:9px;padding:8px 12px 8px 8px;border-radius:14px;background:rgba(255,255,255,.96);color:#15171c;box-shadow:0 16px 30px -10px rgba(0,0,0,.7);white-space:nowrap;opacity:0;transform:translateY(10px) scale(.9);animation:hxtoast 9s ease-in-out infinite}
+.hx-toast b{display:block;font-size:13px;line-height:1.2}.hx-toast small{display:block;font-size:11.5px;color:#5f6368}
+.hx-ti{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--ac);color:var(--ink);flex:none}
+.hx-t1{top:14%;animation-delay:0s}.hx-t2{top:44%;animation-delay:3s}.hx-t3{top:72%;animation-delay:6s}
+@keyframes hxtoast{0%{opacity:0;transform:translateY(10px) scale(.9)}5%,28%{opacity:1;transform:none}33%,100%{opacity:0;transform:translateY(-8px) scale(.95)}}
+.hx-cta{position:relative;overflow:hidden}
+.hx-cta::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:hxshine 3.2s ease-in-out infinite}
+@keyframes hxshine{0%,55%{left:-60%}100%{left:130%}}
+.hx-cta{animation:hxpulse 2.6s ease-in-out infinite}
+@keyframes hxpulse{0%,100%{box-shadow:0 12px 26px -10px var(--ac),0 0 0 0 color-mix(in srgb,var(--ac) 50%,transparent)}50%{box-shadow:0 12px 26px -10px var(--ac),0 0 0 8px transparent}}
+.hx-chips i{animation:hxchip 6s ease-in-out infinite}
+.hx-chips i:nth-child(2){animation-delay:2s}.hx-chips i:nth-child(3){animation-delay:4s}
+@keyframes hxchip{0%,8%,36%,100%{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#fff}14%,30%{background:var(--ac);border-color:var(--ac);color:var(--ink)}}
+.hx-brand img{animation:hxlogo 4s ease-in-out infinite}
+@keyframes hxlogo{0%,100%{transform:none}50%{transform:translateY(-2px) rotate(-4deg)}}
+.hx-side .hx-toast,.hx-inline .hx-toast{left:-30%;transform-origin:left center}
+.hx-side .hx-toast{left:2%}
+@media(max-width:760px){
+  .hx-toast,.hx-side .hx-toast,.hx-inline .hx-toast{left:auto;right:0;padding:5px 8px 5px 5px;border-radius:10px}
+  .hx-t1,.hx-t2,.hx-t3{top:auto;bottom:6px}
+  .hx-toast b{font-size:11.5px}.hx-toast small{display:none}
+  .hx-ti{width:22px;height:22px;border-radius:7px}.hx-ti svg{width:13px;height:13px}
+  .hx-ring{width:130px;height:130px;margin:-65px 0 0 -65px}
+}
+@media(prefers-reduced-motion:reduce){.hx-fx i,.hx-ph1,.hx-ph2,.hx-ring,.hx-cta,.hx-cta::after,.hx-chips i,.hx-brand img{animation:none}.hx-toast{animation:none;opacity:0}.hx-t1{opacity:1;transform:none}}

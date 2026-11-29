@@ -1,0 +1,9 @@
+{
+  "name": "rapidplus-thumbnails",
+  "private": true,
+  "description": "Renders the Rapid+ Blog article thumbnails",
+  "dependencies": {
+    "puppeteer": "23.11.1",
+    "simple-icons": "16.38.0"
+  }
+}

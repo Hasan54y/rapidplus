@@ -180,9 +180,14 @@ const adPaid = a => `<a class="adpaid" href="${esc(a.url)}" target="_blank" rel=
 const HOUSE = adsCfg.house || {}, SLOT_CFG = adsCfg.slots || {};
 const I_PLAY = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M5 3.5v17l14-8.5L5 3.5z"/></svg>';
 const houseFor = (slot, n) => { const list = SLOT_CFG[slot] || []; const id = list.length ? list[Math.abs(n) % list.length] : null; return id && HOUSE[id] ? [id, HOUSE[id]] : null; };
+const TOAST_ICON = Object.fromEntries(Object.entries({
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', bell: '<path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>', shield: '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>', key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>'
+}).map(([k, d]) => [k, `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`]));
 const houseCard = (slot, id, h, fmt) => {
   const t = h.theme || {}, shots = h.shots || [];
   return `<a class="hx hx-${fmt}" href="${esc((h.url || '').replace('{slot}', slot))}" target="_blank" rel="noopener" data-ad="${id}-${slot}" style="--b1:${t.bg1};--b2:${t.bg2};--ac:${t.accent};--ink:${t.ink}">
+  <span class="hx-fx" aria-hidden="true"><i class="hx-b1"></i><i class="hx-b2"></i><i class="hx-beam"></i>${'<i class="hx-spark"></i>'.repeat(8)}</span>
   <span class="hx-txt">
     <span class="hx-brand"><img src="${h.logo}" width="40" height="40" alt=""><b>${esc(h.name)}</b></span>
     <strong>${esc(h.tagline)}</strong>
@@ -190,7 +195,7 @@ const houseCard = (slot, id, h, fmt) => {
     <span class="hx-chips">${(h.chips || []).map(c => `<i>${esc(c)}</i>`).join('')}</span>
     <span class="hx-cta">${I_PLAY}${esc(h.cta || 'Learn more')}</span>
   </span>
-  <span class="hx-art" aria-hidden="true"><span class="hx-glow"></span>${shots.slice(0, fmt === 'banner' ? 2 : 1).map((src, i) => `<span class="hx-ph hx-ph${i + 1}"><img src="${src}" width="360" height="780" alt="" loading="lazy"></span>`).join('')}</span>
+  <span class="hx-art" aria-hidden="true"><span class="hx-glow"></span>${shots.slice(0, fmt === 'banner' ? 2 : 1).map((src, i) => `<span class="hx-ph hx-ph${i + 1}"><img src="${src}" width="360" height="780" alt="" loading="lazy"></span>`).join('')}${(h.toasts || []).slice(0, 3).map(([ic, a, b], i) => `<span class="hx-toast hx-t${i + 1}"><span class="hx-ti">${TOAST_ICON[ic] || TOAST_ICON.check}</span><span><b>${esc(a)}</b><small>${esc(b)}</small></span></span>`).join('')}<span class="hx-ring"></span></span>
 </a>`;
 };
 const adUnit = (slot, n = 0, fmt = 'banner') => {
