@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tor Browser IP Leak: Which Versions Are Safe | Rapid+ Blog</title>
+<meta name="description" content="A one-click attack made Tor Browser 15.0.22 leak users' real IP addresses. What was found, which versions are fixed and how to update.">
+<meta name="theme-color" content="#ff6b00">
+<link rel="canonical" href="https://rapidplusbrowser.online/blog/tor-browser-ip-leak-flaw-update">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Rapid+ Blog">
+<meta property="og:title" content="Tor Browser IP Leak: Which Versions Are Safe | Rapid+ Blog"><meta property="og:description" content="A one-click attack made Tor Browser 15.0.22 leak users' real IP addresses. What was found, which versions are fixed and how to update.">
+<meta property="og:url" content="https://rapidplusbrowser.online/blog/tor-browser-ip-leak-flaw-update"><meta property="og:image" content="https://rapidplusbrowser.online/assets/blog/tor-browser-ip-leak-flaw-update.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="One click, real IP leaked in large 3D letters beside a phone showing a list titled Tor Browser versions, with the Torbrowser logo"><meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-11-29"><meta property="article:section" content="Privacy &amp; VPN">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Tor Browser IP Leak: Which Versions Are Safe | Rapid+ Blog"><meta name="twitter:description" content="A one-click attack made Tor Browser 15.0.22 leak users' real IP addresses. What was found, which versions are fixed and how to update."><meta name="twitter:image" content="https://rapidplusbrowser.online/assets/blog/tor-browser-ip-leak-flaw-update.jpg">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Tor Browser Flaw Could Leak Your Real IP in One Click: Which Versions Are Safe","description":"A one-click attack made Tor Browser 15.0.22 leak users' real IP addresses. What was found, which versions are fixed and how to update.","image":"https://rapidplusbrowser.online/assets/blog/tor-browser-ip-leak-flaw-update.jpg","datePublished":"2026-11-29","dateModified":"2026-11-29","author":{"@type":"Organization","name":"Rapid+ Team","url":"https://rapidplusbrowser.online/","logo":{"@type":"ImageObject","url":"https://rapidplusbrowser.online/assets/logo.png"}},"publisher":{"@type":"Organization","name":"HM Dev Studio","url":"https://rapidplusbrowser.online/","logo":{"@type":"ImageObject","url":"https://rapidplusbrowser.online/assets/logo.png"}},"mainEntityOfPage":{"0":"h","1":"t","2":"t","3":"p","4":"s","5":":","6":"/","7":"/","8":"r","9":"a","10":"p","11":"i","12":"d","13":"p","14":"l","15":"u","16":"s","17":"b","18":"r","19":"o","20":"w","21":"s","22":"e","23":"r","24":".","25":"o","26":"n","27":"l","28":"i","29":"n","30":"e","31":"/","32":"b","33":"l","34":"o","35":"g","36":"/","37":"b","38":"i","39":"n","40":"a","41":"n","42":"c","43":"e","44":"-","45":"h","46":"a","47":"c","48":"k","@id":"https://rapidplusbrowser.online/blog/tor-browser-ip-leak-flaw-update"},"wordCount":1501,"articleSection":"Privacy & VPN"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rapidplusbrowser.online/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://rapidplusbrowser.online/blog/"},{"@type":"ListItem","position":3,"name":"Tor Browser Flaw Could Leak Your Real IP in One Click: Which Versions Are Safe","item":"https://rapidplusbrowser.online/blog/tor-browser-ip-leak-flaw-update"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Was anyone actually unmasked by this flaw?","acceptedAnswer":{"@type":"Answer","text":"No source we read reports that. CyberInsider says Calif's report is a proof of concept and does not indicate attacks on users. Wisevoter says whether it was used before the patch was not reported."}},{"@type":"Question","name":"Is the Tor network itself broken?","acceptedAnswer":{"@type":"Answer","text":"No. The flaw was in the browser, which comes from Firefox code. The attack worked by making the browser open a connection outside Tor, not by breaking Tor's relays."}},{"@type":"Question","name":"Which version should I be on?","acceptedAnswer":{"@type":"Answer","text":"At least 15.0.23, which fixed this bug on 15 September 2026. The Tor Project released 16.0.3 on 24 November with more Firefox security fixes, so the latest version is the safest choice."}},{"@type":"Question","name":"Does just visiting a bad site leak my IP?","acceptedAnswer":{"@type":"Answer","text":"Not in this case. According to CyberInsider, the visitor had to click once because Tor Browser blocked the pop-up otherwise. Other bugs could work differently, which is why updates matter."}},{"@type":"Question","name":"Does regular Firefox need an update too?","acceptedAnswer":{"@type":"Answer","text":"Mozilla fixed the Streams bug in Firefox ESR 140.16, announced on 15 September 2026. If your Firefox updates automatically, it has long since moved past that version. You can check under Help, About Firefox."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="alternate" type="application/rss+xml" title="Rapid+ Blog" href="/blog/feed.xml">
+<link rel="stylesheet" href="/style.css?v=c6982f7f">
+<link rel="stylesheet" href="/blog.css?v=230e6914">
+</head>
+<body>
+<header class="bnav" id="bnav"><div class="wrap">
+  <a class="bbrand" href="/blog/"><img src="/assets/logo.png" alt=""><span>Rapid<b>+</b> Blog</span></a>
+  <nav class="bnav-cats" aria-label="Categories"><a href="/blog/category/tech-news">Tech News</a><a href="/blog/category/ai">AI</a><a href="/blog/category/hacks-breaches">Hacks & Breaches</a><a href="/blog/category/scams-safety">Scams & Safety</a><a href="/blog/category/privacy-vpn">Privacy & VPN</a><a href="/blog/category/phones-gadgets">Phones & Gadgets</a><a href="/blog/category/how-to">How-To</a></nav>
+  <div class="bnav-r">
+<button type="button" class="bicon bnotify" id="bnotify" aria-label="Get an alert for new articles" title="Get an alert for new articles" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
+    <button type="button" class="bicon" id="bsearch" aria-label="Search articles" title="Search (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>
+    <a class="btn primary sm bnav-dl" href="/download">Download</a>
+    <button type="button" class="bicon bburger" id="bburger" aria-label="Menu" aria-expanded="false" aria-controls="bmenu"><svg class="ib-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ib-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+</div>
+<nav class="bmenu" id="bmenu" aria-label="Menu">
+  <div class="bmenu-in">
+    <form class="bm-search" action="/blog/search" method="get" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input type="search" name="q" placeholder="Search articles" aria-label="Search articles" autocomplete="off"></form>
+    <p class="bmenu-h">Topics</p>
+    <ul class="bm-list">
+      <li><a href="/blog/"><span class="bm-dot" style="--cc:var(--text)"></span>All articles<i>55</i></a></li>
+      <li><a href="/blog/category/tech-news"><span class="bm-dot" style="--cc:#2563eb"></span>Tech News<i>8</i></a></li><li><a href="/blog/category/ai"><span class="bm-dot" style="--cc:#8b5cf6"></span>AI<i>4</i></a></li><li><a href="/blog/category/hacks-breaches"><span class="bm-dot" style="--cc:#e11d48"></span>Hacks & Breaches<i>19</i></a></li><li><a href="/blog/category/scams-safety"><span class="bm-dot" style="--cc:#d97706"></span>Scams & Safety<i>5</i></a></li><li><a href="/blog/category/privacy-vpn"><span class="bm-dot" style="--cc:#059669"></span>Privacy & VPN<i>9</i></a></li><li><a href="/blog/category/phones-gadgets"><span class="bm-dot" style="--cc:#0284c7"></span>Phones & Gadgets<i>6</i></a></li><li><a href="/blog/category/how-to"><span class="bm-dot" style="--cc:#ff6b00"></span>How-To<i>4</i></a></li>
+    </ul>
+    <p class="bmenu-h">Rapid+ Blog</p>
+    <div class="bm-links"><a href="/blog/about">About</a><a href="/blog/contact">Contact</a><a href="/blog/advertise">Advertise</a><a href="/blog/rss">RSS feed</a></div>
+    <a class="bm-dl" href="/download"><img src="/assets/logo.png" width="26" height="26" alt="">Download Rapid+ Browser</a>
+    <div class="bm-foot"><a href="https://www.facebook.com/rapidplusbrowser" target="_blank" rel="noopener">Facebook</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+  </div>
+</nav></header>
+<main>
+<article>
+<header class="post-head">
+  <div class="crumbs"><a href="/blog/">Rapid+ Blog</a> / <a href="/blog/category/privacy-vpn">Privacy &amp; VPN</a></div>
+  <a class="chip" href="/blog/category/privacy-vpn">Privacy &amp; VPN</a>
+  <h1>Tor Browser Flaw Could Leak Your Real IP in One Click: Which Versions Are Safe</h1>
+  <p class="dek">A researcher showed how a malicious page could make old Tor Browser builds reveal your IP address. The fix shipped in September. Here is how to check your version.</p>
+  <div class="byline"><img src="/assets/logo.png" alt=""><div><span><b>Rapid+ Team</b> · 29 Nov 2026 · 7 min read</span></div></div>
+</header>
+<figure class="post-hero"><img src="/assets/blog/tor-browser-ip-leak-flaw-update.jpg" width="1200" height="630" alt="One click, real IP leaked in large 3D letters beside a phone showing a list titled Tor Browser versions, with the Torbrowser logo" fetchpriority="high"></figure>
+<div class="post-layout">
+  <nav class="post-toc" aria-label="On this page"><h4>On this page</h4><a href="#short-version">The short version</a><a href="#what-was-found">What the researcher found</a><a href="#how-it-worked">How the attack worked, in plain terms</a><a href="#which-versions">Which versions are safe</a><a href="#why-now">Why this surfaced two months after the fix</a><a href="#check-and-update">How to check and update Tor Browser</a><a href="#vpn-and-proxy">Does a VPN or proxy change anything</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+  <div class="prose">
+<div class="note"><b>Written on 29 November 2026.</b> This article uses reporting by CyberInsider and Wisevoter, the Tor Project's own release notes for Tor Browser 15.0.23 and 16.0.3, and Mozilla's security advisory MFSA 2026-92. We could not open the researcher's original report, so the technical chain below is as CyberInsider described it. No source we read reports attacks on real Tor users.</div>
+
+<p class="lede">Tor Browser exists for one job: hiding where you are. A researcher has now shown how a malicious web page could make it give that away with a single click. The attack only worked on an old version, and the fix has been out since 15 September. But anyone who skipped updates is still exposed, so here is what was found, which versions are safe, and how to check yours in under a minute.</p>
+
+<h2 id="short-version">The short version</h2>
+<ul>
+<li><b>What was found:</b> a one-click attack that made Tor Browser 15.0.22 connect straight to an attacker's server, outside Tor, revealing the visitor's public IP address, according to CyberInsider.</li>
+<li><b>Who found it:</b> researcher Carlos Roque of the security firm Calif, in a report published on 26 November.</li>
+<li><b>The root bug:</b> CVE-2026-92027, a use-after-free flaw in the Streams part of Firefox, which Mozilla rated high and fixed on 15 September.</li>
+<li><b>Fixed in:</b> Tor Browser 15.0.23, released on 15 September 2026. The newest release, 16.0.3, came out on 24 November.</li>
+<li><b>Attacks seen:</b> none reported. CyberInsider says the report is a proof of concept.</li>
+<li><b>What to do:</b> update Tor Browser now, and do not ignore the "Update available" prompt.</li>
+</ul>
+
+<h2 id="what-was-found">What the researcher found</h2>
+<p>CyberInsider reported on 27 November that Carlos Roque of Calif demonstrated the attack on Linux against Tor Browser 15.0.22 running default settings. A malicious site, in the outlet's words, "could make Tor Browser connect directly to an attacker's server." That direct connection skips the Tor network, so the server sees the visitor's real public IP address.</p>
+<p>The visitor did have to click once. CyberInsider explains that Tor Browser otherwise blocked the pop-up window the test relied on. In Calif's test, simply loading the page was not enough.</p>
+<p>Wisevoter, which credits Cybernews for its information, describes the trick as one button click that opens a pop-up, after which two coordinated browser windows trigger a memory bug. It also describes Roque as a California researcher, while CyberInsider names Calif as the firm he works for. The descriptions of the attack itself match.</p>
+
+<!--adx--><aside class="adx adx-inline" aria-label="Advertisement"><div class="adx-top"><span>Ad</span><a href="/blog/advertise">Advertise here</a></div><a class="hx hx-inline" href="https://play.google.com/store/apps/details?id=com.hmdevstudio.memento&amp;referrer=utm_source%3Drapidplusbrowser.online%26utm_medium%3Dblog-ad%26utm_campaign%3Darticle-mid" target="_blank" rel="noopener" data-ad="memento-article-mid" style="--b1:#03140a;--b2:#0a3a1c;--ac:#1fe05a;--ink:#04130a">
+  <span class="hx-fx" aria-hidden="true"><i class="hx-b1"></i><i class="hx-b2"></i><i class="hx-beam"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i></span>
+  <span class="hx-txt">
+    <span class="hx-brand"><img src="/assets/ads/memento-logo.png" width="40" height="40" alt=""><b>Memento</b></span>
+    <strong>More than a notepad. Your paperwork, remembered.</strong>
+    <span class="hx-p">Snap a receipt, warranty or ID. Memento fills in the details, finds it in seconds and reminds you before it is due.</span>
+    <span class="hx-chips"><i>Scan any document</i><i>Find it in seconds</i><i>Due-date reminders</i></span>
+    <span class="hx-cta"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M5 3.5v17l14-8.5L5 3.5z"/></svg>Get it on Google Play</span>
+  </span>
+  <span class="hx-art" aria-hidden="true"><span class="hx-glow"></span><span class="hx-ph hx-ph1"><img src="/assets/ads/memento-home.webp" width="360" height="780" alt="" loading="lazy"></span><span class="hx-toast hx-t1"><span class="hx-ti"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Receipt saved</b><small>Details filled in</small></span></span><span class="hx-toast hx-t2"><span class="hx-ti"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Warranty</b><small>22 months left</small></span></span><span class="hx-toast hx-t3"><span class="hx-ti"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><span><b>Reminder</b><small>Bill due on Friday</small></span></span><span class="hx-ring"></span></span>
+</a></aside><!--/adx-->
+<h2 id="how-it-worked">How the attack worked, in plain terms</h2>
+<p>Tor Browser is built on Firefox ESR, the long-support version of Firefox. Its web pages run in a locked-down sandbox, and normally every connection is forced through Tor's relays. According to CyberInsider, the exploit broke out of that in three steps:</p>
+<ol>
+<li>It used the Firefox Streams bug, CVE-2026-92027, to run code inside the sandboxed process that shows web pages.</li>
+<li>It abused the browser's session history to get the main browser process to load a privileged developer tools page.</li>
+<li>That page opened a direct connection to the attacker's server outside Tor, and the server logged the IP address.</li>
+</ol>
+<p>Ordinary page traffic kept flowing through Tor, CyberInsider notes, so nothing would have looked wrong to the user. That is what makes this kind of leak serious for people who rely on Tor for safety, such as reporters, activists or anyone in a country that punishes dissent.</p>
+<p>Mozilla's advisory lists the root bug simply as "Use-after-free in the DOM: Streams component", with a high impact rating. It gives no further detail, which is normal for memory bugs that can be turned into attacks.</p>
+
+<h2 id="which-versions">Which versions are safe</h2>
+<div class="tablewrap"><table class="cmp" style="min-width:0">
+<thead><tr><th>Version</th><th>Released</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>15.0.22 and older</td><td>Before 15 September 2026</td><td>Exposed to this attack, per CyberInsider</td></tr>
+<tr><td>15.0.23</td><td>15 September 2026</td><td>Fixed. Based on Firefox 140.16.0esr</td></tr>
+<tr><td>16.0.3</td><td>24 November 2026</td><td>Latest release we found. Based on Firefox 153.8.0esr</td></tr>
+</tbody></table></div>
+<p>The Tor Project's notes for 15.0.23 say it "includes important security updates to Firefox" and moved Windows, macOS and Linux to Firefox 140.16.0esr, with Android's GeckoView on the same version. That matches Mozilla's advisory, which lists the Streams bug among the fixes in Firefox ESR 140.16, announced on 15 September.</p>
+<p>The 16.0.3 notes, posted on 24 November, say the release rebases on Firefox 153.8 with security fixes backported from Firefox 161. They also list fixes for protection against environment tampering and for a Windows path issue that could get around local-file protection, plus Tor 0.4.9.17 and an updated NoScript.</p>
+
+<h2 id="why-now">Why this surfaced two months after the fix</h2>
+<p>Researchers often wait until a patch has been out for a while before publishing working details, so users have time to update. Wisevoter points out the gap between the September fix and the November coverage and says the article it drew on did not explain it. Wisevoter also says the number of users affected, and whether the flaw was used before the patch, "were not reported."</p>
+<p>There is one more wrinkle. The Tor Project's 15.0.23 notes say its Windows code-signing certificate expired on 1 September and the renewal was delayed. Fresh Windows installs of 15.0.21 and 15.0.22 showed "bad signature" warnings, and the Windows download page kept the older 15.0.20 listed for a time. The project said the built-in updater uses a different signing key and was not affected. If you installed Tor Browser on Windows around then, check which version you ended up with.</p>
+
+<h2 id="check-and-update">How to check and update Tor Browser</h2>
+<ol>
+<li><b>Check your version.</b> Open the menu (three lines, top right), then Help, then About Tor Browser. It shows the version and checks for updates.</li>
+<li><b>Accept the update prompt.</b> CyberInsider's advice on desktop: when the prompt appears, open the menu and choose "Update available, restart now."</li>
+<li><b>If updates are stuck,</b> download a fresh copy only from the Tor Project's own download page, never from a mirror site or an app store listing you are not sure of.</li>
+<li><b>On Android,</b> update Tor Browser from the store you installed it from, then check the version in its settings.</li>
+<li><b>Raise the security level</b> if you face real risk. The shield icon lets you choose Safer or Safest, which turn off more web features that attacks like this tend to depend on.</li>
+<li><b>Be wary of pop-ups and buttons</b> on sites you do not trust. This attack needed one click.</li>
+</ol>
+
+<h2 id="vpn-and-proxy">Does a VPN or proxy change anything</h2>
+<p>CyberInsider notes that if the user is on a VPN or behind a network that shares one public address, the attacker's server would see that VPN's or network's address instead of the home connection. So a VPN under Tor can limit what a leak like this reveals. It does not make an outdated Tor Browser safe, and it moves trust to the VPN company.</p>
+<p>It is also worth being clear about what everyday tools do. A proxy or VPN, including the proxy mode in browsers like Rapid+ where you plug in your own server, changes the address websites see. It does not route traffic through three volunteer relays the way Tor does, and it is not built for anonymity against a determined attacker. We explain the difference in <a href="/blog/proxy-vs-vpn">Proxy vs VPN: what each one actually hides</a>. If you use Firefox itself, the same update rule applies, and our piece on <a href="/blog/firefox-free-vpn-unlimited">Firefox's free VPN</a> covers what that feature does and does not hide.</p>
+
+<!--adx--><aside class="adx adx-banner" aria-label="Advertisement"><div class="adx-top"><span>Ad</span><a href="/blog/advertise">Advertise here</a></div><a class="hx hx-banner" href="https://play.google.com/store/apps/details?id=com.rapidplus.browser&amp;referrer=utm_source%3Drapidplusbrowser.online%26utm_medium%3Dblog-ad%26utm_campaign%3Darticle-end" target="_blank" rel="noopener" data-ad="rapidplus-article-end" style="--b1:#190f33;--b2:#38207a;--ac:#ff6b00;--ink:#1b1330">
+  <span class="hx-fx" aria-hidden="true"><i class="hx-b1"></i><i class="hx-b2"></i><i class="hx-beam"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i></span>
+  <span class="hx-txt">
+    <span class="hx-brand"><img src="/assets/logo.png" width="40" height="40" alt=""><b>Rapid+ Browser</b></span>
+    <strong>Fast, private browsing on Android.</strong>
+    <span class="hx-p">Separate profiles for work and personal life, a proxy and VPN mode and a built-in password manager. Free.</span>
+    <span class="hx-chips"><i>Multiple profiles</i><i>Proxy / VPN mode</i><i>Password manager</i></span>
+    <span class="hx-cta"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M5 3.5v17l14-8.5L5 3.5z"/></svg>Get it on Google Play</span>
+  </span>
+  <span class="hx-art" aria-hidden="true"><span class="hx-glow"></span><span class="hx-ph hx-ph1"><img src="/assets/ads/rapidplus-light.webp" width="360" height="780" alt="" loading="lazy"></span><span class="hx-ph hx-ph2"><img src="/assets/ads/rapidplus-dark.webp" width="360" height="780" alt="" loading="lazy"></span><span class="hx-toast hx-t1"><span class="hx-ti"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><span><b>Work profile</b><small>Separate logins</small></span></span><span class="hx-toast hx-t2"><span class="hx-ti"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><span><b>VPN mode on</b><small>Your proxy, your rules</small></span></span><span class="hx-toast hx-t3"><span class="hx-ti"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg></span><span><b>Password saved</b><small>Encrypted on device</small></span></span><span class="hx-ring"></span></span>
+</a></aside><!--/adx-->
+<h2 id="faq">Frequently asked questions</h2>
+<details><summary>Was anyone actually unmasked by this flaw?</summary><p>No source we read reports that. CyberInsider says Calif's report is a proof of concept and does not indicate attacks on users. Wisevoter says whether it was used before the patch was not reported.</p></details>
+<details><summary>Is the Tor network itself broken?</summary><p>No. The flaw was in the browser, which comes from Firefox code. The attack worked by making the browser open a connection outside Tor, not by breaking Tor's relays.</p></details>
+<details><summary>Which version should I be on?</summary><p>At least 15.0.23, which fixed this bug on 15 September 2026. The Tor Project released 16.0.3 on 24 November with more Firefox security fixes, so the latest version is the safest choice.</p></details>
+<details><summary>Does just visiting a bad site leak my IP?</summary><p>Not in this case. According to CyberInsider, the visitor had to click once because Tor Browser blocked the pop-up otherwise. Other bugs could work differently, which is why updates matter.</p></details>
+<details><summary>Does regular Firefox need an update too?</summary><p>Mozilla fixed the Streams bug in Firefox ESR 140.16, announced on 15 September 2026. If your Firefox updates automatically, it has long since moved past that version. You can check under Help, About Firefox.</p></details>
+
+<h2 id="sources">Sources</h2>
+<ol class="sources">
+<li><a href="https://cyberinsider.com/tor-browser-ip-leak-vulnerability/" target="_blank" rel="noopener">CyberInsider: Tor Browser flaw lets websites uncover users' IP addresses (27 November 2026)</a></li>
+<li><a href="https://wisevoter.com/world/2026/11/27/tor-browser-flaw-leaks-real-ip-addresses" target="_blank" rel="noopener">Wisevoter: Tor Browser flaw exposes real IP addresses (27 November 2026)</a></li>
+<li><a href="https://blog.torproject.org/new-release-tor-browser-15023/" target="_blank" rel="noopener">Tor Project: New release, Tor Browser 15.0.23 (15 September 2026)</a></li>
+<li><a href="https://blog.torproject.org/new-release-tor-browser-1603/" target="_blank" rel="noopener">Tor Project: New release, Tor Browser 16.0.3 (24 November 2026)</a></li>
+<li><a href="https://www.mozilla.org/en-US/security/advisories/mfsa2026-92/" target="_blank" rel="noopener">Mozilla: Security vulnerabilities fixed in Firefox ESR 140.16, MFSA 2026-92 (15 September 2026)</a></li>
+</ol>
+<div class="post-end"><img src="/assets/logo.png" alt=""><p><b>Written by the Rapid+ Team</b>. We build Rapid+ Browser for Android and Windows. Spotted a mistake or have a question? Email us at <a href="mailto:admin@rapidplusbrowser.online">admin@rapidplusbrowser.online</a>.</p></div>
+
+  </div>
+</div>
+</article>
+<section class="alt"><div class="wrap">
+  <h2 class="title">Keep reading</h2>
+  <div class="postgrid"><a class="postcard" href="/blog/best-egg-barclays-data-breach"><div class="thumb"><img src="/assets/blog/best-egg-barclays-data-breach.jpg" width="1200" height="630" alt="792,000 SSNs exposed in large 3D letters beside a phone showing a list titled What was taken, with the Barclays logo" loading="lazy"></div><div class="txt"><span class="chip">Hacks &amp;amp; Breaches</span><h3>Best Egg and Barclays US Breaches: 819,000 People's SSNs Exposed. What to Do Now</h3><p>Barclays-owned lender Best Egg says records on 791,852 people were taken, and Barclays' US card bank exposed 27,272 applicants. What was exposed and what to do.</p><div class="postmeta"><span>29 Nov 2026</span><span class="dot">·</span><span>6 min read</span></div></div></a><a class="postcard" href="/blog/chatgpt-custom-gpts-voice-retire-december-11"><div class="thumb"><img src="/assets/blog/chatgpt-custom-gpts-voice-retire-december-11.jpg" width="1200" height="630" alt="Custom GPTs shut down in large 3D letters beside a phone showing a list titled Moving to a plugin" loading="lazy"></div><div class="txt"><span class="chip">AI</span><h3>ChatGPT Custom GPTs and Old Voice Modes Retire on 11 December: What to Do Now</h3><p>OpenAI is replacing custom GPTs with plugins and moving all voice chats to GPT-Live on the same day. What carries over, what is lost and the steps to take before the deadline.</p><div class="postmeta"><span>29 Nov 2026</span><span class="dot">·</span><span>8 min read</span></div></div></a><a class="postcard" href="/blog/flight-centre-data-breach-november-2026"><div class="thumb"><img src="/assets/blog/flight-centre-data-breach-november-2026.jpg" width="1200" height="630" alt="Travel booking data hit in large 3D letters beside a phone showing a list titled What may be exposed" loading="lazy"></div><div class="txt"><span class="chip">Hacks &amp;amp; Breaches</span><h3>Flight Centre Breach: Hotel Booking Records Accessed. What Was Exposed and What to Do</h3><p>A third-party hotel booking system used by Flight Centre, Travel Associates and Cruiseabout was accessed. Names, trip details and some passport data may be involved.</p><div class="postmeta"><span>29 Nov 2026</span><span class="dot">·</span><span>7 min read</span></div></div></a></div>
+</div></section>
+</main>
+<footer class="bfoot"><div class="wrap">
+  <div class="bfoot-top">
+    <div><a class="bbrand" href="/blog/"><img src="/assets/logo.png" alt=""><span>Rapid<b>+</b> Blog</span></a><p>Researched guides on privacy, browsers and the web, from the team behind Rapid+ Browser.</p></div>
+    <div class="bfoot-links"><a href="/blog/">All articles</a><a href="/blog/about">About</a><a href="/blog/contact">Contact</a><a href="/blog/advertise">Advertise</a><a href="/blog/rss">RSS feed</a><a href="/">Rapid+ Browser</a><a href="/download">Download</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/privacy#analytics" data-privacy-choice>Privacy choices</a><a href="https://www.facebook.com/rapidplusbrowser" target="_blank" rel="noopener">Facebook</a><a href="mailto:admin@rapidplusbrowser.online">admin@rapidplusbrowser.online</a></div>
+  </div>
+  <div class="copy">© 2026 HM Dev Studio · Rapid+ Blog</div>
+</div></footer>
+<div class="dlbar"><img src="/assets/logo.png" alt=""><div><b>Rapid+ Browser</b>Free, always</div><a class="btn primary" href="/download">Get app</a></div>
+<script>
+if(/\.html$/.test(location.pathname)){var cp=location.pathname.replace(/index\.html$/,'').replace(/\.html$/,'')||'/';history.replaceState(null,'',cp+location.search+location.hash)}
+</script>
+<script src="/firebase-config.js?v=13587a92"></script>
+<script type="module" src="/analytics.js?v=4f1975df"></script>
+<script type="module" src="/blog.js?v=9ed7979a"></script>
+<script type="module" src="/push.js?v=37ae4576"></script>
+</body></html>

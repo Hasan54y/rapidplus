@@ -173,5 +173,12 @@ module.exports = [
     badges: [{ t: 'Not Chrome, not Firefox', icon: 'check' }, { t: 'Test only, it can crash', icon: 'warn', c: '#d97706' }] },
   { slug: 'smartphone-prices-memory-shortage-2027', cat: 'phones-gadgets', bg: 'server', lay: 'bignum', num: '-14%', kicker: 'MEMORY SHORTAGE', h: ['Phones cost', 'more in 2027'], hs: 78, sub: 'AI data centres are taking the memory chips your next phone needs', logos: [],
     screen: { type: 'stat', appName: 'Counterpoint forecast', label: 'Shipments in 2026', big: '-14%', color: '#dc2626', sub: 'Then down 6% in 2027', rows: [{ t: 'Memory costs', v: '+350%', c: '#dc2626' }, { t: 'Memory, cheap phones', v: '~60%', c: '#d97706' }, { t: '2028 rebound', v: '+6%', c: '#16a34a' }] },
-    badges: [{ t: 'Budget phones hit hardest', icon: 'warn', c: '#dc2626' }, { t: 'Keep your phone longer', icon: 'check' }] }
+    badges: [{ t: 'Budget phones hit hardest', icon: 'warn', c: '#dc2626' }, { t: 'Keep your phone longer', icon: 'check' }] },
+  // ---------------- 29 November 2026 (3)
+  { slug: 'tor-browser-ip-leak-flaw-update', cat: 'privacy-vpn', bg: 'hacker', lay: 'left', kicker: 'TOR BROWSER FLAW', h: ['One click,', 'real IP leaked'], hs: 74, sub: 'Old Tor Browser builds could reveal where you are. Fixed in 15.0.23', logos: ['torbrowser'], person: true,
+    screen: { type: 'list', title: 'Tor Browser versions', rows: [{ t: '15.0.22 and older', ok: false }, { t: '15.0.23 fixed it', ok: true }, { t: '16.0.3 is latest', ok: true }] },
+    badges: [{ t: 'Update Tor Browser', icon: 'check' }, { t: 'No attacks reported', icon: 'warn', c: '#d97706' }] },
+  { slug: 'best-egg-barclays-data-breach', cat: 'hacks-breaches', bg: 'citynight', lay: 'right', kicker: 'BEST EGG AND BARCLAYS', h: ['792,000 SSNs', 'exposed'], hs: 78, sub: 'A Barclays-owned lender and its US card bank both mail breach letters', logos: ['barclays'],
+    screen: { type: 'list', title: 'What was taken', rows: [{ t: 'Social Security numbers', ok: false }, { t: 'Dates of birth', ok: false }, { t: 'Loan payment accounts', ok: false }, { t: 'Linked account logins', ok: true }] },
+    badges: [{ t: 'Freeze your credit', icon: 'check' }, { t: '27,272 Barclays applicants', icon: 'warn', c: '#dc2626' }] }
 ];
