@@ -163,5 +163,15 @@ module.exports = [
     badges: [{ t: 'Check your extensions', icon: 'check' }, { t: 'Allegations, no ruling', icon: 'gavel', c: '#d97706' }] },
   { slug: 'how-to-stop-spam-calls-android-iphone', cat: 'how-to', bg: 'citynight', lay: 'right', kicker: 'STEP BY STEP', h: ['Stop spam', 'calls today'], hs: 84, sub: 'The exact settings on Pixel, Samsung Galaxy and iPhone', logos: ['android', 'samsung', 'apple'],
     screen: { type: 'notif', date: 'Incoming call', items: [{ icon: 'warn', c: '#dc2626', app: 'Phone', title: 'Suspected spam caller', text: 'Filtered, no ring' }, { icon: 'warn', c: '#dc2626', app: 'Phone', title: 'Spam call blocked', text: 'Spam filter is on' }, { icon: 'check', c: '#16a34a', app: 'Phone', title: 'Unknown caller silenced', text: 'Sent to voicemail' }] },
-    badges: [{ t: 'Never press a number', icon: 'x', c: '#dc2626' }, { t: 'Report the call', icon: 'check' }] }
+    badges: [{ t: 'Never press a number', icon: 'x', c: '#dc2626' }, { t: 'Report the call', icon: 'check' }] },
+  // ---------------- 29 November 2026 (2)
+  { slug: 'flight-centre-data-breach-november-2026', cat: 'hacks-breaches', bg: 'aerial', lay: 'cards', kicker: 'FLIGHT CENTRE', h: ['Travel booking', 'data hit'], hs: 76, sub: 'Names, trip details and some passport data in a hotel booking system', logos: [], person: true,
+    screen: { type: 'list', title: 'What may be exposed', rows: [{ t: 'Customer names', ok: false }, { t: 'Basic travel details', ok: false }, { t: 'Some passport details', ok: false }, { t: 'Card and bank details', ok: true }, { t: 'Flight bookings', ok: true }] },
+    badges: [{ t: 'Expect booking scams', icon: 'warn', c: '#dc2626' }, { t: 'Check via the official app', icon: 'check' }] },
+  { slug: 'ladybird-browser-alpha-release', cat: 'tech-news', bg: 'code', lay: 'center', kicker: 'NEW BROWSER ENGINE', h: ['Ladybird browser', 'alpha is out'], hs: 70, sub: 'A browser engine written from scratch, now on macOS and Linux', logos: ['apple', 'linux'],
+    screen: { type: 'list', title: 'Ladybird alpha', rows: [{ t: 'macOS and Linux', ok: true }, { t: 'Auto updates', ok: true }, { t: 'Windows', ok: false }, { t: 'Android and iPhone', ok: false }, { t: 'Security promises', ok: false }] },
+    badges: [{ t: 'Not Chrome, not Firefox', icon: 'check' }, { t: 'Test only, it can crash', icon: 'warn', c: '#d97706' }] },
+  { slug: 'smartphone-prices-memory-shortage-2027', cat: 'phones-gadgets', bg: 'server', lay: 'bignum', num: '-14%', kicker: 'MEMORY SHORTAGE', h: ['Phones cost', 'more in 2027'], hs: 78, sub: 'AI data centres are taking the memory chips your next phone needs', logos: [],
+    screen: { type: 'stat', appName: 'Counterpoint forecast', label: 'Shipments in 2026', big: '-14%', color: '#dc2626', sub: 'Then down 6% in 2027', rows: [{ t: 'Memory costs', v: '+350%', c: '#dc2626' }, { t: 'Memory, cheap phones', v: '~60%', c: '#d97706' }, { t: '2028 rebound', v: '+6%', c: '#16a34a' }] },
+    badges: [{ t: 'Budget phones hit hardest', icon: 'warn', c: '#dc2626' }, { t: 'Keep your phone longer', icon: 'check' }] }
 ];
