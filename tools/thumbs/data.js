@@ -190,5 +190,15 @@ module.exports = [
     badges: [{ t: '10 min to 14 days', icon: 'clock' }, { t: 'Android and iPhone', icon: 'check' }] },
   { slug: 'free-up-gmail-storage', cat: 'how-to', bg: 'laptop', lay: 'center', kicker: 'STEP BY STEP', h: ['Gmail full?', 'Free up space'], hs: 78, sub: 'Your 15 GB is shared with Drive and Photos. Here is where it goes', logos: ['gmail', 'googledrive', 'googlephotos'],
     screen: { type: 'stat', app: 'gmail', appName: 'Google storage', label: 'Free storage', big: '15 GB', color: '#dc2626', sub: 'Shared by Gmail, Drive and Photos', bar: 96, rows: [{ t: 'has:attachment larger:10M', v: 'Search', c: '#2563eb' }, { t: 'Empty Spam and Trash', v: 'First', c: '#16a34a' }, { t: 'Old WhatsApp backups', v: 'Check', c: '#d97706' }] },
-    badges: [{ t: 'Full inbox bounces email', icon: 'warn', c: '#dc2626' }, { t: 'No need to pay', icon: 'check' }] }
+    badges: [{ t: 'Full inbox bounces email', icon: 'warn', c: '#dc2626' }, { t: 'No need to pay', icon: 'check' }] },
+  // ---------------- 30 November 2026 (2)
+  { slug: 'todoist-data-breach-november-2026', cat: 'hacks-breaches', bg: 'server', lay: 'bignum', num: '6%', kicker: 'TODOIST DATA BREACH', h: ['Todoist hacked,', 'data stolen'], hs: 76, sub: 'Old password hashes taken, and tasks searched for keys and seed phrases', logos: ['todoist'], person: true,
+    screen: { type: 'list', title: 'What was taken', rows: [{ t: 'Emails and old password hashes', ok: false }, { t: 'API and Slack tokens', ok: false }, { t: 'Secrets saved in tasks', ok: false }, { t: 'Google and Apple logins', ok: true }] },
+    badges: [{ t: 'Replace saved secrets', icon: 'key', c: '#dc2626' }, { t: 'Check for the real email', icon: 'mail' }] },
+  { slug: 'apple-threat-notification-real-or-scam', cat: 'scams-safety', bg: 'nightsky', lay: 'left', kicker: 'APPLE SPYWARE ALERT', h: ['Real alert', 'or a scam?'], hs: 80, sub: 'Apple never asks you to tap a link, install an app or give a code', logos: ['apple'],
+    screen: { type: 'notif', date: 'Threat notification', items: [{ logo: 'apple', app: 'Apple', title: 'Spyware attack detected', text: 'Real alerts never include a link' }, { icon: 'x', c: '#dc2626', app: 'Text message', title: 'Your iPhone is infected', text: 'Tap here to verify. Scam' }, { icon: 'check', c: '#16a34a', app: 'account.apple.com', title: 'Check it yourself', text: 'Real alerts show at the top' }] },
+    badges: [{ t: 'Never tap the link', icon: 'warn', c: '#dc2626' }, { t: 'Lockdown Mode if real', icon: 'lock' }] },
+  { slug: 'stop-email-tracking-pixels', cat: 'privacy-vpn', bg: 'laptop', lay: 'right', kicker: 'EMAIL PRIVACY', h: ['Stop emails', 'tracking you'], hs: 80, sub: 'Invisible pixels tell senders when you open mail. Turn them off', logos: ['gmail', 'apple'],
+    screen: { type: 'list', title: 'Settings to turn on', rows: [{ t: 'Apple Mail: Protect Mail Activity', ok: true }, { t: 'Gmail: Ask before showing images', ok: true }, { t: 'Outlook: keep pictures blocked', ok: true }, { t: 'Links are not covered', ok: false }] },
+    badges: [{ t: 'Hides when you open mail', icon: 'eye' }, { t: 'Built into the apps', icon: 'check' }] }
 ];
