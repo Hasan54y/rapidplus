@@ -180,5 +180,15 @@ module.exports = [
     badges: [{ t: 'Update Tor Browser', icon: 'check' }, { t: 'No attacks reported', icon: 'warn', c: '#d97706' }] },
   { slug: 'best-egg-barclays-data-breach', cat: 'hacks-breaches', bg: 'citynight', lay: 'right', kicker: 'BEST EGG AND BARCLAYS', h: ['792,000 SSNs', 'exposed'], hs: 78, sub: 'A Barclays-owned lender and its US card bank both mail breach letters', logos: ['barclays'],
     screen: { type: 'list', title: 'What was taken', rows: [{ t: 'Social Security numbers', ok: false }, { t: 'Dates of birth', ok: false }, { t: 'Loan payment accounts', ok: false }, { t: 'Linked account logins', ok: true }] },
-    badges: [{ t: 'Freeze your credit', icon: 'check' }, { t: '27,272 Barclays applicants', icon: 'warn', c: '#dc2626' }] }
+    badges: [{ t: 'Freeze your credit', icon: 'check' }, { t: '27,272 Barclays applicants', icon: 'warn', c: '#dc2626' }] },
+  // ---------------- 30 November 2026 (1)
+  { slug: 'fifa-cyberattack-data-breach-november-2026', cat: 'hacks-breaches', bg: 'hacker', lay: 'cards', kicker: 'FIFA CYBERATTACK', h: ['FIFA hacked,', 'data taken'], hs: 80, sub: 'Hackers claim 12 GB of files after posing as FIFA staff', logos: ['fifa'], person: true,
+    screen: { type: 'list', title: 'What hackers claim', rows: [{ t: 'Identity documents', ok: false }, { t: 'Immigration records', ok: false }, { t: 'Financial records', ok: false }, { t: 'Legal documents', ok: false }] },
+    badges: [{ t: 'Claims not verified', icon: 'warn', c: '#d97706' }, { t: 'Type fifa.com yourself', icon: 'check' }] },
+  { slug: 'whatsapp-scheduled-messages-how-to', cat: 'tech-news', bg: 'sunset', lay: 'bottom', kicker: 'NEW ON WHATSAPP', h: ['Schedule', 'messages now'], hs: 84, sub: 'Hold the send button, pick a time up to 14 days ahead', logos: ['whatsapp'],
+    screen: { type: 'notif', date: 'Scheduled messages', items: [{ logo: 'whatsapp', app: 'WhatsApp', title: 'Birthday wishes', text: 'Sends tomorrow at 00:00' }, { logo: 'whatsapp', app: 'WhatsApp', title: 'Team update', text: 'Sends Monday at 09:00' }, { icon: 'check', c: '#16a34a', app: 'WhatsApp', title: 'Works with phone off', text: 'Still end-to-end encrypted' }] },
+    badges: [{ t: '10 min to 14 days', icon: 'clock' }, { t: 'Android and iPhone', icon: 'check' }] },
+  { slug: 'free-up-gmail-storage', cat: 'how-to', bg: 'laptop', lay: 'center', kicker: 'STEP BY STEP', h: ['Gmail full?', 'Free up space'], hs: 78, sub: 'Your 15 GB is shared with Drive and Photos. Here is where it goes', logos: ['gmail', 'googledrive', 'googlephotos'],
+    screen: { type: 'stat', app: 'gmail', appName: 'Google storage', label: 'Free storage', big: '15 GB', color: '#dc2626', sub: 'Shared by Gmail, Drive and Photos', bar: 96, rows: [{ t: 'has:attachment larger:10M', v: 'Search', c: '#2563eb' }, { t: 'Empty Spam and Trash', v: 'First', c: '#16a34a' }, { t: 'Old WhatsApp backups', v: 'Check', c: '#d97706' }] },
+    badges: [{ t: 'Full inbox bounces email', icon: 'warn', c: '#dc2626' }, { t: 'No need to pay', icon: 'check' }] }
 ];
