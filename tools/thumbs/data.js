@@ -200,5 +200,14 @@ module.exports = [
     badges: [{ t: 'Never tap the link', icon: 'warn', c: '#dc2626' }, { t: 'Lockdown Mode if real', icon: 'lock' }] },
   { slug: 'stop-email-tracking-pixels', cat: 'privacy-vpn', bg: 'laptop', lay: 'right', kicker: 'EMAIL PRIVACY', h: ['Stop emails', 'tracking you'], hs: 80, sub: 'Invisible pixels tell senders when you open mail. Turn them off', logos: ['gmail', 'apple'],
     screen: { type: 'list', title: 'Settings to turn on', rows: [{ t: 'Apple Mail: Protect Mail Activity', ok: true }, { t: 'Gmail: Ask before showing images', ok: true }, { t: 'Outlook: keep pictures blocked', ok: true }, { t: 'Links are not covered', ok: false }] },
-    badges: [{ t: 'Hides when you open mail', icon: 'eye' }, { t: 'Built into the apps', icon: 'check' }] }
+    badges: [{ t: 'Hides when you open mail', icon: 'eye' }, { t: 'Built into the apps', icon: 'check' }] },
+  { slug: 'openai-countersues-apple-suppliers', cat: 'tech-news', bg: 'citynight', lay: 'cards', kicker: 'OPENAI VS APPLE', h: ['OpenAI sues', 'Apple back'], hs: 84, sub: 'OpenAI says Apple took its secrets and leaned on shared factories', logos: ['apple'],
+    screen: { type: 'list', title: 'What OpenAI claims', rows: [{ t: 'Work moved to night shift', ok: false }, { t: 'A supplier dropped its job', ok: false }, { t: 'Secrets sent back to Apple', ok: false }, { t: 'Apple denies it all', ok: true }] },
+    badges: [{ t: '12 counterclaims', icon: 'gavel' }, { t: 'Jury trial July 2027', icon: 'clock' }] },
+  { slug: 'samsung-one-ui-9-battery-drain-fix', cat: 'phones-gadgets', bg: 'aerial', lay: 'center', kicker: 'GALAXY S24 AND S25', h: ['One UI 9', 'battery drain'], hs: 80, sub: 'A Samsung rep says One UI 9.5 will fix it. No date yet', logos: ['samsung'],
+    screen: { type: 'stat', app: 'samsung', appName: 'Battery', label: 'Battery used', big: '95%', color: '#dc2626', sub: 'In 5h 20m on one Galaxy S24 Ultra', bar: 95, rows: [{ t: 'Fix due in One UI 9.5', v: 'No date', c: '#d97706' }, { t: 'Device care, Optimise now', v: 'Try', c: '#16a34a' }, { t: 'Deep sleeping apps', v: 'Try', c: '#16a34a' }] },
+    badges: [{ t: 'Fix in One UI 9.5', icon: 'bolt' }, { t: '7 steps to try now', icon: 'check' }] },
+  { slug: 'check-devices-signed-in-to-your-accounts', cat: 'how-to', bg: 'code', lay: 'browser', kicker: 'STEP BY STEP', h: ['Who else is', 'signed in?'], hs: 76, sub: 'Find every device on your Google, Apple, WhatsApp and Facebook accounts', logos: ['google', 'whatsapp', 'facebook'],
+    screen: { type: 'list', title: 'Signed-in devices', rows: [{ t: 'Google: your phone', ok: true }, { t: 'Apple: your iPad', ok: true }, { t: 'Unknown laptop', ok: false }] },
+    badges: [{ t: 'Sign out remotely', icon: 'lock' }, { t: 'Then change password', icon: 'key' }] }
 ];
