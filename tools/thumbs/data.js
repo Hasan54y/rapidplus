@@ -210,4 +210,15 @@ module.exports = [
   { slug: 'check-devices-signed-in-to-your-accounts', cat: 'how-to', bg: 'code', lay: 'browser', kicker: 'STEP BY STEP', h: ['Who else is', 'signed in?'], hs: 76, sub: 'Find every device on your Google, Apple, WhatsApp and Facebook accounts', logos: ['google', 'whatsapp', 'facebook'],
     screen: { type: 'list', title: 'Signed-in devices', rows: [{ t: 'Google: your phone', ok: true }, { t: 'Apple: your iPad', ok: true }, { t: 'Unknown laptop', ok: false }] },
     badges: [{ t: 'Sign out remotely', icon: 'lock' }, { t: 'Then change password', icon: 'key' }] }
+  ,
+  // ---------------- 1 December 2026
+  { slug: 'google-search-history-ai-training-opt-out', cat: 'ai', bg: 'code', lay: 'right', kicker: 'GOOGLE AI TRAINING', h: ['Keep history,', 'skip AI training'], hs: 70, sub: 'A new Google setting keeps your searches out of its AI models', logos: ['google', 'googlemaps'],
+    screen: { type: 'list', title: 'Search Services History', rows: [{ t: 'Keep search history', ok: true }, { t: 'Train AI on my activity', ok: false }, { t: 'Search, Maps and Shopping', ok: true }, { t: 'Rolling out over months', ok: true }] },
+    badges: [{ t: 'Rolling out globally', icon: 'clock' }, { t: 'Covers future activity', icon: 'eye' }] },
+  { slug: 'google-account-locked-disabled-recover', cat: 'how-to', bg: 'laptop', lay: 'left', kicker: 'STEP BY STEP', h: ['Google account', 'disabled?'], hs: 74, sub: 'Google is expanding SMS checks. How to appeal or recover access', logos: ['google', 'gmail'],
+    screen: { type: 'alert', app: 'google', appName: 'Google Account', color: '#dc2626', title: 'Account disabled', text: 'Google says this one was a mistake', rows: [['Start Appeal', 'Step 1'], ['SMS verification', 'New', '#16a34a']], button: 'Start Appeal' },
+    badges: [{ t: 'Up to 2 appeals', icon: 'check' }, { t: 'Add a recovery phone', icon: 'lock' }] },
+  { slug: 'social-media-age-checks-2027-uk-us', cat: 'privacy-vpn', bg: 'citynight', lay: 'bottom', kicker: 'AGE CHECKS IN 2027', h: ['ID to scroll', 'social media?'], hs: 74, sub: '52% of UK adults surveyed would likely quit over ID uploads', logos: [],
+    screen: { type: 'list', title: 'Age checks coming', rows: [{ t: 'UK: under-16 ban, Spring 2027', ok: false }, { t: 'California: 1 January', ok: false }, { t: 'New York: 25 January', ok: false }, { t: 'WhatsApp and Signal excluded', ok: true }] },
+    badges: [{ t: '73% fear data leaks', icon: 'warn', c: '#dc2626' }, { t: 'Pick the lightest check', icon: 'lock' }] }
 ];
