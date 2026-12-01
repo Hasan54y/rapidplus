@@ -221,4 +221,14 @@ module.exports = [
   { slug: 'social-media-age-checks-2027-uk-us', cat: 'privacy-vpn', bg: 'citynight', lay: 'bottom', kicker: 'AGE CHECKS IN 2027', h: ['ID to scroll', 'social media?'], hs: 74, sub: '52% of UK adults surveyed would likely quit over ID uploads', logos: [],
     screen: { type: 'list', title: 'Age checks coming', rows: [{ t: 'UK: under-16 ban, Spring 2027', ok: false }, { t: 'California: 1 January', ok: false }, { t: 'New York: 25 January', ok: false }, { t: 'WhatsApp and Signal excluded', ok: true }] },
     badges: [{ t: '73% fear data leaks', icon: 'warn', c: '#dc2626' }, { t: 'Pick the lightest check', icon: 'lock' }] }
+  ,
+  { slug: 'dwp-cyber-attack-universal-credit-offline', cat: 'hacks-breaches', bg: 'server', lay: 'cards', kicker: 'UK BENEFITS HACK', h: ['DWP hit by', 'cyber-attack'], hs: 80, sub: 'Universal Credit, PIP and State Pension services are offline', logos: [], person: true,
+    screen: { type: 'alert', appName: 'DWP online services', color: '#dc2626', title: 'Service unavailable', text: 'Payments still go out as normal, DWP says', rows: [['Universal Credit', 'Offline'], ['Data loss', 'No evidence', '#16a34a']], button: 'Try again later' },
+    badges: [{ t: 'Payments continue', icon: 'check' }, { t: 'Scam texts expected', icon: 'warn', c: '#dc2626' }] },
+  { slug: 'spacex-starmind-fcc-1-million-satellites', cat: 'tech-news', bg: 'nightsky', lay: 'bignum', num: '1M', kicker: 'FCC APPROVES STARMIND', h: ['Satellites', 'for AI'], hs: 84, sub: 'SpaceX may launch a million data centre satellites by 2040', logos: ['spacex'],
+    screen: { type: 'list', title: 'Starmind deadlines', rows: [{ t: '1 satellite by 2033', ok: true }, { t: '10% by 2035', ok: true }, { t: '50% by 2038', ok: true }, { t: 'All by 2040', ok: true }] },
+    badges: [{ t: 'Licence lapses if late', icon: 'clock' }, { t: 'Amazon objected', icon: 'gavel' }] },
+  { slug: 'fake-police-calls-scam-real-officer-names', cat: 'scams-safety', bg: 'citynight', lay: 'center', kicker: 'POLICE WARNING', h: ['Fake police', 'on the line'], hs: 84, sub: 'Scammers use real officer names and spoofed caller ID to demand money', logos: [],
+    screen: { type: 'notif', date: 'Incoming call', items: [{ icon: 'user', c: '#2563eb', app: 'Police Department', title: 'Officer calling', text: 'You have a warrant. Pay now' }, { icon: 'x', c: '#dc2626', app: 'Scam', title: 'Gift cards or crypto', text: 'Real police never ask' }, { icon: 'check', c: '#16a34a', app: 'Do this', title: 'Hang up, call back', text: 'Use the listed number' }] },
+    badges: [{ t: 'Caller ID can be faked', icon: 'warn', c: '#dc2626' }, { t: 'Hang up and verify', icon: 'check' }] }
 ];
