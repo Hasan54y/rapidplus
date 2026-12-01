@@ -230,5 +230,14 @@ module.exports = [
     badges: [{ t: 'Licence lapses if late', icon: 'clock' }, { t: 'Amazon objected', icon: 'gavel' }] },
   { slug: 'fake-police-calls-scam-real-officer-names', cat: 'scams-safety', bg: 'citynight', lay: 'center', kicker: 'POLICE WARNING', h: ['Fake police', 'on the line'], hs: 84, sub: 'Scammers use real officer names and spoofed caller ID to demand money', logos: [],
     screen: { type: 'notif', date: 'Incoming call', items: [{ icon: 'user', c: '#2563eb', app: 'Police Department', title: 'Officer calling', text: 'You have a warrant. Pay now' }, { icon: 'x', c: '#dc2626', app: 'Scam', title: 'Gift cards or crypto', text: 'Real police never ask' }, { icon: 'check', c: '#16a34a', app: 'Do this', title: 'Hang up, call back', text: 'Use the listed number' }] },
-    badges: [{ t: 'Caller ID can be faked', icon: 'warn', c: '#dc2626' }, { t: 'Hang up and verify', icon: 'check' }] }
+    badges: [{ t: 'Caller ID can be faked', icon: 'warn', c: '#dc2626' }, { t: 'Hang up and verify', icon: 'check' }] },
+  { slug: 'samsung-foldable-screen-protector-replacement-fee', cat: 'phones-gadgets', bg: 'shopping', lay: 'right', kicker: 'GALAXY Z FOLD AND FLIP', h: ['Free fix ends,', 'now $39'], hs: 76, sub: 'Samsung US now charges for every inner screen protector swap', logos: ['samsung'],
+    screen: { type: 'stat', app: 'samsung', appName: 'Samsung Support', label: 'Inner protector swap', big: '$39', sub: 'Plus tax, from 1 December 2026, US only', rows: [{ t: 'Before: first one free', v: '$0', vc: '#16a34a' }, { t: 'Later swaps, before', v: '$19.99' }, { t: 'Every swap now', v: '$39', vc: '#dc2626' }] },
+    badges: [{ t: 'No announcement', icon: 'warn', c: '#dc2626' }, { t: 'Do not peel it yourself', icon: 'shield' }] },
+  { slug: 'chatgpt-codex-shared-usage-limits-december', cat: 'ai', bg: 'code', lay: 'left', kicker: 'CHATGPT LIMITS CHANGE', h: ['One allowance', 'for everything'], hs: 70, sub: 'ChatGPT and Codex share one usage pool on paid plans from December', logos: [],
+    screen: { type: 'list', title: 'Shared usage', rows: [{ t: 'ChatGPT and Codex: one pool', ok: true }, { t: 'Instant chats not counted', ok: true }, { t: 'Plan limits not published', ok: false }, { t: 'Check Settings, then Usage', ok: true }] },
+    badges: [{ t: 'Plus, Pro, Business', icon: 'clock' }, { t: 'From December', icon: 'eye' }] },
+  { slug: 'allstate-outage-second-week-what-customers-can-do', cat: 'tech-news', bg: 'aerial', lay: 'bottom', kicker: 'INSURER OUTAGE', h: ['Allstate down', 'for a week'], hs: 78, sub: 'Logins, policies and online claims hit since 23 November', logos: [],
+    screen: { type: 'alert', appName: 'Allstate', color: '#dc2626', title: 'Service interruption', text: 'Cause still not explained', rows: [['Online claims', 'Disrupted'], ['Late fees', 'None', '#16a34a']], button: 'Call your agent' },
+    badges: [{ t: 'No coverage loss', icon: 'check' }, { t: 'Cause unknown', icon: 'warn', c: '#dc2626' }] }
 ];
