@@ -239,5 +239,14 @@ module.exports = [
     badges: [{ t: 'Plus, Pro, Business', icon: 'clock' }, { t: 'From December', icon: 'eye' }] },
   { slug: 'allstate-outage-second-week-what-customers-can-do', cat: 'tech-news', bg: 'aerial', lay: 'bottom', kicker: 'INSURER OUTAGE', h: ['Allstate down', 'for a week'], hs: 78, sub: 'Logins, policies and online claims hit since 23 November', logos: [],
     screen: { type: 'alert', appName: 'Allstate', color: '#dc2626', title: 'Service interruption', text: 'Cause still not explained', rows: [['Online claims', 'Disrupted'], ['Late fees', 'None', '#16a34a']], button: 'Call your agent' },
-    badges: [{ t: 'No coverage loss', icon: 'check' }, { t: 'Cause unknown', icon: 'warn', c: '#dc2626' }] }
+    badges: [{ t: 'No coverage loss', icon: 'check' }, { t: 'Cause unknown', icon: 'warn', c: '#dc2626' }] },
+  { slug: 'android-17-december-2026-update', cat: 'phones-gadgets', bg: 'sunset', lay: 'center', kicker: 'ANDROID DECEMBER DROP', h: ['Android 17', 'December update'], hs: 72, sub: 'Tap to share leaves the Pixel, plus new scam call protection', logos: ['android'],
+    screen: { type: 'list', title: 'New in December', rows: [{ t: 'Tap to share: Xiaomi, Oppo', ok: true }, { t: 'Advanced Protection pause', ok: true }, { t: 'Fake call detection worldwide', ok: true }, { t: 'Samsung: coming soon', ok: false }] },
+    badges: [{ t: '1M+ fake calls flagged', icon: 'shield' }, { t: 'Rolls out over months', icon: 'clock' }] },
+  { slug: 'college-board-breach-css-profile', cat: 'hacks-breaches', bg: 'hacker', lay: 'cards', kicker: 'SAT AND CSS PROFILE', h: ['College Board', 'breached'], hs: 76, sub: 'CSS Profile offline, every user must reset their password', logos: [], person: true,
+    screen: { type: 'alert', appName: 'College Board', color: '#dc2626', title: 'Password reset required', text: 'Use Forgot Password on CollegeBoard.org', rows: [['CSS Profile', 'Offline'], ['Test scores', 'No evidence', '#16a34a']], button: 'Reset password' },
+    badges: [{ t: 'SAT on 5 Dec goes ahead', icon: 'check' }, { t: 'Phishing expected', icon: 'warn', c: '#dc2626' }] },
+  { slug: 'how-to-tell-if-your-phone-is-hacked', cat: 'how-to', bg: 'laptop', lay: 'browser', kicker: 'STEP BY STEP', h: ['Is your phone', 'hacked?'], hs: 76, sub: 'The official checks for Android and iPhone, in order', logos: ['android', 'apple'],
+    screen: { type: 'list', title: 'Phone check', rows: [{ t: 'Play Protect scan', ok: true }, { t: 'iPhone Safety Check', ok: true }, { t: 'Unknown profile found', ok: false }] },
+    badges: [{ t: 'Change passwords', icon: 'key' }, { t: 'Turn on 2-step', icon: 'lock' }] }
 ];
