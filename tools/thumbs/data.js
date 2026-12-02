@@ -258,4 +258,13 @@ module.exports = [
   ,{ slug: 'backblaze-linkedin-tracker-file-names', cat: 'privacy-vpn', bg: 'server', lay: 'bottom', kicker: 'BACKBLAZE B2', h: ['File names sent', 'to ad tracker'], hs: 72, sub: 'Second leak from the same page since 2021', logos: ['backblaze'],
     screen: { type: 'alert', app: 'backblaze', appName: 'B2 file browser', color: '#dc2626', title: 'Sent to LinkedIn ads', text: 'When you click a file name', rows: [['File name and path', 'Sent'], ['File contents', 'Not sent', '#16a34a']], button: 'Opt out of ad tracking' },
     badges: [{ t: 'New policy from 1 Dec', icon: 'eye' }, { t: 'Backups not affected', icon: 'check' }] }
+  ,{ slug: 'raspberry-pi-os-daily-images-no-browser', cat: 'tech-news', bg: 'code', lay: 'left', kicker: 'RASPBERRY PI OS', h: ['Daily images,', 'no browser'], hs: 74, sub: 'Chromium and Firefox now optional', logos: ['raspberrypi'],
+    screen: { type: 'list', title: 'What changes', rows: [{ t: 'Images rebuilt every day', ok: true }, { t: 'Browser in standard image', ok: false }, { t: 'Full image keeps both', ok: true }, { t: 'Existing installs unchanged', ok: true }] },
+    badges: [{ t: 'Update about daily', icon: 'clock' }, { t: 'Fewer browser bugs', icon: 'shield' }] }
+  ,{ slug: 'mysupport-ultramob-spyware-app-store', cat: 'privacy-vpn', bg: 'nightsky', lay: 'cards', kicker: 'IPHONE AND ANDROID', h: ['Spyware hid in', 'App Store app'], hs: 70, sub: 'MySupport posed as a signal tester', logos: ['appstore'],
+    screen: { type: 'alert', appName: 'MySupport', color: '#dc2626', icon: 'bug', title: 'Hidden spyware found', text: 'Removed by Apple in October', rows: [['Microphone', 'Recorded'], ['Location', 'Tracked'], ['Downloads', 'Under 5,000', '#16a34a']], button: 'Check app permissions' },
+    badges: [{ t: 'Update your phone', icon: 'check' }, { t: 'Check Accessibility', icon: 'eye', c: '#dc2626' }] }
+  ,{ slug: 'check-if-your-email-or-password-was-leaked', cat: 'how-to', bg: 'laptop', lay: 'browser', kicker: 'FREE CHECKS', h: ['Was your email', 'leaked?'], hs: 74, sub: 'Breach and password checks', logos: ['haveibeenpwned', 'google', 'apple'],
+    screen: { type: 'list', title: 'Password check', rows: [{ t: 'Email in a breach', ok: false }, { t: 'Reused password', ok: false }, { t: '2-step sign-in on', ok: true }] },
+    badges: [{ t: 'Change reused passwords', icon: 'key' }, { t: 'Turn on 2-step', icon: 'lock' }] }
 ];
