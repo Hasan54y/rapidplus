@@ -249,4 +249,13 @@ module.exports = [
   { slug: 'how-to-tell-if-your-phone-is-hacked', cat: 'how-to', bg: 'laptop', lay: 'browser', kicker: 'STEP BY STEP', h: ['Is your phone', 'hacked?'], hs: 76, sub: 'The official checks for Android and iPhone, in order', logos: ['android', 'apple'],
     screen: { type: 'list', title: 'Phone check', rows: [{ t: 'Play Protect scan', ok: true }, { t: 'iPhone Safety Check', ok: true }, { t: 'Unknown profile found', ok: false }] },
     badges: [{ t: 'Change passwords', icon: 'key' }, { t: 'Turn on 2-step', icon: 'lock' }] }
+  ,{ slug: 'meta-muse-charm-on-sale-299', cat: 'ai', bg: 'citynight', lay: 'bignum', num: '$299 ', kicker: 'META MUSE CHARM', h: ['AI on your', 'keychain'], hs: 80, sub: 'Meta puts its Muse agent gadget on sale', logos: ['meta', 'verizon'],
+    screen: { type: 'stat', app: 'meta', appName: 'Muse Charm', label: 'US price', big: '$299', sub: 'Orders opened 1 December 2026', rows: [{ t: 'Free Verizon 5G', v: '12 months' }, { t: 'Battery', v: 'Up to 24h' }, { t: 'After year one', v: 'Not listed', c: '#dc2626' }] },
+    badges: [{ t: 'US only for now', icon: 'clock' }, { t: 'Two cameras', icon: 'eye' }] }
+  ,{ slug: 'usps-holiday-scams-fake-stamps-delivery-texts', cat: 'scams-safety', bg: 'shopping', lay: 'right', kicker: 'USPS HOLIDAY WARNING', h: ['Fake parcel', 'texts and stamps'], hs: 70, sub: 'AARP: 47% got a fake shipping alert', logos: ['usps'],
+    screen: { type: 'notif', date: 'Wednesday 2 December', items: [{ logo: 'usps', app: 'Messages', title: 'Your parcel is on hold', text: 'Tap the link to update your address' }, { icon: 'tag', c: '#d97706', app: 'Marketplace ad', title: 'Forever stamps 50% off', text: 'Bulk books, ships today' }, { icon: 'warn', c: '#dc2626', app: 'Package card', title: 'Scan to claim your gift', text: 'QR code in a parcel you never ordered' }] },
+    badges: [{ t: 'Real USPS texts have no link', icon: 'shield' }, { t: 'Forward to 7726', icon: 'check' }] }
+  ,{ slug: 'backblaze-linkedin-tracker-file-names', cat: 'privacy-vpn', bg: 'server', lay: 'bottom', kicker: 'BACKBLAZE B2', h: ['File names sent', 'to ad tracker'], hs: 72, sub: 'Second leak from the same page since 2021', logos: ['backblaze'],
+    screen: { type: 'alert', app: 'backblaze', appName: 'B2 file browser', color: '#dc2626', title: 'Sent to LinkedIn ads', text: 'When you click a file name', rows: [['File name and path', 'Sent'], ['File contents', 'Not sent', '#16a34a']], button: 'Opt out of ad tracking' },
+    badges: [{ t: 'New policy from 1 Dec', icon: 'eye' }, { t: 'Backups not affected', icon: 'check' }] }
 ];
