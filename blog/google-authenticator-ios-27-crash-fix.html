@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Google Authenticator iOS 27 Crash: The Fix | Rapid+ Blog</title>
+<meta name="description" content="Google Authenticator 5.2.2 crashed on iOS 27 and blocked 2FA codes. Google says 5.2.3 fixes it. How to update safely and avoid lockouts.">
+<meta name="theme-color" content="#ff6b00">
+<link rel="canonical" href="https://rapidplusbrowser.online/blog/google-authenticator-ios-27-crash-fix">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Rapid+ Blog">
+<meta property="og:title" content="Google Authenticator iOS 27 Crash: The Fix | Rapid+ Blog"><meta property="og:description" content="Google Authenticator 5.2.2 crashed on iOS 27 and blocked 2FA codes. Google says 5.2.3 fixes it. How to update safely and avoid lockouts.">
+<meta property="og:url" content="https://rapidplusbrowser.online/blog/google-authenticator-ios-27-crash-fix"><meta property="og:image" content="https://rapidplusbrowser.online/assets/blog/google-authenticator-ios-27-crash-fix.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="iOS 27 crash fixed in 5.2.3 in large 3D letters beside a phone showing an App crashed on launch alert, with the Google Authenticator and Apple logos"><meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-03"><meta property="article:section" content="Phones &amp; Gadgets">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Google Authenticator iOS 27 Crash: The Fix | Rapid+ Blog"><meta name="twitter:description" content="Google Authenticator 5.2.2 crashed on iOS 27 and blocked 2FA codes. Google says 5.2.3 fixes it. How to update safely and avoid lockouts."><meta name="twitter:image" content="https://rapidplusbrowser.online/assets/blog/google-authenticator-ios-27-crash-fix.jpg">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Google Authenticator Crashed on iOS 27: Version 5.2.3 Fixes It. What to Do Now","description":"Google Authenticator 5.2.2 crashed on iOS 27 and blocked 2FA codes. Google says 5.2.3 fixes it. How to update safely and avoid lockouts.","image":"https://rapidplusbrowser.online/assets/blog/google-authenticator-ios-27-crash-fix.jpg","datePublished":"2026-12-03","dateModified":"2026-12-03","author":{"@type":"Organization","name":"Rapid+ Team","url":"https://rapidplusbrowser.online/","logo":{"@type":"ImageObject","url":"https://rapidplusbrowser.online/assets/logo.png"}},"publisher":{"@type":"Organization","name":"HM Dev Studio","url":"https://rapidplusbrowser.online/","logo":{"@type":"ImageObject","url":"https://rapidplusbrowser.online/assets/logo.png"}},"mainEntityOfPage":{"0":"h","1":"t","2":"t","3":"p","4":"s","5":":","6":"/","7":"/","8":"r","9":"a","10":"p","11":"i","12":"d","13":"p","14":"l","15":"u","16":"s","17":"b","18":"r","19":"o","20":"w","21":"s","22":"e","23":"r","24":".","25":"o","26":"n","27":"l","28":"i","29":"n","30":"e","31":"/","32":"b","33":"l","34":"o","35":"g","36":"/","37":"b","38":"i","39":"n","40":"a","41":"n","42":"c","43":"e","44":"-","45":"h","46":"a","47":"c","48":"k","@id":"https://rapidplusbrowser.online/blog/google-authenticator-ios-27-crash-fix"},"wordCount":1416,"articleSection":"Phones & Gadgets"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rapidplusbrowser.online/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://rapidplusbrowser.online/blog/"},{"@type":"ListItem","position":3,"name":"Google Authenticator Crashed on iOS 27: Version 5.2.3 Fixes It. What to Do Now","item":"https://rapidplusbrowser.online/blog/google-authenticator-ios-27-crash-fix"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Did I lose my Authenticator codes?","acceptedAnswer":{"@type":"Answer","text":"Google says no. It told BleepingComputer the codes will be intact after updating to version 5.2.3. The risk comes from deleting the app while codes are stored only on the phone."}},{"@type":"Question","name":"Which version fixes the crash?","acceptedAnswer":{"@type":"Answer","text":"Google Authenticator 5.2.3, released through the App Store. Version 5.2.2 is the one that crashed."}},{"@type":"Question","name":"Was Android affected?","acceptedAnswer":{"@type":"Answer","text":"Google said the bug was limited to iOS 27. None of the reports we read mention Android problems, and ITdaily said iPads on iPadOS 27 appear to be unaffected."}},{"@type":"Question","name":"Should I reinstall the app to fix it?","acceptedAnswer":{"@type":"Answer","text":"No. Affected users said reinstalling did not help, and deleting the app can erase unsynced codes. Update to 5.2.3 instead."}},{"@type":"Question","name":"Was this a hack?","acceptedAnswer":{"@type":"Answer","text":"No. Google described it as a bug in an app update. There is no report of any account data being exposed."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="alternate" type="application/rss+xml" title="Rapid+ Blog" href="/blog/feed.xml">
+<link rel="stylesheet" href="/style.css?v=c6982f7f">
+<link rel="stylesheet" href="/blog.css?v=230e6914">
+</head>
+<body>
+<header class="bnav" id="bnav"><div class="wrap">
+  <a class="bbrand" href="/blog/"><img src="/assets/logo.png" alt=""><span>Rapid<b>+</b> Blog</span></a>
+  <nav class="bnav-cats" aria-label="Categories"><a href="/blog/category/tech-news">Tech News</a><a href="/blog/category/ai">AI</a><a href="/blog/category/hacks-breaches">Hacks & Breaches</a><a href="/blog/category/scams-safety">Scams & Safety</a><a href="/blog/category/privacy-vpn">Privacy & VPN</a><a href="/blog/category/phones-gadgets">Phones & Gadgets</a><a href="/blog/category/how-to">How-To</a></nav>
+  <div class="bnav-r">
+<button type="button" class="bicon bnotify" id="bnotify" aria-label="Get an alert for new articles" title="Get an alert for new articles" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
+    <button type="button" class="bicon" id="bsearch" aria-label="Search articles" title="Search (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>
+    <a class="btn primary sm bnav-dl" href="/download">Download</a>
+    <button type="button" class="bicon bburger" id="bburger" aria-label="Menu" aria-expanded="false" aria-controls="bmenu"><svg class="ib-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ib-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+</div>
+<nav class="bmenu" id="bmenu" aria-label="Menu">
+  <div class="bmenu-in">
+    <form class="bm-search" action="/blog/search" method="get" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input type="search" name="q" placeholder="Search articles" aria-label="Search articles" autocomplete="off"></form>
+    <p class="bmenu-h">Topics</p>
+    <ul class="bm-list">
+      <li><a href="/blog/"><span class="bm-dot" style="--cc:var(--text)"></span>All articles<i>88</i></a></li>
+      <li><a href="/blog/category/tech-news"><span class="bm-dot" style="--cc:#2563eb"></span>Tech News<i>14</i></a></li><li><a href="/blog/category/ai"><span class="bm-dot" style="--cc:#8b5cf6"></span>AI<i>8</i></a></li><li><a href="/blog/category/hacks-breaches"><span class="bm-dot" style="--cc:#e11d48"></span>Hacks & Breaches<i>24</i></a></li><li><a href="/blog/category/scams-safety"><span class="bm-dot" style="--cc:#d97706"></span>Scams & Safety<i>9</i></a></li><li><a href="/blog/category/privacy-vpn"><span class="bm-dot" style="--cc:#059669"></span>Privacy & VPN<i>13</i></a></li><li><a href="/blog/category/phones-gadgets"><span class="bm-dot" style="--cc:#0284c7"></span>Phones & Gadgets<i>10</i></a></li><li><a href="/blog/category/how-to"><span class="bm-dot" style="--cc:#ff6b00"></span>How-To<i>10</i></a></li>
+    </ul>
+    <p class="bmenu-h">Rapid+ Blog</p>
+    <div class="bm-links"><a href="/blog/about">About</a><a href="/blog/contact">Contact</a><a href="/blog/advertise">Advertise</a><a href="/blog/rss">RSS feed</a></div>
+    <a class="bm-dl" href="/download"><img src="/assets/logo.png" width="26" height="26" alt="">Download Rapid+ Browser</a>
+    <div class="bm-foot"><a href="https://www.facebook.com/rapidplusbrowser" target="_blank" rel="noopener">Facebook</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+  </div>
+</nav></header>
+<main>
+<article>
+<header class="post-head">
+  <div class="crumbs"><a href="/blog/">Rapid+ Blog</a> / <a href="/blog/category/phones-gadgets">Phones &amp; Gadgets</a></div>
+  <a class="chip" href="/blog/category/phones-gadgets">Phones &amp; Gadgets</a>
+  <h1>Google Authenticator Crashed on iOS 27: Version 5.2.3 Fixes It. What to Do Now</h1>
+  <p class="dek">Version 5.2.2 crashed on launch for some iPhones on iOS 27 and hid everyone's two-step codes. Google says 5.2.3 fixes it and codes are intact. Update, do not delete.</p>
+  <div class="byline"><img src="/assets/logo.png" alt=""><div><span><b>Rapid+ Team</b> · 3 Dec 2026 · 7 min read</span></div></div>
+</header>
+<figure class="post-hero"><img src="/assets/blog/google-authenticator-ios-27-crash-fix.jpg" width="1200" height="630" alt="iOS 27 crash fixed in 5.2.3 in large 3D letters beside a phone showing an App crashed on launch alert, with the Google Authenticator and Apple logos" fetchpriority="high"></figure>
+<div class="post-layout">
+  <nav class="post-toc" aria-label="On this page"><h4>On this page</h4><a href="#short-version">The short version</a><a href="#what-happened">What happened</a><a href="#what-google-said">What Google said</a><a href="#fix-it-now">How to fix it now</a><a href="#locked-out">If you need to sign in before the fix arrives</a><a href="#never-again">How to make sure this cannot lock you out again</a><a href="#lost-phone">What to do if your phone is lost rather than broken</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+  <div class="prose">
+<div class="note"><b>Written on 3 December 2026.</b> This article is based on reporting by BleepingComputer, ITdaily and eSecurity Planet, including the statement Google gave to BleepingComputer, plus Google's own help pages for Authenticator and backup codes. Google has not said how many people were affected or what caused the crash, and we could not confirm either.</div>
+
+<p class="lede">On Monday 30 November, Google pushed version 5.2.2 of its Authenticator app to the App Store. For some iPhone owners on iOS 27, the app then refused to open. It showed its logo for a moment and dropped back to the home screen, taking every two-step sign-in code with it. Google has since released version 5.2.3 with a fix. Here is what happened, what to do if you were hit, and how to make sure one bad update can never lock you out again.</p>
+
+<h2 id="short-version">The short version</h2>
+<ul>
+<li><b>Update, do not delete.</b> Install Google Authenticator 5.2.3 from the App Store. Deleting the app can erase codes stored only on your iPhone.</li>
+<li><b>Google says your codes are safe.</b> It told BleepingComputer the codes "will be intact" once you update.</li>
+<li><b>Only iOS 27 was affected,</b> according to Google. Reports covered iOS 27.0, 27.2.1 and the 27.3 beta. iPads on iPadOS 27 appear to be fine, ITdaily reported.</li>
+<li><b>Stuck right now?</b> Use a saved backup code, another sign-in method, or a second device that has the same codes.</li>
+<li><b>Afterwards,</b> turn on sync or export your codes, and print a fresh set of Google backup codes.</li>
+</ul>
+
+<h2 id="what-happened">What happened</h2>
+<p>BleepingComputer was among the first to report the problem on 30 November. Its report said that iPhones running iOS 27 crashed as soon as Authenticator 5.2.2 was opened, which meant users could not see the one-time codes they need to sign in to their accounts. The affected versions it listed were iOS 27.0, iOS 27.2.1 and the iOS 27.3 beta. ITdaily, citing MacRumors, also listed iOS 27.2.</p>
+<p>ITdaily said it tested the app on a phone running iOS 26, where it worked, then upgraded the same phone to iOS 27, after which the app crashed straight away. According to BleepingComputer, more than 300 people had reported the crash in a single Google support thread. The usual fixes did not help: affected users said restarting the phone, offloading and reinstalling the app, and opening it offline all failed.</p>
+<p>The cause is not public. One user suggested to BleepingComputer that the crash may be linked to Apple's UIScene lifecycle requirements, but Google has not confirmed that. eSecurity Planet noted that the App Store release notes for 5.2.3 do not explain the cause either.</p>
+
+<!--adx--><aside class="adx adx-inline" aria-label="Advertisement"><div class="adx-top"><span>Ad</span><a href="/blog/advertise">Advertise here</a></div><a class="hx hx-inline" href="https://play.google.com/store/apps/details?id=com.hmdevstudio.memento&amp;referrer=utm_source%3Drapidplusbrowser.online%26utm_medium%3Dblog-ad%26utm_campaign%3Darticle-mid" target="_blank" rel="noopener" data-ad="memento-article-mid" style="--b1:#03140a;--b2:#0a3a1c;--ac:#1fe05a;--ink:#04130a">
+  <span class="hx-fx" aria-hidden="true"><i class="hx-b1"></i><i class="hx-b2"></i><i class="hx-beam"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i></span>
+  <span class="hx-txt">
+    <span class="hx-brand"><img src="/assets/ads/memento-logo.png" width="40" height="40" alt=""><b>Memento</b></span>
+    <strong>More than a notepad. Your paperwork, remembered.</strong>
+    <span class="hx-p">Snap a receipt, warranty or ID. Memento fills in the details, finds it in seconds and reminds you before it is due.</span>
+    <span class="hx-chips"><i>Scan any document</i><i>Find it in seconds</i><i>Due-date reminders</i></span>
+    <span class="hx-cta"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M5 3.5v17l14-8.5L5 3.5z"/></svg>Get it on Google Play</span>
+  </span>
+  <span class="hx-art" aria-hidden="true"><span class="hx-glow"></span><span class="hx-ph hx-ph1"><img src="/assets/ads/memento-home.webp" width="360" height="780" alt="" loading="lazy"></span><span class="hx-toast hx-t1"><span class="hx-ti"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Receipt saved</b><small>Details filled in</small></span></span><span class="hx-toast hx-t2"><span class="hx-ti"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Warranty</b><small>22 months left</small></span></span><span class="hx-toast hx-t3"><span class="hx-ti"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><span><b>Reminder</b><small>Bill due on Friday</small></span></span><span class="hx-ring"></span></span>
+</a></aside><!--/adx-->
+<h2 id="what-google-said">What Google said</h2>
+<p>Google confirmed the bug in a statement to BleepingComputer. It said there was "a bug in the latest update" (version 5.2.2) which "affected a small set of iOS users, limited to iOS 27". According to ITdaily, Google said it paused the rollout "for a few hours to fix the code".</p>
+<p>The key line for anyone worried about losing access was this one: "Your Google Authenticator codes will be intact once you update to the new version (v5.2.3)." Google also apologised for the inconvenience. It has not said how many users were affected beyond describing them as a small set.</p>
+
+<h2 id="fix-it-now">How to fix it now</h2>
+<ol>
+<li><b>Open the App Store</b> and search for Google Authenticator, or go to your account page and check pending updates.</li>
+<li><b>Install version 5.2.3.</b> If the App Store still offers 5.2.2 or shows no update, wait a little and check again. The fix was rolling out gradually.</li>
+<li><b>Open the app and check your codes.</b> eSecurity Planet advises confirming that every account is visible after the update.</li>
+<li><b>If it still crashes,</b> restart the iPhone and try again.</li>
+<li><b>Do not delete the app</b> to "start fresh". BleepingComputer, ITdaily and eSecurity Planet all warn that removing it can wipe codes that are not synced to a Google Account. BleepingComputer quoted one user with about 50 unsynced codes that were out of reach during the crash.</li>
+</ol>
+
+<h2 id="locked-out">If you need to sign in before the fix arrives</h2>
+<p>All three reports give the same fallback options. Which one works depends on how you set up each account.</p>
+<div class="tablewrap"><table class="cmp" style="min-width:0">
+<thead><tr><th>Option</th><th>When it works</th></tr></thead>
+<tbody>
+<tr><td>Saved backup codes</td><td>If you printed or downloaded them when you turned on two-step verification</td></tr>
+<tr><td>A second device</td><td>If your codes sync to your Google Account, or you copied them to another phone or tablet</td></tr>
+<tr><td>Another sign-in method</td><td>If the account also accepts a passkey, a security key or a prompt on another device</td></tr>
+<tr><td>Your IT help desk</td><td>For work accounts, eSecurity Planet suggests contacting IT</td></tr>
+</tbody>
+</table></div>
+<p>For a Google Account, Google's help page explains how to use a backup code: sign in, choose <b>Try another way</b>, then <b>Enter one of your 8-digit backup codes</b>. Each code works only once.</p>
+
+<h2 id="never-again">How to make sure this cannot lock you out again</h2>
+<p>The people at most risk this week were those whose codes lived only on one iPhone. A few minutes of setup removes that single point of failure.</p>
+<ol>
+<li><b>Sign in to Authenticator with your Google Account.</b> Google's help page says your codes then sync across your devices, so a broken app on one phone does not mean lost codes. eSecurity Planet adds that synced codes are available on any other device signed in with the same account.</li>
+<li><b>Or export your codes to a second device.</b> If you prefer not to sync, Google describes a manual transfer: on the old phone open the menu, then <b>Transfer codes</b>, <b>Export codes</b>, choose the accounts and tap <b>Next</b>. On the other device, open <b>Transfer codes</b>, <b>Import codes</b> and scan the QR code. You may get more than one QR code.</li>
+<li><b>Get Google backup codes.</b> In your Google Account, open <b>Security &amp; sign-in</b>, then <b>2-Step Verification</b>, then <b>Backup codes</b>. Google gives you a set of 10 one-time codes you can print or download. Making a new set cancels the old one. Keep them somewhere offline, not in your email.</li>
+<li><b>Save backup codes for your other accounts too.</b> Most services that support authenticator apps offer recovery codes. Store them with your Google codes.</li>
+<li><b>Add a passkey where you can.</b> A passkey uses your phone's screen lock instead of a six-digit code, so it is a useful second route in. Our <a href="/blog/passkeys-state-2026">guide to passkeys in 2026</a> explains how to start.</li>
+</ol>
+<p>A note on sync: storing codes in your Google Account means that account becomes even more important. Protect it with a strong, unique password and keep its recovery phone and email up to date. If you are not sure whether that password has appeared in a breach, our guide on <a href="/blog/check-if-your-email-or-password-was-leaked">checking for leaked passwords</a> walks through the free tools.</p>
+
+<h2 id="lost-phone">What to do if your phone is lost rather than broken</h2>
+<p>Google's help page covers this case too. If your codes are synced, remove the lost device from your Google Account. If they are not synced, you need to visit each site where you set up Authenticator, remove the old codes and link your new device. That is slow, which is the best argument for keeping backup codes before you need them.</p>
+
+<!--adx--><aside class="adx adx-banner" aria-label="Advertisement"><div class="adx-top"><span>Ad</span><a href="/blog/advertise">Advertise here</a></div><a class="hx hx-banner" href="https://play.google.com/store/apps/details?id=com.rapidplus.browser&amp;referrer=utm_source%3Drapidplusbrowser.online%26utm_medium%3Dblog-ad%26utm_campaign%3Darticle-end" target="_blank" rel="noopener" data-ad="rapidplus-article-end" style="--b1:#190f33;--b2:#38207a;--ac:#ff6b00;--ink:#1b1330">
+  <span class="hx-fx" aria-hidden="true"><i class="hx-b1"></i><i class="hx-b2"></i><i class="hx-beam"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i></span>
+  <span class="hx-txt">
+    <span class="hx-brand"><img src="/assets/logo.png" width="40" height="40" alt=""><b>Rapid+ Browser</b></span>
+    <strong>Fast, private browsing on Android.</strong>
+    <span class="hx-p">Separate profiles for work and personal life, a proxy and VPN mode and a built-in password manager. Free.</span>
+    <span class="hx-chips"><i>Multiple profiles</i><i>Proxy / VPN mode</i><i>Password manager</i></span>
+    <span class="hx-cta"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M5 3.5v17l14-8.5L5 3.5z"/></svg>Get it on Google Play</span>
+  </span>
+  <span class="hx-art" aria-hidden="true"><span class="hx-glow"></span><span class="hx-ph hx-ph1"><img src="/assets/ads/rapidplus-light.webp" width="360" height="780" alt="" loading="lazy"></span><span class="hx-ph hx-ph2"><img src="/assets/ads/rapidplus-dark.webp" width="360" height="780" alt="" loading="lazy"></span><span class="hx-toast hx-t1"><span class="hx-ti"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><span><b>Work profile</b><small>Separate logins</small></span></span><span class="hx-toast hx-t2"><span class="hx-ti"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><span><b>VPN mode on</b><small>Your proxy, your rules</small></span></span><span class="hx-toast hx-t3"><span class="hx-ti"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg></span><span><b>Password saved</b><small>Encrypted on device</small></span></span><span class="hx-ring"></span></span>
+</a></aside><!--/adx-->
+<h2 id="faq">Frequently asked questions</h2>
+<details><summary>Did I lose my Authenticator codes?</summary><p>Google says no. It told BleepingComputer the codes will be intact after updating to version 5.2.3. The risk comes from deleting the app while codes are stored only on the phone.</p></details>
+<details><summary>Which version fixes the crash?</summary><p>Google Authenticator 5.2.3, released through the App Store. Version 5.2.2 is the one that crashed.</p></details>
+<details><summary>Was Android affected?</summary><p>Google said the bug was limited to iOS 27. None of the reports we read mention Android problems, and ITdaily said iPads on iPadOS 27 appear to be unaffected.</p></details>
+<details><summary>Should I reinstall the app to fix it?</summary><p>No. Affected users said reinstalling did not help, and deleting the app can erase unsynced codes. Update to 5.2.3 instead.</p></details>
+<details><summary>Was this a hack?</summary><p>No. Google described it as a bug in an app update. There is no report of any account data being exposed.</p></details>
+
+<h2 id="sources">Sources</h2>
+<ol class="sources">
+<li><a href="https://www.bleepingcomputer.com/news/security/google-authenticator-app-crashes-on-ios-blocks-access-to-2fa-codes/" target="_blank" rel="noopener">BleepingComputer: New Google Authenticator update locks iOS 27 users out of accounts (30 Nov 2026)</a></li>
+<li><a href="https://itdaily.com/news/security/google-authenticator-crash-ios-27/" target="_blank" rel="noopener">ITdaily: Google Authenticator crashes on iOS 27, 2FA codes unavailable (1 Dec 2026)</a></li>
+<li><a href="https://www.esecurityplanet.com/cybersecurity/news-google-authenticator-ios-27-crash-fix/" target="_blank" rel="noopener">eSecurity Planet: Google Authenticator fixes iOS 27 crash, what to do if you can't get your 2FA codes (2 Dec 2026)</a></li>
+<li><a href="https://support.google.com/accounts/answer/1066447" target="_blank" rel="noopener">Google Account Help: Get verification codes with Google Authenticator</a></li>
+<li><a href="https://support.google.com/accounts/answer/1187538" target="_blank" rel="noopener">Google Account Help: Sign in with backup codes</a></li>
+</ol>
+<div class="post-end"><img src="/assets/logo.png" alt=""><p><b>Written by the Rapid+ Team</b>. We build Rapid+ Browser for Android and Windows. Spotted a mistake or have a question? Email us at <a href="mailto:admin@rapidplusbrowser.online">admin@rapidplusbrowser.online</a>.</p></div>
+
+  </div>
+</div>
+</article>
+<section class="alt"><div class="wrap">
+  <h2 class="title">Keep reading</h2>
+  <div class="postgrid"><a class="postcard" href="/blog/gemini-4-live-translate-launch"><div class="thumb"><img src="/assets/blog/gemini-4-live-translate-launch.jpg" width="1200" height="630" alt="Live translate in 70+ tongues in large 3D letters beside a phone showing a notification saying Live translate upgraded, with the Gemini, Googletranslate logos" loading="lazy"></div><div class="txt"><span class="chip">AI</span><h3>Gemini 4 Live and Live Translate Arrive: Faster Voice AI and Headphone Translation</h3><p>Google says its new voice model replies in 0.39 seconds and translates in under two across 70+ languages. Where to find it, the glasses launch and the privacy points.</p><div class="postmeta"><span>3 Dec 2026</span><span class="dot">·</span><span>6 min read</span></div></div></a><a class="postcard" href="/blog/osaic-wealth-data-breach-3-million"><div class="thumb"><img src="/assets/blog/osaic-wealth-data-breach-3-million.jpg" width="1200" height="630" alt="SSNs and accounts taken in large 3D letters beside a phone showing People affected 3.3M" loading="lazy"></div><div class="txt"><span class="chip">Hacks &amp;amp; Breaches</span><h3>Osaic Wealth Breach: 3.3 Million Social Security Numbers Exposed. What to Do Now</h3><p>An attacker spent nine days inside the broker-dealer's systems. Names, SSNs and account numbers were taken. What was exposed, why the numbers differ and the steps to take.</p><div class="postmeta"><span>3 Dec 2026</span><span class="dot">·</span><span>6 min read</span></div></div></a><a class="postcard" href="/blog/whatsapp-iphone-ios-update-required"><div class="thumb"><img src="/assets/blog/whatsapp-iphone-ios-update-required.jpg" width="1200" height="630" alt="Update iOS or get logged out in large 3D letters beside a phone showing a Update iOS to continue alert, with the WhatsApp, Apple logos" loading="lazy"></div><div class="txt"><span class="chip">Tech News</span><h3>WhatsApp Is Logging Out iPhones on Old iOS: Why, and How to Stay Signed In</h3><p>WhatsApp says malware is hitting iPhones through an old iOS flaw. Flagged accounts are logged out, and soon every vulnerable iPhone must update. Here is how to stay in.</p><div class="postmeta"><span>3 Dec 2026</span><span class="dot">·</span><span>7 min read</span></div></div></a></div>
+</div></section>
+</main>
+<footer class="bfoot"><div class="wrap">
+  <div class="bfoot-top">
+    <div><a class="bbrand" href="/blog/"><img src="/assets/logo.png" alt=""><span>Rapid<b>+</b> Blog</span></a><p>Researched guides on privacy, browsers and the web, from the team behind Rapid+ Browser.</p></div>
+    <div class="bfoot-links"><a href="/blog/">All articles</a><a href="/blog/about">About</a><a href="/blog/contact">Contact</a><a href="/blog/advertise">Advertise</a><a href="/blog/rss">RSS feed</a><a href="/">Rapid+ Browser</a><a href="/download">Download</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/privacy#analytics" data-privacy-choice>Privacy choices</a><a href="https://www.facebook.com/rapidplusbrowser" target="_blank" rel="noopener">Facebook</a><a href="mailto:admin@rapidplusbrowser.online">admin@rapidplusbrowser.online</a></div>
+  </div>
+  <div class="copy">© 2026 HM Dev Studio · Rapid+ Blog</div>
+</div></footer>
+<div class="dlbar"><img src="/assets/logo.png" alt=""><div><b>Rapid+ Browser</b>Free, always</div><a class="btn primary" href="/download">Get app</a></div>
+<script>
+if(/\.html$/.test(location.pathname)){var cp=location.pathname.replace(/index\.html$/,'').replace(/\.html$/,'')||'/';history.replaceState(null,'',cp+location.search+location.hash)}
+</script>
+<script src="/firebase-config.js?v=13587a92"></script>
+<script type="module" src="/analytics.js?v=4f1975df"></script>
+<script type="module" src="/blog.js?v=9ed7979a"></script>
+<script type="module" src="/push.js?v=37ae4576"></script>
+</body></html>

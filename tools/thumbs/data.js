@@ -276,4 +276,13 @@ module.exports = [
   ,{ slug: 'gemini-4-live-translate-launch', cat: 'ai', bg: 'sunset', lay: 'right', kicker: 'GEMINI 4 LIVE', h: ['Live translate', 'in 70+ tongues'], hs: 72, sub: 'Google voice AI now replies in 0.39 seconds', logos: ['googlegemini', 'googletranslate'],
     screen: { type: 'notif', date: 'Wednesday 2 December', items: [{ logo: 'googletranslate', app: 'Google Translate', title: 'Live translate upgraded', text: 'Works with any headphones' }, { logo: 'googlegemini', app: 'Gemini', title: 'Gemini 4 Live', text: 'Replies in 0.39 seconds' }, { icon: 'eye', c: '#7c3aed', app: 'Glasses', title: 'On sale 10 December', text: 'US and South Korea first' }] },
     badges: [{ t: 'SynthID watermark', icon: 'shield' }, { t: 'Rolling out now', icon: 'check' }] }
+  ,{ slug: 'google-authenticator-ios-27-crash-fix', cat: 'phones-gadgets', bg: 'citynight', lay: 'left', kicker: 'GOOGLE AUTHENTICATOR', h: ['iOS 27 crash', 'fixed in 5.2.3'], hs: 72, sub: 'Update the app, do not delete it', logos: ['googleauthenticator', 'apple'],
+    screen: { type: 'alert', app: 'googleauthenticator', appName: 'Authenticator', color: '#dc2626', title: 'App crashed on launch', text: 'Version 5.2.2 on iOS 27', rows: [['2FA codes', 'Out of reach'], ['Version 5.2.3', 'Fixed', '#16a34a']], button: 'Update in App Store' },
+    badges: [{ t: 'Codes intact, says Google', icon: 'check' }, { t: 'Do not delete the app', icon: 'warn', c: '#dc2626' }] }
+  ,{ slug: 'fake-holiday-party-invite-scam', cat: 'scams-safety', bg: 'shopping', lay: 'cards', kicker: 'FTC WARNING', h: ['Fake party', 'invitations'], hs: 80, sub: 'They want your email password, not an RSVP', logos: [],
+    screen: { type: 'alert', appName: 'You are invited', color: '#dc2626', icon: 'mail', title: 'Sign in to view invite', text: 'Enter your email password', rows: [['Real invites', 'No login', '#16a34a'], ['This page', 'Phishing']], button: 'Do not sign in' },
+    badges: [{ t: 'Check the link', icon: 'eye' }, { t: 'Ask the host', icon: 'user' }] }
+  ,{ slug: 'stop-website-notification-spam', cat: 'how-to', bg: 'laptop', lay: 'browser', kicker: 'CHROME, EDGE, IPHONE', h: ['Stop spam', 'pop-up alerts'], hs: 74, sub: 'Block the site in about a minute', logos: ['chrome', 'edge', 'apple'],
+    screen: { type: 'list', title: 'Notifications', rows: [{ t: 'prize-win site', ok: false }, { t: 'virus-alert site', ok: false }, { t: 'Quieter messaging', ok: true }] },
+    badges: [{ t: 'Not a virus', icon: 'shield' }, { t: 'Block the site', icon: 'x', c: '#dc2626' }] }
 ];
