@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>pCloud Pass Breach: Encrypted Vaults Exposed | Rapid+ Blog</title>
+<meta name="description" content="pCloud Pass says attackers saw emails and encrypted vault copies on 27 November. What was exposed, what was not, and what users should do now.">
+<meta name="theme-color" content="#ff6b00">
+<link rel="canonical" href="https://rapidplusbrowser.online/blog/pcloud-pass-breach-encrypted-vaults">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Rapid+ Blog">
+<meta property="og:title" content="pCloud Pass Breach: Encrypted Vaults Exposed | Rapid+ Blog"><meta property="og:description" content="pCloud Pass says attackers saw emails and encrypted vault copies on 27 November. What was exposed, what was not, and what users should do now.">
+<meta property="og:url" content="https://rapidplusbrowser.online/blog/pcloud-pass-breach-encrypted-vaults"><meta property="og:image" content="https://rapidplusbrowser.online/assets/blog/pcloud-pass-breach-encrypted-vaults.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="pCloud vaults exposed in large 3D letters beside a phone showing a Encrypted vaults viewed alert"><meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-03"><meta property="article:section" content="Hacks &amp; Breaches">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="pCloud Pass Breach: Encrypted Vaults Exposed | Rapid+ Blog"><meta name="twitter:description" content="pCloud Pass says attackers saw emails and encrypted vault copies on 27 November. What was exposed, what was not, and what users should do now."><meta name="twitter:image" content="https://rapidplusbrowser.online/assets/blog/pcloud-pass-breach-encrypted-vaults.jpg">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"pCloud Pass Breach: Encrypted Password Vaults Exposed. What to Do Now","description":"pCloud Pass says attackers saw emails and encrypted vault copies on 27 November. What was exposed, what was not, and what users should do now.","image":"https://rapidplusbrowser.online/assets/blog/pcloud-pass-breach-encrypted-vaults.jpg","datePublished":"2026-12-03","dateModified":"2026-12-03","author":{"@type":"Organization","name":"Rapid+ Team","url":"https://rapidplusbrowser.online/","logo":{"@type":"ImageObject","url":"https://rapidplusbrowser.online/assets/logo.png"}},"publisher":{"@type":"Organization","name":"HM Dev Studio","url":"https://rapidplusbrowser.online/","logo":{"@type":"ImageObject","url":"https://rapidplusbrowser.online/assets/logo.png"}},"mainEntityOfPage":{"0":"h","1":"t","2":"t","3":"p","4":"s","5":":","6":"/","7":"/","8":"r","9":"a","10":"p","11":"i","12":"d","13":"p","14":"l","15":"u","16":"s","17":"b","18":"r","19":"o","20":"w","21":"s","22":"e","23":"r","24":".","25":"o","26":"n","27":"l","28":"i","29":"n","30":"e","31":"/","32":"b","33":"l","34":"o","35":"g","36":"/","37":"b","38":"i","39":"n","40":"a","41":"n","42":"c","43":"e","44":"-","45":"h","46":"a","47":"c","48":"k","@id":"https://rapidplusbrowser.online/blog/pcloud-pass-breach-encrypted-vaults"},"wordCount":1501,"articleSection":"Hacks & Breaches"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rapidplusbrowser.online/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://rapidplusbrowser.online/blog/"},{"@type":"ListItem","position":3,"name":"pCloud Pass Breach: Encrypted Password Vaults Exposed. What to Do Now","item":"https://rapidplusbrowser.online/blog/pcloud-pass-breach-encrypted-vaults"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Were my pCloud Pass passwords stolen?","acceptedAnswer":{"@type":"Answer","text":"Attackers could see encrypted copies of vault data. pCloud says those copies are unreadable without your master password, which it does not store. It has not said whether the copies were downloaded, so act as if they may have been."}},{"@type":"Question","name":"Do I need to change my master password?","acceptedAnswer":{"@type":"Answer","text":"pCloud says you should replace it if it is used on any other service. If it is short or simple, changing it is also sensible, but note that a new master password does not protect an old copy of the vault, so also change your most important stored passwords."}},{"@type":"Question","name":"Were my files in pCloud cloud storage affected?","acceptedAnswer":{"@type":"Answer","text":"According to pCloud, no. The company says the incident was limited to pCloud Pass and its cloud storage service was not affected."}},{"@type":"Question","name":"Why was I logged out and why did my SMS code take hours?","acceptedAnswer":{"@type":"Answer","text":"pCloud signed out every active session after the attack. It said the delayed SMS codes were caused by a surge in requests that overwhelmed its systems, and that codes should now arrive normally."}},{"@type":"Question","name":"Will pCloud email me asking for my master password?","acceptedAnswer":{"@type":"Answer","text":"No. pCloud says it will never ask for your master password or recovery words by email, phone or chat. Treat any such request as phishing."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="alternate" type="application/rss+xml" title="Rapid+ Blog" href="/blog/feed.xml">
+<link rel="stylesheet" href="/style.css?v=c6982f7f">
+<link rel="stylesheet" href="/blog.css?v=230e6914">
+</head>
+<body>
+<header class="bnav" id="bnav"><div class="wrap">
+  <a class="bbrand" href="/blog/"><img src="/assets/logo.png" alt=""><span>Rapid<b>+</b> Blog</span></a>
+  <nav class="bnav-cats" aria-label="Categories"><a href="/blog/category/tech-news">Tech News</a><a href="/blog/category/ai">AI</a><a href="/blog/category/hacks-breaches">Hacks & Breaches</a><a href="/blog/category/scams-safety">Scams & Safety</a><a href="/blog/category/privacy-vpn">Privacy & VPN</a><a href="/blog/category/phones-gadgets">Phones & Gadgets</a><a href="/blog/category/how-to">How-To</a></nav>
+  <div class="bnav-r">
+<button type="button" class="bicon bnotify" id="bnotify" aria-label="Get an alert for new articles" title="Get an alert for new articles" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
+    <button type="button" class="bicon" id="bsearch" aria-label="Search articles" title="Search (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>
+    <a class="btn primary sm bnav-dl" href="/download">Download</a>
+    <button type="button" class="bicon bburger" id="bburger" aria-label="Menu" aria-expanded="false" aria-controls="bmenu"><svg class="ib-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ib-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+</div>
+<nav class="bmenu" id="bmenu" aria-label="Menu">
+  <div class="bmenu-in">
+    <form class="bm-search" action="/blog/search" method="get" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input type="search" name="q" placeholder="Search articles" aria-label="Search articles" autocomplete="off"></form>
+    <p class="bmenu-h">Topics</p>
+    <ul class="bm-list">
+      <li><a href="/blog/"><span class="bm-dot" style="--cc:var(--text)"></span>All articles<i>91</i></a></li>
+      <li><a href="/blog/category/tech-news"><span class="bm-dot" style="--cc:#2563eb"></span>Tech News<i>14</i></a></li><li><a href="/blog/category/ai"><span class="bm-dot" style="--cc:#8b5cf6"></span>AI<i>9</i></a></li><li><a href="/blog/category/hacks-breaches"><span class="bm-dot" style="--cc:#e11d48"></span>Hacks & Breaches<i>25</i></a></li><li><a href="/blog/category/scams-safety"><span class="bm-dot" style="--cc:#d97706"></span>Scams & Safety<i>9</i></a></li><li><a href="/blog/category/privacy-vpn"><span class="bm-dot" style="--cc:#059669"></span>Privacy & VPN<i>14</i></a></li><li><a href="/blog/category/phones-gadgets"><span class="bm-dot" style="--cc:#0284c7"></span>Phones & Gadgets<i>10</i></a></li><li><a href="/blog/category/how-to"><span class="bm-dot" style="--cc:#ff6b00"></span>How-To<i>10</i></a></li>
+    </ul>
+    <p class="bmenu-h">Rapid+ Blog</p>
+    <div class="bm-links"><a href="/blog/about">About</a><a href="/blog/contact">Contact</a><a href="/blog/advertise">Advertise</a><a href="/blog/rss">RSS feed</a></div>
+    <a class="bm-dl" href="/download"><img src="/assets/logo.png" width="26" height="26" alt="">Download Rapid+ Browser</a>
+    <div class="bm-foot"><a href="https://www.facebook.com/rapidplusbrowser" target="_blank" rel="noopener">Facebook</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+  </div>
+</nav></header>
+<main>
+<article>
+<header class="post-head">
+  <div class="crumbs"><a href="/blog/">Rapid+ Blog</a> / <a href="/blog/category/hacks-breaches">Hacks &amp; Breaches</a></div>
+  <a class="chip" href="/blog/category/hacks-breaches">Hacks &amp; Breaches</a>
+  <h1>pCloud Pass Breach: Encrypted Password Vaults Exposed. What to Do Now</h1>
+  <p class="dek">Attackers could see email addresses and encrypted copies of pCloud Pass vaults. Why a strong master password now matters, and the steps to take today.</p>
+  <div class="byline"><img src="/assets/logo.png" alt=""><div><span><b>Rapid+ Team</b> · 3 Dec 2026 · 7 min read</span></div></div>
+</header>
+<figure class="post-hero"><img src="/assets/blog/pcloud-pass-breach-encrypted-vaults.jpg" width="1200" height="630" alt="pCloud vaults exposed in large 3D letters beside a phone showing a Encrypted vaults viewed alert" fetchpriority="high"></figure>
+<div class="post-layout">
+  <nav class="post-toc" aria-label="On this page"><h4>On this page</h4><a href="#short-version">The short version</a><a href="#what-happened">What happened</a><a href="#what-was-exposed">What was exposed, and what was not</a><a href="#why-encrypted-vaults-still-matter">Why an encrypted vault is still a risk</a><a href="#what-to-do-now">What to do now if you use pCloud Pass</a><a href="#phishing-warning">Expect phishing using your email address</a><a href="#open-questions">What we still do not know</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+  <div class="prose">
+<div class="note"><b>Written on 3 December 2026.</b> This is based on reporting by BleepingComputer, CyberInsider and Hackread, which quote the notices pCloud sent to users after the attack. pCloud has not said how many accounts were affected, how the attackers got in, or whether the encrypted vault copies were downloaded, so we do not guess at any of those.</div>
+
+<p class="lede">pCloud Pass, the password manager from cloud storage company pCloud, has told users that attackers were able to see their email addresses and encrypted copies of their password vaults. The company says the vaults cannot be read without each user's master password, which it never receives. That is true, and it is also why the next step matters: a copied vault can be attacked offline, where the only protection left is the strength of the password you chose.</p>
+
+<h2 id="short-version">The short version</h2>
+<ul>
+<li>Attackers got into pCloud Pass systems on 27 November 2026. pCloud says it detected and stopped the intrusion "within hours on the same day."</li>
+<li>Exposed: account email addresses (readable) and encrypted copies of pCloud Pass vault data, which pCloud describes as "unreadable" without the master password.</li>
+<li>pCloud says master passwords were not affected and that its separate cloud storage service was not involved.</li>
+<li>The company fixed the flaw, signed out every active session and notified the authorities. It has not given a number of affected users.</li>
+<li>If your master password is used anywhere else, change it now. Then change the passwords for your email and bank, and turn on two-factor authentication.</li>
+</ul>
+
+<h2 id="what-happened">What happened</h2>
+<p>The first sign came on Friday, 27 November. Users began receiving alerts that a new device had connected to their pCloud Pass accounts. According to CyberInsider, the alerts named an unfamiliar device called "pd". Hackread reports that the alerts listed two IP addresses linked to pCloud's own infrastructure in Luxembourg. Some of the people who received them had two-factor authentication switched on, and several saw no strange devices when they checked their accounts.</p>
+<p>That same day pCloud said the email addresses of a "small number" of users had been exposed. Three days later, on 30 November, it sent a fuller notice. According to BleepingComputer, which reported the second notice on 2 December, the company confirmed that attackers could see encrypted copies of vault data as well as readable email addresses.</p>
+<p>In the notice quoted by Hackread, pCloud says attackers could see "a fully encrypted copy of your pCloud Pass data (unreadable)." The company says only the user's master password can open that data, and that the vaults are encrypted on the user's own device.</p>
+<p>There was a side effect. Many users found themselves logged out and then waited hours for SMS verification codes. BleepingComputer reports that pCloud blamed a surge of code requests that overwhelmed its systems, and said codes should now arrive normally.</p>
+
+<!--adx--><aside class="adx adx-inline" aria-label="Advertisement"><div class="adx-top"><span>Ad</span><a href="/blog/advertise">Advertise here</a></div><a class="hx hx-inline" href="https://play.google.com/store/apps/details?id=com.rapidplus.browser&amp;referrer=utm_source%3Drapidplusbrowser.online%26utm_medium%3Dblog-ad%26utm_campaign%3Darticle-mid" target="_blank" rel="noopener" data-ad="rapidplus-article-mid" style="--b1:#190f33;--b2:#38207a;--ac:#ff6b00;--ink:#1b1330">
+  <span class="hx-fx" aria-hidden="true"><i class="hx-b1"></i><i class="hx-b2"></i><i class="hx-beam"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i></span>
+  <span class="hx-txt">
+    <span class="hx-brand"><img src="/assets/logo.png" width="40" height="40" alt=""><b>Rapid+ Browser</b></span>
+    <strong>Fast, private browsing on Android.</strong>
+    <span class="hx-p">Separate profiles for work and personal life, a proxy and VPN mode and a built-in password manager. Free.</span>
+    <span class="hx-chips"><i>Multiple profiles</i><i>Proxy / VPN mode</i><i>Password manager</i></span>
+    <span class="hx-cta"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M5 3.5v17l14-8.5L5 3.5z"/></svg>Get it on Google Play</span>
+  </span>
+  <span class="hx-art" aria-hidden="true"><span class="hx-glow"></span><span class="hx-ph hx-ph1"><img src="/assets/ads/rapidplus-light.webp" width="360" height="780" alt="" loading="lazy"></span><span class="hx-toast hx-t1"><span class="hx-ti"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><span><b>Work profile</b><small>Separate logins</small></span></span><span class="hx-toast hx-t2"><span class="hx-ti"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><span><b>VPN mode on</b><small>Your proxy, your rules</small></span></span><span class="hx-toast hx-t3"><span class="hx-ti"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg></span><span><b>Password saved</b><small>Encrypted on device</small></span></span><span class="hx-ring"></span></span>
+</a></aside><!--/adx-->
+<h2 id="what-was-exposed">What was exposed, and what was not</h2>
+<div class="tablewrap"><table class="cmp" style="min-width:0">
+<thead><tr><th>Item</th><th>Status, according to pCloud</th></tr></thead>
+<tbody>
+<tr><td>Account email addresses</td><td>Exposed and readable</td></tr>
+<tr><td>pCloud Pass vault data (passwords, payment cards, notes)</td><td>Encrypted copies could be viewed. pCloud has not said if they were downloaded</td></tr>
+<tr><td>Master passwords</td><td>Not affected. pCloud says it never receives or stores them</td></tr>
+<tr><td>pCloud cloud storage (files)</td><td>Not affected, according to the company</td></tr>
+<tr><td>Number of users</td><td>Not disclosed</td></tr>
+<tr><td>How attackers got in</td><td>Not disclosed</td></tr>
+</tbody></table></div>
+<p>CyberInsider notes that pCloud Pass stores passwords, payment card details and notes, all encrypted on the device. One threat research site has claimed the attackers used an unpatched flaw in pCloud's backend, but none of the reports we read could confirm that, and pCloud has only said that it has fixed the flaw.</p>
+
+<h2 id="why-encrypted-vaults-still-matter">Why an encrypted vault is still a risk</h2>
+<p>A password manager that encrypts on your device, often called zero knowledge, is designed for exactly this moment. Even if someone steals the company's copy, they get scrambled data. The weak point is the master password.</p>
+<p>When attackers hold a copy of an encrypted vault, they can try to guess the master password on their own computers, as many times as they like. Login rate limits do not apply. Two-factor authentication does not apply either, because they are not logging in. A long, unique master password can hold out for a very long time. A short one, or one already leaked in another breach, may not.</p>
+<p>Both BleepingComputer and CyberInsider point to the 2022 LastPass breach as the warning. Encrypted vaults stolen then were later cracked where master passwords were weak, and that fed cryptocurrency thefts for years afterwards. Nobody has shown that the pCloud copies were taken, but pCloud has not ruled it out, so the safe assumption is that they might have been.</p>
+<p>This is the third password manager incident in a month. Hackread lists mSecure, whose maker said an attacker obtained an encrypted database of users, and 1Password, which said an attacker copied customer records and source code but not vaults. We covered that one in <a href="/blog/1password-breach-november-2026">our 1Password breach explainer</a>.</p>
+
+<h2 id="what-to-do-now">What to do now if you use pCloud Pass</h2>
+<p>These steps follow pCloud's own advice as reported by CyberInsider and Hackread, in the order we would do them.</p>
+<ol>
+<li><b>Check your master password.</b> If you have ever used it, or something close to it, on any other site, change it today. Pick a long passphrase of several unrelated words that you have never used anywhere.</li>
+<li><b>Change your most important passwords.</b> Start with your main email account, then banking, then any cryptocurrency wallets or exchanges stored in the vault. Changing them makes any copy of the old vault useless for those accounts.</li>
+<li><b>Move crypto recovery phrases.</b> If you kept a wallet seed phrase in pCloud Pass, treat that wallet as exposed if your master password was weak, and consider moving funds to a new wallet.</li>
+<li><b>Reset two-factor authentication.</b> pCloud suggests turning on 2FA for pCloud Pass, or, if you already use it, setting it up again in an authenticator app and saving fresh backup codes.</li>
+<li><b>Check for leaked passwords.</b> Our guide on <a href="/blog/check-if-your-email-or-password-was-leaked">how to check if your email or password was leaked</a> shows how to find out if your master password already appears in breach lists.</li>
+</ol>
+
+<h2 id="phishing-warning">Expect phishing using your email address</h2>
+<p>Readable email addresses are the part of this breach that criminals can use straight away. Expect messages that look like they come from pCloud, warning of a "security problem" and asking you to verify your account.</p>
+<p>pCloud says it will never ask for your master password or recovery words by email, phone or chat. Any message that does is a scam. If you want to check your account, open the pCloud Pass app or type the address yourself instead of tapping a link.</p>
+<p>Unexpected sign-in links are a common trick. A browser with a tracker and ad blocker, such as Rapid+, can cut down the number of shady ad and tracking domains a page loads, but no blocker can tell a well made fake login page from the real one. Typing the address yourself is still the safest habit.</p>
+
+<h2 id="open-questions">What we still do not know</h2>
+<p>pCloud has not said how many people were affected, how the attackers got in, or whether the new device alerts some 2FA users saw meant that logins actually succeeded. Hackread reports that the company has not answered those questions, and BleepingComputer said it had contacted pCloud and was waiting for a reply.</p>
+<p>John Strand of Black Hills Information Security told Hackread that password managers are an "exceptionally attractive target" for attackers. That is the reason to keep a strong master password, even with a provider that has a clean record.</p>
+
+<!--adx--><aside class="adx adx-banner" aria-label="Advertisement"><div class="adx-top"><span>Ad</span><a href="/blog/advertise">Advertise here</a></div><a class="hx hx-banner" href="https://play.google.com/store/apps/details?id=com.hmdevstudio.memento&amp;referrer=utm_source%3Drapidplusbrowser.online%26utm_medium%3Dblog-ad%26utm_campaign%3Darticle-end" target="_blank" rel="noopener" data-ad="memento-article-end" style="--b1:#03140a;--b2:#0a3a1c;--ac:#1fe05a;--ink:#04130a">
+  <span class="hx-fx" aria-hidden="true"><i class="hx-b1"></i><i class="hx-b2"></i><i class="hx-beam"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i></span>
+  <span class="hx-txt">
+    <span class="hx-brand"><img src="/assets/ads/memento-logo.png" width="40" height="40" alt=""><b>Memento</b></span>
+    <strong>More than a notepad. Your paperwork, remembered.</strong>
+    <span class="hx-p">Snap a receipt, warranty or ID. Memento fills in the details, finds it in seconds and reminds you before it is due.</span>
+    <span class="hx-chips"><i>Scan any document</i><i>Find it in seconds</i><i>Due-date reminders</i></span>
+    <span class="hx-cta"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M5 3.5v17l14-8.5L5 3.5z"/></svg>Get it on Google Play</span>
+  </span>
+  <span class="hx-art" aria-hidden="true"><span class="hx-glow"></span><span class="hx-ph hx-ph1"><img src="/assets/ads/memento-home.webp" width="360" height="780" alt="" loading="lazy"></span><span class="hx-ph hx-ph2"><img src="/assets/ads/memento-detail.webp" width="360" height="780" alt="" loading="lazy"></span><span class="hx-toast hx-t1"><span class="hx-ti"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Receipt saved</b><small>Details filled in</small></span></span><span class="hx-toast hx-t2"><span class="hx-ti"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Warranty</b><small>22 months left</small></span></span><span class="hx-toast hx-t3"><span class="hx-ti"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><span><b>Reminder</b><small>Bill due on Friday</small></span></span><span class="hx-ring"></span></span>
+</a></aside><!--/adx-->
+<h2 id="faq">Frequently asked questions</h2>
+<details><summary>Were my pCloud Pass passwords stolen?</summary><p>Attackers could see encrypted copies of vault data. pCloud says those copies are unreadable without your master password, which it does not store. It has not said whether the copies were downloaded, so act as if they may have been.</p></details>
+<details><summary>Do I need to change my master password?</summary><p>pCloud says you should replace it if it is used on any other service. If it is short or simple, changing it is also sensible, but note that a new master password does not protect an old copy of the vault, so also change your most important stored passwords.</p></details>
+<details><summary>Were my files in pCloud cloud storage affected?</summary><p>According to pCloud, no. The company says the incident was limited to pCloud Pass and its cloud storage service was not affected.</p></details>
+<details><summary>Why was I logged out and why did my SMS code take hours?</summary><p>pCloud signed out every active session after the attack. It said the delayed SMS codes were caused by a surge in requests that overwhelmed its systems, and that codes should now arrive normally.</p></details>
+<details><summary>Will pCloud email me asking for my master password?</summary><p>No. pCloud says it will never ask for your master password or recovery words by email, phone or chat. Treat any such request as phishing.</p></details>
+
+<h2 id="sources">Sources</h2>
+<ol class="sources">
+<li><a href="https://www.bleepingcomputer.com/news/security/pcloud-confirms-hackers-accessed-encrypted-password-vaults/" target="_blank" rel="noopener">BleepingComputer: pCloud confirms hackers accessed encrypted password vaults (2 Dec 2026)</a></li>
+<li><a href="https://cyberinsider.com/pcloud-pass-data-breach-encrypted-vaults/" target="_blank" rel="noopener">CyberInsider: pCloud says last week's breach exposed encrypted password vaults (2 Dec 2026)</a></li>
+<li><a href="https://hackread.com/pcloud-pass-breach-exposes-user-emails-vault-data/" target="_blank" rel="noopener">Hackread: pCloud Pass breach exposes user emails and encrypted vault data (2 Dec 2026)</a></li>
+</ol>
+<div class="post-end"><img src="/assets/logo.png" alt=""><p><b>Written by the Rapid+ Team</b>. We build Rapid+ Browser for Android and Windows. Spotted a mistake or have a question? Email us at <a href="mailto:admin@rapidplusbrowser.online">admin@rapidplusbrowser.online</a>.</p></div>
+
+  </div>
+</div>
+</article>
+<section class="alt"><div class="wrap">
+  <h2 class="title">Keep reading</h2>
+  <div class="postgrid"><a class="postcard" href="/blog/astrotalk-blinkit-installed-apps-check"><div class="thumb"><img src="/assets/blog/astrotalk-blinkit-installed-apps-check.jpg" width="1200" height="630" alt="Apps that check your other apps in large 3D letters beside a phone showing a list titled Apps it looks for, with the Android logo" loading="lazy"></div><div class="txt"><span class="chip">Privacy &amp;amp; VPN</span><h3>AstroTalk and Blinkit Check Which Apps You Have: What Android Lets Apps See</h3><p>A code review says AstroTalk looks for 787 named apps, from period trackers to loan apps. Blinkit logs Wi-Fi names. What the companies say and what you can do.</p><div class="postmeta"><span>3 Dec 2026</span><span class="dot">·</span><span>8 min read</span></div></div></a><a class="postcard" href="/blog/fake-holiday-party-invite-scam"><div class="thumb"><img src="/assets/blog/fake-holiday-party-invite-scam.jpg" width="1200" height="630" alt="Fake party invitations in large 3D letters beside a phone showing a Sign in to view invite alert" loading="lazy"></div><div class="txt"><span class="chip">Scams &amp;amp; Safety</span><h3>Fake Party Invitation Scam: How to Spot a Phishing Evite or Paperless Post</h3><p>Fake Evite and Paperless Post invitations ask for your email password to view the details. The FTC, Paperless Post and Evite explain how to spot them and what to do if you clicked.</p><div class="postmeta"><span>3 Dec 2026</span><span class="dot">·</span><span>7 min read</span></div></div></a><a class="postcard" href="/blog/gemini-4-live-translate-launch"><div class="thumb"><img src="/assets/blog/gemini-4-live-translate-launch.jpg" width="1200" height="630" alt="Live translate in 70+ tongues in large 3D letters beside a phone showing a notification saying Live translate upgraded, with the Gemini, Googletranslate logos" loading="lazy"></div><div class="txt"><span class="chip">AI</span><h3>Gemini 4 Live and Live Translate Arrive: Faster Voice AI and Headphone Translation</h3><p>Google says its new voice model replies in 0.39 seconds and translates in under two across 70+ languages. Where to find it, the glasses launch and the privacy points.</p><div class="postmeta"><span>3 Dec 2026</span><span class="dot">·</span><span>6 min read</span></div></div></a></div>
+</div></section>
+</main>
+<footer class="bfoot"><div class="wrap">
+  <div class="bfoot-top">
+    <div><a class="bbrand" href="/blog/"><img src="/assets/logo.png" alt=""><span>Rapid<b>+</b> Blog</span></a><p>Researched guides on privacy, browsers and the web, from the team behind Rapid+ Browser.</p></div>
+    <div class="bfoot-links"><a href="/blog/">All articles</a><a href="/blog/about">About</a><a href="/blog/contact">Contact</a><a href="/blog/advertise">Advertise</a><a href="/blog/rss">RSS feed</a><a href="/">Rapid+ Browser</a><a href="/download">Download</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/privacy#analytics" data-privacy-choice>Privacy choices</a><a href="https://www.facebook.com/rapidplusbrowser" target="_blank" rel="noopener">Facebook</a><a href="mailto:admin@rapidplusbrowser.online">admin@rapidplusbrowser.online</a></div>
+  </div>
+  <div class="copy">© 2026 HM Dev Studio · Rapid+ Blog</div>
+</div></footer>
+<div class="dlbar"><img src="/assets/logo.png" alt=""><div><b>Rapid+ Browser</b>Free, always</div><a class="btn primary" href="/download">Get app</a></div>
+<script>
+if(/\.html$/.test(location.pathname)){var cp=location.pathname.replace(/index\.html$/,'').replace(/\.html$/,'')||'/';history.replaceState(null,'',cp+location.search+location.hash)}
+</script>
+<script src="/firebase-config.js?v=13587a92"></script>
+<script type="module" src="/analytics.js?v=4f1975df"></script>
+<script type="module" src="/blog.js?v=9ed7979a"></script>
+<script type="module" src="/push.js?v=37ae4576"></script>
+</body></html>

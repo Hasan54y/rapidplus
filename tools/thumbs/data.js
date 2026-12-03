@@ -285,4 +285,13 @@ module.exports = [
   ,{ slug: 'stop-website-notification-spam', cat: 'how-to', bg: 'laptop', lay: 'browser', kicker: 'CHROME, EDGE, IPHONE', h: ['Stop spam', 'pop-up alerts'], hs: 74, sub: 'Block the site in about a minute', logos: ['chrome', 'edge', 'apple'],
     screen: { type: 'list', title: 'Notifications', rows: [{ t: 'prize-win site', ok: false }, { t: 'virus-alert site', ok: false }, { t: 'Quieter messaging', ok: true }] },
     badges: [{ t: 'Not a virus', icon: 'shield' }, { t: 'Block the site', icon: 'x', c: '#dc2626' }] }
+  ,{ slug: 'pcloud-pass-breach-encrypted-vaults', cat: 'hacks-breaches', bg: 'server', lay: 'center', kicker: 'PCLOUD PASS BREACH', h: ['pCloud vaults', 'exposed'], hs: 80, sub: 'Encrypted vaults seen, emails exposed', logos: [], person: true,
+    screen: { type: 'alert', appName: 'pCloud Pass', color: '#dc2626', icon: 'lock', title: 'Encrypted vaults viewed', text: 'Attack on 27 November', rows: [['Email addresses', 'Exposed'], ['Master password', 'Not stored', '#16a34a']], button: 'Change master password' },
+    badges: [{ t: 'Turn on 2FA', icon: 'lock' }, { t: 'Phishing expected', icon: 'warn', c: '#dc2626' }] }
+  ,{ slug: 'astrotalk-blinkit-installed-apps-check', cat: 'privacy-vpn', bg: 'citynight', lay: 'bignum', num: '787  ', kicker: 'ANDROID APP PRIVACY', h: ['Apps that check', 'your other apps'], hs: 70, sub: 'AstroTalk and Blinkit under scrutiny', logos: ['android'],
+    screen: { type: 'list', title: 'Apps it looks for', rows: [{ t: 'Period trackers', ok: false }, { t: 'Loan apps', ok: false }, { t: 'Therapy apps', ok: false }, { t: 'Consent prompt', v: 'None' }] },
+    badges: [{ t: 'No permission prompt', icon: 'eye' }, { t: 'Uninstall to stop', icon: 'x', c: '#dc2626' }] }
+  ,{ slug: 'perplexity-ai-agent-attack-cloud-credentials', cat: 'ai', bg: 'code', lay: 'right', kicker: 'AI AGENT ATTACK', h: ['AI hacker hit', 'Perplexity'], hs: 76, sub: '48,000 requests in 13 minutes, and it failed', logos: ['perplexity'],
+    screen: { type: 'stat', appName: 'Perplexity', label: '48,000 requests in', big: '13 min', sub: 'Peak sweep on 2 November', rows: [{ t: 'Cloud keys stolen', v: 'None', c: '#16a34a' }, { t: 'Other firms hit', v: '2', c: '#dc2626' }, { t: 'Agent harness', v: 'Cairn' }] },
+    badges: [{ t: 'Controls held', icon: 'shield' }, { t: 'Two firms breached', icon: 'warn', c: '#dc2626' }] }
 ];
