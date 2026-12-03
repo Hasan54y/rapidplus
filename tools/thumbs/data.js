@@ -267,4 +267,13 @@ module.exports = [
   ,{ slug: 'check-if-your-email-or-password-was-leaked', cat: 'how-to', bg: 'laptop', lay: 'browser', kicker: 'FREE CHECKS', h: ['Was your email', 'leaked?'], hs: 74, sub: 'Breach and password checks', logos: ['haveibeenpwned', 'google', 'apple'],
     screen: { type: 'list', title: 'Password check', rows: [{ t: 'Email in a breach', ok: false }, { t: 'Reused password', ok: false }, { t: '2-step sign-in on', ok: true }] },
     badges: [{ t: 'Change reused passwords', icon: 'key' }, { t: 'Turn on 2-step', icon: 'lock' }] }
+  ,{ slug: 'whatsapp-iphone-ios-update-required', cat: 'tech-news', bg: 'nightsky', lay: 'center', kicker: 'WHATSAPP ON IPHONE', h: ['Update iOS or', 'get logged out'], hs: 70, sub: 'WhatsApp blocks iPhones on vulnerable iOS versions', logos: ['whatsapp', 'apple'],
+    screen: { type: 'alert', app: 'whatsapp', appName: 'WhatsApp', color: '#dc2626', title: 'Update iOS to continue', text: 'Your iOS version is vulnerable', rows: [['Coruna', 'iOS 13 to 17.2.1'], ['DarkSword', 'iOS 18.4 to 18.7'], ['Latest iOS', 'Safe', '#16a34a']], button: 'Open Software Update' },
+    badges: [{ t: 'Settings, General, Update', icon: 'check' }, { t: 'Not a WhatsApp bug', icon: 'warn', c: '#dc2626' }] }
+  ,{ slug: 'osaic-wealth-data-breach-3-million', cat: 'hacks-breaches', bg: 'hacker', lay: 'bignum', num: '3.3M ', kicker: 'OSAIC WEALTH BREACH', h: ['SSNs and', 'accounts taken'], hs: 76, sub: 'Investors hit by a nine-day intrusion', logos: [], person: true,
+    screen: { type: 'stat', appName: 'Osaic Wealth', label: 'People affected', big: '3.3M', sub: 'Oregon register: 3,336,120', rows: [{ t: 'Social Security no.', v: 'Taken', c: '#dc2626' }, { t: 'Account numbers', v: 'Taken', c: '#dc2626' }, { t: 'Credit monitoring', v: '12 months' }] },
+    badges: [{ t: 'Freeze your credit', icon: 'lock' }, { t: 'Phishing expected', icon: 'warn', c: '#dc2626' }] }
+  ,{ slug: 'gemini-4-live-translate-launch', cat: 'ai', bg: 'sunset', lay: 'right', kicker: 'GEMINI 4 LIVE', h: ['Live translate', 'in 70+ tongues'], hs: 72, sub: 'Google voice AI now replies in 0.39 seconds', logos: ['googlegemini', 'googletranslate'],
+    screen: { type: 'notif', date: 'Wednesday 2 December', items: [{ logo: 'googletranslate', app: 'Google Translate', title: 'Live translate upgraded', text: 'Works with any headphones' }, { logo: 'googlegemini', app: 'Gemini', title: 'Gemini 4 Live', text: 'Replies in 0.39 seconds' }, { icon: 'eye', c: '#7c3aed', app: 'Glasses', title: 'On sale 10 December', text: 'US and South Korea first' }] },
+    badges: [{ t: 'SynthID watermark', icon: 'shield' }, { t: 'Rolling out now', icon: 'check' }] }
 ];
