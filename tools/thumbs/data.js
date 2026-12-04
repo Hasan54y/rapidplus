@@ -237,7 +237,7 @@ module.exports = [
   { slug: 'chatgpt-codex-shared-usage-limits-december', cat: 'ai', bg: 'code', lay: 'left', kicker: 'CHATGPT LIMITS CHANGE', h: ['One allowance', 'for everything'], hs: 70, sub: 'ChatGPT and Codex share one usage pool on paid plans from December', logos: [],
     screen: { type: 'list', title: 'Shared usage', rows: [{ t: 'ChatGPT and Codex: one pool', ok: true }, { t: 'Instant chats not counted', ok: true }, { t: 'Plan limits not published', ok: false }, { t: 'Check Settings, then Usage', ok: true }] },
     badges: [{ t: 'Plus, Pro, Business', icon: 'clock' }, { t: 'From December', icon: 'eye' }] },
-  { slug: 'allstate-outage-second-week-what-customers-can-do', cat: 'tech-news', bg: 'aerial', lay: 'bottom', kicker: 'INSURER OUTAGE', h: ['Allstate down', 'for a week'], hs: 78, sub: 'Logins, policies and online claims hit since 23 November', logos: [],
+  { slug: 'allstate-outage-second-week-what-customers-can-do', cat: 'tech-news', bg: 'aerial', lay: 'browser', kicker: 'INSURER OUTAGE', h: ['Allstate down', 'for a week'], hs: 78, sub: 'Logins, policies and online claims hit since 23 November', logos: [],
     screen: { type: 'alert', appName: 'Allstate', color: '#dc2626', title: 'Service interruption', text: 'Cause still not explained', rows: [['Online claims', 'Disrupted'], ['Late fees', 'None', '#16a34a']], button: 'Call your agent' },
     badges: [{ t: 'No coverage loss', icon: 'check' }, { t: 'Cause unknown', icon: 'warn', c: '#dc2626' }] },
   { slug: 'android-17-december-2026-update', cat: 'phones-gadgets', bg: 'sunset', lay: 'center', kicker: 'ANDROID DECEMBER DROP', h: ['Android 17', 'December update'], hs: 72, sub: 'Tap to share leaves the Pixel, plus new scam call protection', logos: ['android'],
@@ -294,4 +294,13 @@ module.exports = [
   ,{ slug: 'perplexity-ai-agent-attack-cloud-credentials', cat: 'ai', bg: 'code', lay: 'right', kicker: 'AI AGENT ATTACK', h: ['AI hacker hit', 'Perplexity'], hs: 76, sub: '48,000 requests in 13 minutes, and it failed', logos: ['perplexity'],
     screen: { type: 'stat', appName: 'Perplexity', label: '48,000 requests in', big: '13 min', sub: 'Peak sweep on 2 November', rows: [{ t: 'Cloud keys stolen', v: 'None', c: '#16a34a' }, { t: 'Other firms hit', v: '2', c: '#dc2626' }, { t: 'Agent harness', v: 'Cairn' }] },
     badges: [{ t: 'Controls held', icon: 'shield' }, { t: 'Two firms breached', icon: 'warn', c: '#dc2626' }] }
+  ,{ slug: 'discord-privacy-policy-changes-december-15', cat: 'privacy-vpn', bg: 'nightsky', lay: 'left', kicker: 'DISCORD NEW TERMS', h: ['Ad IDs and', 'web messages'], hs: 74, sub: 'New privacy policy starts 15 December', logos: ['discord'],
+    screen: { type: 'list', title: 'Check these settings', rows: [{ t: 'Sponsored content', v: 'Limit' }, { t: 'Personalization', v: 'Limit' }, { t: 'Messages on web', ok: false }, { t: 'Arbitration opt-out', v: 'Email' }] },
+    badges: [{ t: 'Starts 15 December', icon: 'clock' }, { t: 'Data and Privacy', icon: 'eye' }] }
+  ,{ slug: 'ai-voice-clone-bail-scam-warning', cat: 'scams-safety', bg: 'citynight', lay: 'cards', kicker: 'SHERIFF WARNING', h: ['Fake son,', 'real panic'], hs: 84, sub: 'AI cloned voice demands bail money', logos: [],
+    screen: { type: 'alert', appName: 'Incoming call', color: '#dc2626', icon: 'user', title: 'Dad, I crashed', text: 'Talk to my bail bondsman', rows: [['Voice', 'AI clone'], ['Pay by', 'Gift cards']], button: 'Hang up, call back' },
+    badges: [{ t: 'Use a family safe word', icon: 'key' }, { t: 'Never pay by gift card', icon: 'x', c: '#dc2626' }] }
+  ,{ slug: 'lost-stolen-phone-find-lock-erase', cat: 'how-to', bg: 'aerial', lay: 'browser', kicker: 'ANDROID AND IPHONE', h: ['Lost phone?', 'Lock it first'], hs: 78, sub: 'Find, lock and erase it from any browser', logos: ['android', 'apple'],
+    screen: { type: 'list', title: 'Lost phone steps', rows: [{ t: 'Locate on map', ok: true }, { t: 'Lock: Lost Mode', ok: true }, { t: 'Call your carrier', ok: true }, { t: 'Erase last', v: 'Last' }] },
+    badges: [{ t: 'Lock before you erase', icon: 'lock' }, { t: 'Keep it in Find My', icon: 'check' }] }
 ];
