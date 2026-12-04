@@ -311,6 +311,15 @@ module.exports = [
     badges: [{ t: 'Settings, Account, Username', icon: 'key' }, { t: 'In beta now', icon: 'clock' }] },
   { slug: 'apple-app-store-awards-2026-winners', cat: 'phones-gadgets', bg: 'sunset', lay: 'bottom', kicker: 'APP STORE AWARDS 2026', h: ['iPhone App', 'of the Year'], hs: 80, sub: '17 winners picked from 45 finalists', logos: ['apple', 'appstore'],
     screen: { type: 'list', title: '2026 winners', rows: [{ t: '(Not Boring) Camera', v: 'iPhone' }, { t: 'BALL x PIT', v: 'Game' }, { t: 'Things 3', v: 'Mac' }, { t: 'Letterboxd', v: 'TV' }] },
-    badges: [{ t: '17 winners', icon: 'check' }, { t: 'Check the developer', icon: 'eye' }] }
+    badges: [{ t: '17 winners', icon: 'check' }, { t: 'Check the developer', icon: 'eye' }] },
+  { slug: 'banks-ssn-reddit-x-ad-trackers', cat: 'privacy-vpn', bg: 'laptop', lay: 'browser', kicker: 'BANK FORMS LEAKED', h: ['Your SSN', 'sent to ads'], hs: 80, sub: 'Trackers fired before you hit submit', logos: ['reddit', 'x'],
+    screen: { type: 'list', title: 'Sent to ad trackers', rows: [{ t: 'Social Security no.', ok: false }, { t: 'Email address', ok: false }, { t: 'Phone number', ok: false }, { t: 'Form submitted?', v: 'No' }] },
+    badges: [{ t: '8 banks found', icon: 'warn' }, { t: 'Only 1 removed code', icon: 'x', c: '#dc2626' }] },
+  { slug: 'amazon-ergo-open-weight-model', cat: 'ai', bg: 'server', lay: 'bignum', num: '1.1T', kicker: 'AMAZON OPEN MODEL', h: ['Meet Ergo', 'open weights'], hs: 76, sub: 'Free weights, 55B active parameters', logos: ['huggingface'],
+    screen: { type: 'stat', appName: 'Amazon Ergo', label: 'Parameters', big: '1.1T', sub: '55B active per token', rows: [{ t: 'Standard speed', v: '400+ tok/s' }, { t: 'Turbo mode', v: '2,200 tok/s' }, { t: 'Input price', v: '$1 / 1M' }] },
+    badges: [{ t: 'Commercial use allowed', icon: 'check' }, { t: 'Amazon\'s own benchmarks', icon: 'eye' }] },
+  { slug: 'eu-meta-scam-ads-dsa-preliminary-findings', cat: 'scams-safety', bg: 'citynight', lay: 'left', kicker: 'EU VS META', h: ['Scam ads', 'likely illegal'], hs: 78, sub: 'Preliminary finding on Facebook and Instagram', logos: ['facebook', 'instagram'],
+    screen: { type: 'alert', appName: 'Sponsored', color: '#dc2626', icon: 'warn', title: 'Celebrity investment ad', text: 'Often AI-generated or edited', rows: [['Impressions in EU', 'Billions'], ['Possible fine', 'Up to 6%']], button: 'Report the ad' },
+    badges: [{ t: 'Meta rejects findings', icon: 'x', c: '#dc2626' }, { t: 'Fine up to 6%', icon: 'warn' }] }
 
 ];

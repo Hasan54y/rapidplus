@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amazon Ergo Open-Weight AI Model Explained | Rapid+ Blog</title>
+<meta name="description" content="Amazon Ergo is a free open-weight AI model with 1.1 trillion parameters. Bedrock prices, speed claims, licence terms and what is still unproven.">
+<meta name="theme-color" content="#ff6b00">
+<link rel="canonical" href="https://rapidplusbrowser.online/blog/amazon-ergo-open-weight-model">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Rapid+ Blog">
+<meta property="og:title" content="Amazon Ergo Open-Weight AI Model Explained | Rapid+ Blog"><meta property="og:description" content="Amazon Ergo is a free open-weight AI model with 1.1 trillion parameters. Bedrock prices, speed claims, licence terms and what is still unproven.">
+<meta property="og:url" content="https://rapidplusbrowser.online/blog/amazon-ergo-open-weight-model"><meta property="og:image" content="https://rapidplusbrowser.online/assets/blog/amazon-ergo-open-weight-model.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Meet Ergo open weights in large 3D letters beside a phone showing Parameters 1.1T, with the Huggingface logo"><meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-04"><meta property="article:section" content="AI">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Amazon Ergo Open-Weight AI Model Explained | Rapid+ Blog"><meta name="twitter:description" content="Amazon Ergo is a free open-weight AI model with 1.1 trillion parameters. Bedrock prices, speed claims, licence terms and what is still unproven."><meta name="twitter:image" content="https://rapidplusbrowser.online/assets/blog/amazon-ergo-open-weight-model.jpg">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Amazon Ergo: Its First Open-Weight AI Model, Prices, Speed and What Is Unproven","description":"Amazon Ergo is a free open-weight AI model with 1.1 trillion parameters. Bedrock prices, speed claims, licence terms and what is still unproven.","image":"https://rapidplusbrowser.online/assets/blog/amazon-ergo-open-weight-model.jpg","datePublished":"2026-12-04","dateModified":"2026-12-04","author":{"@type":"Organization","name":"Rapid+ Team","url":"https://rapidplusbrowser.online/","logo":{"@type":"ImageObject","url":"https://rapidplusbrowser.online/assets/logo.png"}},"publisher":{"@type":"Organization","name":"HM Dev Studio","url":"https://rapidplusbrowser.online/","logo":{"@type":"ImageObject","url":"https://rapidplusbrowser.online/assets/logo.png"}},"mainEntityOfPage":{"0":"h","1":"t","2":"t","3":"p","4":"s","5":":","6":"/","7":"/","8":"r","9":"a","10":"p","11":"i","12":"d","13":"p","14":"l","15":"u","16":"s","17":"b","18":"r","19":"o","20":"w","21":"s","22":"e","23":"r","24":".","25":"o","26":"n","27":"l","28":"i","29":"n","30":"e","31":"/","32":"b","33":"l","34":"o","35":"g","36":"/","37":"b","38":"i","39":"n","40":"a","41":"n","42":"c","43":"e","44":"-","45":"h","46":"a","47":"c","48":"k","@id":"https://rapidplusbrowser.online/blog/amazon-ergo-open-weight-model"},"wordCount":1478,"articleSection":"AI"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rapidplusbrowser.online/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://rapidplusbrowser.online/blog/"},{"@type":"ListItem","position":3,"name":"Amazon Ergo: Its First Open-Weight AI Model, Prices, Speed and What Is Unproven","item":"https://rapidplusbrowser.online/blog/amazon-ergo-open-weight-model"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Amazon Ergo?","acceptedAnswer":{"@type":"Answer","text":"Ergo is Amazon's first in house AI model released with open weights. It has 1.1 trillion parameters, uses 55 billion per token, and is aimed at coding and long running AI agent tasks, according to Amazon."}},{"@type":"Question","name":"Is Amazon Ergo free?","acceptedAnswer":{"@type":"Answer","text":"The weights are free to download under the Amazon Ergo Open-Weights License, which allows commercial use. Using it on Amazon Bedrock costs $1 per million input tokens and $3 per million output tokens, Amazon says."}},{"@type":"Question","name":"Where can I download Ergo?","acceptedAnswer":{"@type":"Answer","text":"Amazon links the weights on Hugging Face. It can be served with SGLang or vLLM, and it is also available through Amazon Bedrock and the Kiro coding tool."}},{"@type":"Question","name":"Is Ergo better than ChatGPT or Gemini?","acceptedAnswer":{"@type":"Answer","text":"Amazon has not claimed that. It says Ergo leads US open weight models on its coding benchmarks. TechCrunch notes Amazon's own engineers still use Anthropic's models for some work. No independent comparisons were available when we wrote this."}},{"@type":"Question","name":"Can I run Ergo on my own computer?","acceptedAnswer":{"@type":"Answer","text":"Amazon has not published hardware requirements. The model has 1.1 trillion parameters and is tuned for Amazon's own chips, and TechCrunch says it is unclear how easy self hosting will be at first, so this is a job for well equipped servers rather than a typical home PC."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="alternate" type="application/rss+xml" title="Rapid+ Blog" href="/blog/feed.xml">
+<link rel="stylesheet" href="/style.css?v=c6982f7f">
+<link rel="stylesheet" href="/blog.css?v=230e6914">
+</head>
+<body>
+<header class="bnav" id="bnav"><div class="wrap">
+  <a class="bbrand" href="/blog/"><img src="/assets/logo.png" alt=""><span>Rapid<b>+</b> Blog</span></a>
+  <nav class="bnav-cats" aria-label="Categories"><a href="/blog/category/tech-news">Tech News</a><a href="/blog/category/ai">AI</a><a href="/blog/category/hacks-breaches">Hacks & Breaches</a><a href="/blog/category/scams-safety">Scams & Safety</a><a href="/blog/category/privacy-vpn">Privacy & VPN</a><a href="/blog/category/phones-gadgets">Phones & Gadgets</a><a href="/blog/category/how-to">How-To</a></nav>
+  <div class="bnav-r">
+<button type="button" class="bicon bnotify" id="bnotify" aria-label="Get an alert for new articles" title="Get an alert for new articles" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
+    <button type="button" class="bicon" id="bsearch" aria-label="Search articles" title="Search (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>
+    <a class="btn primary sm bnav-dl" href="/download">Download</a>
+    <button type="button" class="bicon bburger" id="bburger" aria-label="Menu" aria-expanded="false" aria-controls="bmenu"><svg class="ib-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ib-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+</div>
+<nav class="bmenu" id="bmenu" aria-label="Menu">
+  <div class="bmenu-in">
+    <form class="bm-search" action="/blog/search" method="get" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input type="search" name="q" placeholder="Search articles" aria-label="Search articles" autocomplete="off"></form>
+    <p class="bmenu-h">Topics</p>
+    <ul class="bm-list">
+      <li><a href="/blog/"><span class="bm-dot" style="--cc:var(--text)"></span>All articles<i>100</i></a></li>
+      <li><a href="/blog/category/tech-news"><span class="bm-dot" style="--cc:#2563eb"></span>Tech News<i>15</i></a></li><li><a href="/blog/category/ai"><span class="bm-dot" style="--cc:#8b5cf6"></span>AI<i>10</i></a></li><li><a href="/blog/category/hacks-breaches"><span class="bm-dot" style="--cc:#e11d48"></span>Hacks & Breaches<i>26</i></a></li><li><a href="/blog/category/scams-safety"><span class="bm-dot" style="--cc:#d97706"></span>Scams & Safety<i>11</i></a></li><li><a href="/blog/category/privacy-vpn"><span class="bm-dot" style="--cc:#059669"></span>Privacy & VPN<i>16</i></a></li><li><a href="/blog/category/phones-gadgets"><span class="bm-dot" style="--cc:#0284c7"></span>Phones & Gadgets<i>11</i></a></li><li><a href="/blog/category/how-to"><span class="bm-dot" style="--cc:#ff6b00"></span>How-To<i>11</i></a></li>
+    </ul>
+    <p class="bmenu-h">Rapid+ Blog</p>
+    <div class="bm-links"><a href="/blog/about">About</a><a href="/blog/contact">Contact</a><a href="/blog/advertise">Advertise</a><a href="/blog/rss">RSS feed</a></div>
+    <a class="bm-dl" href="/download"><img src="/assets/logo.png" width="26" height="26" alt="">Download Rapid+ Browser</a>
+    <div class="bm-foot"><a href="https://www.facebook.com/rapidplusbrowser" target="_blank" rel="noopener">Facebook</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+  </div>
+</nav></header>
+<main>
+<article>
+<header class="post-head">
+  <div class="crumbs"><a href="/blog/">Rapid+ Blog</a> / <a href="/blog/category/ai">AI</a></div>
+  <a class="chip" href="/blog/category/ai">AI</a>
+  <h1>Amazon Ergo: Its First Open-Weight AI Model, Prices, Speed and What Is Unproven</h1>
+  <p class="dek">Amazon has published Ergo, a 1.1 trillion parameter model anyone can download and use commercially. What it costs, what Amazon claims and where the sources disagree.</p>
+  <div class="byline"><img src="/assets/logo.png" alt=""><div><span><b>Rapid+ Team</b> · 4 Dec 2026 · 7 min read</span></div></div>
+</header>
+<figure class="post-hero"><img src="/assets/blog/amazon-ergo-open-weight-model.jpg" width="1200" height="630" alt="Meet Ergo open weights in large 3D letters beside a phone showing Parameters 1.1T, with the Huggingface logo" fetchpriority="high"></figure>
+<div class="post-layout">
+  <nav class="post-toc" aria-label="On this page"><h4>On this page</h4><a href="#short-version">The short version</a><a href="#what-is-ergo">What Ergo is</a><a href="#where-to-get-it">Where you can use it and what it costs</a><a href="#amazon-claims">What Amazon claims about speed and quality</a><a href="#why-open-weights">Why open weights matter here</a><a href="#caveats">What is unproven</a><a href="#what-it-means">What it means for you</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+  <div class="prose">
+<div class="note"><b>Written on 4 December 2026.</b> This is based on Amazon's own Ergo announcement page and reporting by TechCrunch and GovInfoSecurity from the AWS re:Invent conference. All speed, cost and benchmark figures are Amazon's own claims; we found no independent tests yet. Where the sources disagree, we say so.</div>
+
+<p class="lede">Amazon has released Ergo, the first AI model it has built in house and published as open weights. Anyone who accepts the licence can download it, run it on their own servers, change it and use it in commercial products. Amazon is pitching it at coding and AI agents, and at companies that do not want to hand their prompts and data to a closed model maker. Here is what Ergo is, what Amazon claims, and what is still unproven.</p>
+
+<h2 id="short-version">The short version</h2>
+<ul>
+<li>Amazon announced Ergo on 1 December at AWS re:Invent in Las Vegas. It is a mixture of experts model with 1.1 trillion parameters, of which 55 billion are active for each token, according to Amazon.</li>
+<li>The weights are on Hugging Face under the free Amazon Ergo Open-Weights License, which allows commercial use and redistribution under an acceptable use policy.</li>
+<li>On Amazon Bedrock it costs $1 per million input tokens and $3 per million output tokens, Amazon says. It is also available in Amazon's Kiro coding tool.</li>
+<li>Amazon claims more than 400 output tokens per second as standard and up to 2,200 in a Turbo mode that is in limited preview.</li>
+<li>Amazon says Ergo ranks first among US open weight models on seven coding benchmarks. These are company numbers, not independent results.</li>
+</ul>
+
+<h2 id="what-is-ergo">What Ergo is</h2>
+<p>Ergo is a large language model built for software engineering and "agentic" work, where an AI system carries out long, multi step tasks on its own. Amazon calls it "a fully open-weights model". That means the trained model itself is published, so developers can run it on their own hardware and fine tune it. It does not mean the training data is published, a distinction GovInfoSecurity points out in its report.</p>
+<p>The model uses a mixture of experts design. GovInfoSecurity explains that this routes each request to specialist parts of the network rather than the whole model. According to Amazon, only 55 billion of the 1.1 trillion parameters are used for each token, which keeps it faster and cheaper to run than its size suggests.</p>
+<p>TechCrunch reports that Ergo took about six months to build. It followed Peter DeSantis's appointment as senior vice president of a group combining AGI, chips and quantum computing, and Amazon's chip and model teams were told to work closely together, including spending one day a week in each other's offices.</p>
+
+<!--adx--><aside class="adx adx-inline" aria-label="Advertisement"><div class="adx-top"><span>Ad</span><a href="/blog/advertise">Advertise here</a></div><a class="hx hx-inline" href="https://play.google.com/store/apps/details?id=com.rapidplus.browser&amp;referrer=utm_source%3Drapidplusbrowser.online%26utm_medium%3Dblog-ad%26utm_campaign%3Darticle-mid" target="_blank" rel="noopener" data-ad="rapidplus-article-mid" style="--b1:#190f33;--b2:#38207a;--ac:#ff6b00;--ink:#1b1330">
+  <span class="hx-fx" aria-hidden="true"><i class="hx-b1"></i><i class="hx-b2"></i><i class="hx-beam"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i></span>
+  <span class="hx-txt">
+    <span class="hx-brand"><img src="/assets/logo.png" width="40" height="40" alt=""><b>Rapid+ Browser</b></span>
+    <strong>Fast, private browsing on Android.</strong>
+    <span class="hx-p">Separate profiles for work and personal life, a proxy and VPN mode and a built-in password manager. Free.</span>
+    <span class="hx-chips"><i>Multiple profiles</i><i>Proxy / VPN mode</i><i>Password manager</i></span>
+    <span class="hx-cta"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M5 3.5v17l14-8.5L5 3.5z"/></svg>Get it on Google Play</span>
+  </span>
+  <span class="hx-art" aria-hidden="true"><span class="hx-glow"></span><span class="hx-ph hx-ph1"><img src="/assets/ads/rapidplus-light.webp" width="360" height="780" alt="" loading="lazy"></span><span class="hx-toast hx-t1"><span class="hx-ti"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><span><b>Work profile</b><small>Separate logins</small></span></span><span class="hx-toast hx-t2"><span class="hx-ti"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><span><b>VPN mode on</b><small>Your proxy, your rules</small></span></span><span class="hx-toast hx-t3"><span class="hx-ti"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg></span><span><b>Password saved</b><small>Encrypted on device</small></span></span><span class="hx-ring"></span></span>
+</a></aside><!--/adx-->
+<h2 id="where-to-get-it">Where you can use it and what it costs</h2>
+<div class="tablewrap"><table class="cmp" style="min-width:0">
+<thead><tr><th>Option</th><th>What Amazon says</th></tr></thead>
+<tbody>
+<tr><td>Amazon Bedrock</td><td>$1 per million input tokens, $3 per million output tokens. Zero data retention, running on the AWS Nitro System</td></tr>
+<tr><td>Turbo mode on Bedrock</td><td>Up to 2,200 output tokens per second, limited preview, price to be announced</td></tr>
+<tr><td>Kiro</td><td>Available at launch in Amazon's coding tool</td></tr>
+<tr><td>Self hosting</td><td>Weights on Hugging Face, can be served with SGLang or vLLM. You are responsible for your own safeguards</td></tr>
+<tr><td>Licence</td><td>Amazon Ergo Open-Weights License: free, allows running, fine tuning, modifying and redistributing, including in commercial products, under an acceptable use policy</td></tr>
+</tbody></table></div>
+<p>A note on pricing: GovInfoSecurity quoted the prices as "$1 per input token and $3 per output token" without a quantity. Amazon's own page says per million tokens, which is the figure we use.</p>
+<p>TechCrunch says it is "a little unclear" how easy self hosting will be at first, because Ergo is tuned for Amazon's own chips and systems.</p>
+
+<h2 id="amazon-claims">What Amazon claims about speed and quality</h2>
+<p>On Bedrock, running on Amazon's Trainium3 chips, Amazon says Ergo produces more than 400 output tokens per second, which it describes as more than twice comparable models. Turbo mode adds a new system called Trainium3SR, which GovInfoSecurity describes as a Trainium3 chip paired with a second chip that handles model output. Amazon puts Turbo at up to 2,200 tokens per second. AWS chips vice president Ron Diamant told TechCrunch it reaches "more than a 2,000 output tokens per second".</p>
+<p>On quality, Amazon says Ergo ranks first among US open weight models on all seven coding benchmarks it reported, and first or second among all open weight models it compared. On its own software engineering tasks, Amazon says Ergo averaged 14.3 minutes and $1.41 per task, which it describes as 50% faster than Kimi K3.1 Pro at about 10% lower cost.</p>
+<p>DeSantis made a bolder claim on stage. GovInfoSecurity reports he said Ergo completed tasks faster than Anthropic's Opus 5.5 "at a tenth of the cost". The report does not say which tasks or how that was measured. TechCrunch, for its part, says Amazon's own engineers use Ergo where time and cost per task matter most and use Anthropic's models for other work, which suggests Amazon does not see it as a full replacement for the top closed models.</p>
+
+<h2 id="why-open-weights">Why open weights matter here</h2>
+<p>Amazon's pitch is about control. TechCrunch reports that Amazon positions Ergo as a US made model that lets companies keep their prompts and data private, protecting what the article calls "context exhaust": the trail of prompts, code and documents a business feeds into an AI service. TechCrunch notes that companies currently have no good way to monitor what closed model makers do with that data.</p>
+<p>GovInfoSecurity adds that few large US developers offer competitive open weight models, so Chinese labs have been the main alternative. That makes Ergo notable mainly because of who is releasing it. Meta, OpenAI and Google also publish open models, though GovInfoSecurity says those tend to be less powerful than the companies' closed ones.</p>
+
+<h2 id="caveats">What is unproven</h2>
+<ul>
+<li><b>Every figure is Amazon's.</b> GovInfoSecurity notes it found no independent benchmarks, and we did not either.</li>
+<li><b>Sources differ on how it was trained.</b> GovInfoSecurity says Ergo was trained on Trainium3. Amazon's own page says pretraining used large AWS GPU clusters, with a mix of accelerators including Trainium used later. We go with Amazon's page.</li>
+<li><b>The safety report is not out yet.</b> Amazon says Ergo was tested for harmful content, agentic behaviour and privacy, with details in an AI Service Card and a Frontier Model Safety Report that is still to come.</li>
+<li><b>Hardware needs are not spelled out.</b> Amazon's page does not list what it takes to run Ergo yourself, and TechCrunch says ease of self hosting is unclear because the model is tuned for Amazon's chips.</li>
+</ul>
+
+<h2 id="what-it-means">What it means for you</h2>
+<p>Most people will not download Ergo. Its effect will show up in the apps and coding tools that companies build on it, and in pressure on prices. If your employer uses AWS, Ergo may appear as a cheaper option in internal tools. For developers, the practical test is simple: try it on your own tasks through Bedrock or Kiro before trusting the benchmark slides.</p>
+<p>If you care about where your prompts go, open weights are only part of the answer. A model running on a company's own servers keeps data in house, but a hosted service still needs a clear retention policy. Amazon says Bedrock offers zero data retention for Ergo. For more on how AI firms use what you type, see our piece on <a href="/blog/google-search-history-ai-training-opt-out">keeping Google search history without training its AI</a>.</p>
+
+<!--adx--><aside class="adx adx-banner" aria-label="Advertisement"><div class="adx-top"><span>Ad</span><a href="/blog/advertise">Advertise here</a></div><a class="hx hx-banner" href="https://play.google.com/store/apps/details?id=com.hmdevstudio.memento&amp;referrer=utm_source%3Drapidplusbrowser.online%26utm_medium%3Dblog-ad%26utm_campaign%3Darticle-end" target="_blank" rel="noopener" data-ad="memento-article-end" style="--b1:#03140a;--b2:#0a3a1c;--ac:#1fe05a;--ink:#04130a">
+  <span class="hx-fx" aria-hidden="true"><i class="hx-b1"></i><i class="hx-b2"></i><i class="hx-beam"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i></span>
+  <span class="hx-txt">
+    <span class="hx-brand"><img src="/assets/ads/memento-logo.png" width="40" height="40" alt=""><b>Memento</b></span>
+    <strong>More than a notepad. Your paperwork, remembered.</strong>
+    <span class="hx-p">Snap a receipt, warranty or ID. Memento fills in the details, finds it in seconds and reminds you before it is due.</span>
+    <span class="hx-chips"><i>Scan any document</i><i>Find it in seconds</i><i>Due-date reminders</i></span>
+    <span class="hx-cta"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M5 3.5v17l14-8.5L5 3.5z"/></svg>Get it on Google Play</span>
+  </span>
+  <span class="hx-art" aria-hidden="true"><span class="hx-glow"></span><span class="hx-ph hx-ph1"><img src="/assets/ads/memento-home.webp" width="360" height="780" alt="" loading="lazy"></span><span class="hx-ph hx-ph2"><img src="/assets/ads/memento-detail.webp" width="360" height="780" alt="" loading="lazy"></span><span class="hx-toast hx-t1"><span class="hx-ti"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Receipt saved</b><small>Details filled in</small></span></span><span class="hx-toast hx-t2"><span class="hx-ti"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Warranty</b><small>22 months left</small></span></span><span class="hx-toast hx-t3"><span class="hx-ti"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><span><b>Reminder</b><small>Bill due on Friday</small></span></span><span class="hx-ring"></span></span>
+</a></aside><!--/adx-->
+<h2 id="faq">Frequently asked questions</h2>
+<details><summary>What is Amazon Ergo?</summary><p>Ergo is Amazon's first in house AI model released with open weights. It has 1.1 trillion parameters, uses 55 billion per token, and is aimed at coding and long running AI agent tasks, according to Amazon.</p></details>
+<details><summary>Is Amazon Ergo free?</summary><p>The weights are free to download under the Amazon Ergo Open-Weights License, which allows commercial use. Using it on Amazon Bedrock costs $1 per million input tokens and $3 per million output tokens, Amazon says.</p></details>
+<details><summary>Where can I download Ergo?</summary><p>Amazon links the weights on Hugging Face. It can be served with SGLang or vLLM, and it is also available through Amazon Bedrock and the Kiro coding tool.</p></details>
+<details><summary>Is Ergo better than ChatGPT or Gemini?</summary><p>Amazon has not claimed that. It says Ergo leads US open weight models on its coding benchmarks. TechCrunch notes Amazon's own engineers still use Anthropic's models for some work. No independent comparisons were available when we wrote this.</p></details>
+<details><summary>Can I run Ergo on my own computer?</summary><p>Amazon has not published hardware requirements. The model has 1.1 trillion parameters and is tuned for Amazon's own chips, and TechCrunch says it is unclear how easy self hosting will be at first, so this is a job for well equipped servers rather than a typical home PC.</p></details>
+
+<h2 id="sources">Sources</h2>
+<ol class="sources">
+<li><a href="https://www.aboutamazon.com/md/amazon-ergo" target="_blank" rel="noopener">Amazon: Introducing Amazon Ergo (December 2026)</a></li>
+<li><a href="https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/" target="_blank" rel="noopener">TechCrunch: Amazon releases its first open-weight model, Ergo, to protect enterprise 'exhaust' (1 December 2026)</a></li>
+<li><a href="https://www.govinfosecurity.com/aws-enters-open-weight-ai-race-ergo-a-33559" target="_blank" rel="noopener">GovInfoSecurity: AWS Enters Open-Weight AI Race With Ergo (1 December 2026)</a></li>
+</ol>
+<div class="post-end"><img src="/assets/logo.png" alt=""><p><b>Written by the Rapid+ Team</b>. We build Rapid+ Browser for Android and Windows. Spotted a mistake or have a question? Email us at <a href="mailto:admin@rapidplusbrowser.online">admin@rapidplusbrowser.online</a>.</p></div>
+
+  </div>
+</div>
+</article>
+<section class="alt"><div class="wrap">
+  <h2 class="title">Keep reading</h2>
+  <div class="postgrid"><a class="postcard" href="/blog/ai-voice-clone-bail-scam-warning"><div class="thumb"><img src="/assets/blog/ai-voice-clone-bail-scam-warning.jpg" width="1200" height="630" alt="Fake son, real panic in large 3D letters beside a phone showing a Dad, I crashed alert" loading="lazy"></div><div class="txt"><span class="chip">Scams &amp;amp; Safety</span><h3>AI Voice Clone Scam: Sheriff Warns of Fake Crash Calls and Bail Demands</h3><p>A Minnesota father heard his son's voice asking for bail after a crash. It was a clone. How the scam works, the FBI's safe word tip and what to do if you get the call.</p><div class="postmeta"><span>4 Dec 2026</span><span class="dot">·</span><span>6 min read</span></div></div></a><a class="postcard" href="/blog/apple-app-store-awards-2026-winners"><div class="thumb"><img src="/assets/blog/apple-app-store-awards-2026-winners.jpg" width="1200" height="630" alt="iPhone App of the Year in large 3D letters beside a phone showing a list titled 2026 winners, with the Apple, Appstore logos" loading="lazy"></div><div class="txt"><span class="chip">Phones &amp;amp; Gadgets</span><h3>App Store Awards 2026: (Not Boring) Camera Is iPhone App of the Year. All Winners</h3><p>Apple picked 17 winners from 45 finalists, led by a camera app built for the iPhone Duo. The full list, what each app does and what to check before you download.</p><div class="postmeta"><span>4 Dec 2026</span><span class="dot">·</span><span>5 min read</span></div></div></a><a class="postcard" href="/blog/banks-ssn-reddit-x-ad-trackers"><div class="thumb"><img src="/assets/blog/banks-ssn-reddit-x-ad-trackers.jpg" width="1200" height="630" alt="Your SSN sent to ads in large 3D letters beside a phone showing a list titled Sent to ad trackers, with the Reddit, X logos" loading="lazy"></div><div class="txt"><span class="chip">Privacy &amp;amp; VPN</span><h3>US Banks Sent Social Security Numbers to Reddit and X Ad Trackers: What to Do</h3><p>Researchers found eight banks and credit unions sending hashed applicant data to ad platforms before forms were even submitted. Who is named and how to protect yourself.</p><div class="postmeta"><span>4 Dec 2026</span><span class="dot">·</span><span>8 min read</span></div></div></a></div>
+</div></section>
+</main>
+<footer class="bfoot"><div class="wrap">
+  <div class="bfoot-top">
+    <div><a class="bbrand" href="/blog/"><img src="/assets/logo.png" alt=""><span>Rapid<b>+</b> Blog</span></a><p>Researched guides on privacy, browsers and the web, from the team behind Rapid+ Browser.</p></div>
+    <div class="bfoot-links"><a href="/blog/">All articles</a><a href="/blog/about">About</a><a href="/blog/contact">Contact</a><a href="/blog/advertise">Advertise</a><a href="/blog/rss">RSS feed</a><a href="/">Rapid+ Browser</a><a href="/download">Download</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/privacy#analytics" data-privacy-choice>Privacy choices</a><a href="https://www.facebook.com/rapidplusbrowser" target="_blank" rel="noopener">Facebook</a><a href="mailto:admin@rapidplusbrowser.online">admin@rapidplusbrowser.online</a></div>
+  </div>
+  <div class="copy">© 2026 HM Dev Studio · Rapid+ Blog</div>
+</div></footer>
+<div class="dlbar"><img src="/assets/logo.png" alt=""><div><b>Rapid+ Browser</b>Free, always</div><a class="btn primary" href="/download">Get app</a></div>
+<script>
+if(/\.html$/.test(location.pathname)){var cp=location.pathname.replace(/index\.html$/,'').replace(/\.html$/,'')||'/';history.replaceState(null,'',cp+location.search+location.hash)}
+</script>
+<script src="/firebase-config.js?v=13587a92"></script>
+<script type="module" src="/analytics.js?v=4f1975df"></script>
+<script type="module" src="/blog.js?v=9ed7979a"></script>
+<script type="module" src="/push.js?v=37ae4576"></script>
+</body></html>
