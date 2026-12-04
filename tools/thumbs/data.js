@@ -302,5 +302,15 @@ module.exports = [
     badges: [{ t: 'Use a family safe word', icon: 'key' }, { t: 'Never pay by gift card', icon: 'x', c: '#dc2626' }] }
   ,{ slug: 'lost-stolen-phone-find-lock-erase', cat: 'how-to', bg: 'aerial', lay: 'browser', kicker: 'ANDROID AND IPHONE', h: ['Lost phone?', 'Lock it first'], hs: 78, sub: 'Find, lock and erase it from any browser', logos: ['android', 'apple'],
     screen: { type: 'list', title: 'Lost phone steps', rows: [{ t: 'Locate on map', ok: true }, { t: 'Lock: Lost Mode', ok: true }, { t: 'Call your carrier', ok: true }, { t: 'Erase last', v: 'Last' }] },
-    badges: [{ t: 'Lock before you erase', icon: 'lock' }, { t: 'Keep it in Find My', icon: 'check' }] }
+    badges: [{ t: 'Lock before you erase', icon: 'lock' }, { t: 'Keep it in Find My', icon: 'check' }] },
+  { slug: 'doordash-data-breach-ai-tools-december-2026', cat: 'hacks-breaches', bg: 'shopping', lay: 'right', kicker: 'DOORDASH BREACH', h: ['DoorDash', 'data taken'], hs: 84, sub: 'Attackers used AI tools, DoorDash says', logos: ['doordash'], person: true,
+    screen: { type: 'alert', appName: 'DoorDash', color: '#dc2626', icon: 'warn', title: 'Customer data accessed', text: 'Discovered in November', rows: [['Names and addresses', 'Exposed'], ['Passwords, cards', 'Not taken', '#16a34a']], button: 'Watch for phishing' },
+    badges: [{ t: 'No password change needed', icon: 'lock' }, { t: 'Fake texts expected', icon: 'warn', c: '#dc2626' }] },
+  { slug: 'whatsapp-username-key-stop-strangers', cat: 'tech-news', bg: 'nightsky', lay: 'center', kicker: 'WHATSAPP USERNAMES', h: ['Lock your', 'username'], hs: 86, sub: 'A longer key to stop messages from strangers', logos: ['whatsapp'],
+    screen: { type: 'list', title: 'Username key', rows: [{ t: 'Old key', v: '4 digits' }, { t: 'New key (beta)', v: '6 chars' }, { t: 'Strangers without key', ok: false }, { t: 'Existing chats', ok: true }] },
+    badges: [{ t: 'Settings, Account, Username', icon: 'key' }, { t: 'In beta now', icon: 'clock' }] },
+  { slug: 'apple-app-store-awards-2026-winners', cat: 'phones-gadgets', bg: 'sunset', lay: 'bottom', kicker: 'APP STORE AWARDS 2026', h: ['iPhone App', 'of the Year'], hs: 80, sub: '17 winners picked from 45 finalists', logos: ['apple', 'appstore'],
+    screen: { type: 'list', title: '2026 winners', rows: [{ t: '(Not Boring) Camera', v: 'iPhone' }, { t: 'BALL x PIT', v: 'Game' }, { t: 'Things 3', v: 'Mac' }, { t: 'Letterboxd', v: 'TV' }] },
+    badges: [{ t: '17 winners', icon: 'check' }, { t: 'Check the developer', icon: 'eye' }] }
+
 ];
