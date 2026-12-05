@@ -5,8 +5,8 @@
   "url": "https://rapidplusbrowser.online/download",
   "minVersionCode": 0,
   "desktop": {
-    "version": "1.4.2",
+    "version": "1.6.0",
     "url": "https://rapidplusbrowser.online/download-windows",
-    "notes": "Site icons show in the tab strip far more reliably, our own pages look like Chrome's (rapid://downloads with a Rapid+ badge and their own tab icons), web addresses hide https:// and www until you click the bar, and an unreachable page keeps the address you typed."
+    "notes": "A cleaner new look and start page, one Extensions panel you can pin to the toolbar, an internet speed meter and test, a timer with alarm tunes, several downloads at once with a new player, Ctrl + wheel zoom and a new installer."
   }
 }
