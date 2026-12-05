@@ -453,17 +453,15 @@ for (const f of files) {
 }
 
 // ---------- the "always updating" parts of the home page, filled from version.json and the newest articles:
-// a what's-new bar, a status pill above the headline, the release timeline and richer latest-article cards
+// the release timeline and richer latest-article cards
 function homeFresh(h) {
   let v = {}; try { v = JSON.parse(read(path.join(root, 'version.json'))); } catch (e) {}
   const and = v.versionName || '', win = (v.desktop || {}).version || '';
-  const newest = posts[0], latestDate = newest ? newest.date : '';
+  const newest = posts[0];
   const weekAgo = (newest ? newest.ms : Date.now()) - 7 * 864e5;
   const thisWeek = posts.filter(p => p.ms > weekAgo).length;
   const fresh = p => newest && newest.ms - p.ms < 2 * 864e5;
   const DOT = '<span class="live-dot" aria-hidden="true"></span>';
-  const bar = `<!--updatebar--><a class="updatebar" href="#whats-new">${DOT}<b>New</b><span>Android ${esc(and)} and Windows ${esc(win)} are out</span><span class="ub-more">See what's new<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></a><!--/updatebar-->`;
-  const pill = `<!--herostatus--><div class="herostatus">${DOT}<span>Updated ${esc(latestDate)}</span><i></i><span>Android ${esc(and)}</span><i></i><span>Windows ${esc(win)}</span></div><!--/herostatus-->`;
   // release notes: split the version.json notes into sentences, one item each
   const items = notes => String(notes || '').split(/(?<=\.)\s+(?=[A-Z])/).filter(Boolean).slice(0, 5);
   const rel = (badge, name, ver, notes, href) => `<div class="rel"><div class="rel-h"><span class="rel-badge">${badge}</span><div><b>${name} ${esc(ver)}</b><span>Latest version</span></div><a href="${href}">Get it<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><ul>${items(notes).map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`;
@@ -476,9 +474,7 @@ function homeFresh(h) {
 </div></section><!--/whatsnew-->`;
   const card = p => `<a class="hpost" href="/blog/${p.slug}"><span class="hpost-img"><img src="/assets/blog/${p.slug}.jpg" width="1200" height="630" alt="" loading="lazy">${fresh(p) ? '<span class="hpost-new">NEW</span>' : ''}</span><span class="hpost-txt"><span class="hpost-meta"><b>${esc(p.cat)}</b>${esc(p.date)}</span><span class="hpost-t">${esc(p.title)}</span></span></a>`;
   const latest = `<!--latest-posts--><section id="latest"><div class="wrap"><div class="center"><div class="eyebrow">${DOT}Fresh on the blog</div><h2 class="title">Latest from the Rapid+ Blog</h2><p class="sub">${thisWeek} new ${thisWeek === 1 ? 'article' : 'articles'} this week on security, scams, privacy and phones.</p></div><div class="hposts">${posts.slice(0, 6).map(card).join('')}</div><div class="center"><a class="more" href="blog/">All ${posts.length} articles</a></div></div></section><!--/latest-posts-->`;
-  return h.replace(/<!--updatebar-->[\s\S]*?<!--\/updatebar-->/, () => bar)
-    .replace(/<!--herostatus-->[\s\S]*?<!--\/herostatus-->/, () => pill)
-    .replace(/<!--whatsnew-->[\s\S]*?<!--\/whatsnew-->/, () => whats)
+  return h.replace(/<!--whatsnew-->[\s\S]*?<!--\/whatsnew-->/, () => whats)
     .replace(/<!--latest-posts-->[\s\S]*?<!--\/latest-posts-->/, () => latest)
     .replace(/href="\/?style\.css(\?v=[0-9a-f]{8})?"/, () => `href="/style.css?v=${require('crypto').createHash('sha1').update(fs.readFileSync(path.join(root, 'style.css'))).digest('hex').slice(0, 8)}"`);
 }
