@@ -1,0 +1,31 @@
+# Rapid+ Browser
+
+> Rapid+ Browser is a free web browser for Android and Windows made by HM Dev Studio. It has separate profiles, a proxy mode that uses your own proxy server, a user agent switcher and a built-in password manager. No account is needed.
+
+- Android: version 8.0 or newer, on Google Play: https://play.google.com/store/apps/details?id=com.rapidplus.browser
+- Windows: Windows 10 and 11, 64-bit: https://rapidplusbrowser.online/download-windows
+- The proxy/VPN mode connects through a proxy you provide. Rapid+ does not run its own VPN servers.
+- Contact: admin@rapidplusbrowser.online
+
+## Product
+
+- [Home](https://rapidplusbrowser.online/): what Rapid+ is
+- [Features](https://rapidplusbrowser.online/features): the full list of features
+- [Multiple profiles](https://rapidplusbrowser.online/multiple-profiles): separate logins and cookies for each profile
+- [Proxy browser](https://rapidplusbrowser.online/proxy-browser): using an HTTP or SOCKS5 proxy
+- [User agent switcher](https://rapidplusbrowser.online/user-agent-switcher): changing which browser and device sites see
+- [Pricing](https://rapidplusbrowser.online/pricing): Rapid+ is free
+- [Download](https://rapidplusbrowser.online/download): Android and Windows
+
+## Help
+
+- [User manual](https://rapidplusbrowser.online/manual)
+- [FAQ](https://rapidplusbrowser.online/faq)
+- [Support](https://rapidplusbrowser.online/support)
+- [Privacy Policy](https://rapidplusbrowser.online/privacy)
+- [Terms of Use](https://rapidplusbrowser.online/terms)
+
+## Blog
+
+- [Rapid+ Blog](https://rapidplusbrowser.online/blog/): articles on privacy, security, scams, browsers and phones
+- [Feed](https://rapidplusbrowser.online/blog/feed.xml)
