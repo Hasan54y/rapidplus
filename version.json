@@ -5,8 +5,8 @@
   "url": "https://rapidplusbrowser.online/download",
   "minVersionCode": 0,
   "desktop": {
-    "version": "1.6.1",
+    "version": "1.6.2",
     "url": "https://rapidplusbrowser.online/download-windows",
-    "notes": "The start page can now show picks, announcements and sponsored items from rapidplusbrowser.online. Sponsored ones are always labelled and any item can be removed."
+    "notes": "Updates now download inside Rapid+ with a progress bar. Checking for updates is more reliable, and the speed meter has a new live gauge. Right-click any extension to pin or unpin it."
   }
 }
