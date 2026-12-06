@@ -5,8 +5,8 @@
   "url": "https://rapidplusbrowser.online/download",
   "minVersionCode": 0,
   "desktop": {
-    "version": "1.6.0",
+    "version": "1.6.1",
     "url": "https://rapidplusbrowser.online/download-windows",
-    "notes": "A cleaner new look and start page, one Extensions panel you can pin to the toolbar, an internet speed meter and test, a timer with alarm tunes, several downloads at once with a new player, Ctrl + wheel zoom and a new installer."
+    "notes": "The start page can now show picks, announcements and sponsored items from rapidplusbrowser.online. Sponsored ones are always labelled and any item can be removed."
   }
 }
