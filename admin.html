@@ -280,6 +280,7 @@
     <button class="atab" role="tab" data-t="audience">Audience</button>
     <button class="atab" role="tab" data-t="blog">Blog &amp; community</button>
     <button class="atab" role="tab" data-t="sessions">Sessions</button>
+    <button class="atab" role="tab" data-t="startpage">Start page</button>
   </div></div></div>
 
   <div class="adwrap">
@@ -388,16 +389,20 @@
       <div class="ad-card"><h3>Recent activity</h3><p class="hint">Newest events first.</p><div class="feed" id="feed"></div></div>
     </div>
 
+    <div class="pane" data-pane="startpage" hidden><div id="startPageEditor"></div></div>
+
     <p class="note" id="note"></p>
     <p class="note"><button class="sbtn" id="moreBtn" hidden>Load 10,000 more events</button></p>
   </div>
 </div>
 
 <script src="firebase-config.js"></script>
+<script src="startfeed.js"></script>
+<script src="admin-startpage.js"></script>
 <script type="module">
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, collection, query, where, orderBy, limit, startAfter, getDocs, Timestamp, writeBatch, doc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getFirestore, collection, query, where, orderBy, limit, startAfter, getDocs, getDoc, setDoc, deleteDoc, serverTimestamp, Timestamp, writeBatch, doc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const app = getApps().length ? getApp() : initializeApp(window.RAPID_FIREBASE || {});
 const auth = getAuth(app);
@@ -1016,12 +1021,22 @@ $("subCopy").addEventListener("click", async () => {
 $("subCsv").addEventListener("click", () => download(`rapidplus-subscribers-${dayKey(Date.now())}.csv`, ["email,source,signed_up", ...SUBS.list.map(x => [cell(x.email), cell(x.source), cell(x.t ? new Date(x.t).toISOString() : "")].join(","))].join("\n")));
 
 // ---------- tabs, theme, export ----------
-const TABS = ["overview", "pages", "audience", "blog", "sessions"];
+// ---------- start page content (sponsored and recommended items shown by the apps) ----------
+// One public document holds the whole feed as text. The apps only read it; only this admin account can write it.
+const startPage = StartPageEditor.mount($("startPageEditor"), {
+  async load() { const s = await getDoc(doc(db, "site", "startpage")); return s.exists() ? s.data().feed : null; },
+  async save(text) { await setDoc(doc(db, "site", "startpage"), { feed: text, updated: serverTimestamp() }); },
+  async remove() { await deleteDoc(doc(db, "site", "startpage")); }
+});
+let startPageLoaded = false;
+
+const TABS = ["overview", "pages", "audience", "blog", "sessions", "startpage"];
 function setTab(t) {
   if (!TABS.includes(t)) t = "overview";
   document.querySelectorAll(".pane").forEach(p => { p.hidden = p.dataset.pane !== t; });
   document.querySelectorAll("#tabs .atab").forEach(b => { const on = b.dataset.t === t; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
   try { localStorage.setItem("rp_admin_tab", t); } catch { }
+  if (t === "startpage" && !startPageLoaded) { startPageLoaded = true; startPage.load(); }
   if (location.hash.slice(1) !== t) history.replaceState(null, "", "#" + t);
 }
 $("tabs").addEventListener("click", e => { const b = e.target.closest(".atab"); if (b) { setTab(b.dataset.t); window.scrollTo({ top: 0 }); } });
