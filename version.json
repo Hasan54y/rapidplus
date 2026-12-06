@@ -5,8 +5,8 @@
   "url": "https://rapidplusbrowser.online/download",
   "minVersionCode": 0,
   "desktop": {
-    "version": "1.6.2",
+    "version": "1.7.0",
     "url": "https://rapidplusbrowser.online/download-windows",
-    "notes": "Updates now download inside Rapid+ with a progress bar. Checking for updates is more reliable, and the speed meter has a new live gauge. Right-click any extension to pin or unpin it."
+    "notes": "A stronger ad blocker that also stops pop-ups and skips video ads on YouTube. A more advanced player with an equalizer, volume boost, subtitles, A-B loop and picture in picture. The timer can be restarted in one tap after the alarm."
   }
 }
