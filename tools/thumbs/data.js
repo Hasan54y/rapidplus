@@ -320,6 +320,15 @@ module.exports = [
     badges: [{ t: 'Commercial use allowed', icon: 'check' }, { t: 'Amazon\'s own benchmarks', icon: 'eye' }] },
   { slug: 'eu-meta-scam-ads-dsa-preliminary-findings', cat: 'scams-safety', bg: 'citynight', lay: 'left', kicker: 'EU VS META', h: ['Scam ads', 'likely illegal'], hs: 78, sub: 'Preliminary finding on Facebook and Instagram', logos: ['facebook', 'instagram'],
     screen: { type: 'alert', appName: 'Sponsored', color: '#dc2626', icon: 'warn', title: 'Celebrity investment ad', text: 'Often AI-generated or edited', rows: [['Impressions in EU', 'Billions'], ['Possible fine', 'Up to 6%']], button: 'Report the ad' },
-    badges: [{ t: 'Meta rejects findings', icon: 'x', c: '#dc2626' }, { t: 'Fine up to 6%', icon: 'warn' }] }
+    badges: [{ t: 'Meta rejects findings', icon: 'x', c: '#dc2626' }, { t: 'Fine up to 6%', icon: 'warn' }] },
+  { slug: 'idscan-drivers-license-breach-lawmakers-probe', cat: 'hacks-breaches', bg: 'hacker', lay: 'right', kicker: 'IDSCAN.NET BREACH', h: ['153M license', 'scans sold'], hs: 74, sub: 'Congress questions five ID check firms', logos: [], person: true,
+    screen: { type: 'alert', appName: 'IDScan.net', color: '#dc2626', icon: 'user', title: 'Cloud accessed for 5 months', text: '4 April to 2 September 2026', rows: [['License scans', 'For sale'], ['Answers due', '5 Jan 2027']], button: 'Freeze your credit' },
+    badges: [{ t: 'FBI investigating', icon: 'eye' }, { t: 'Credit freeze is free', icon: 'lock' }] },
+  { slug: 'google-pillowfort-ai-game-maker', cat: 'ai', bg: 'sunset', lay: 'center', kicker: 'GOOGLE LABS PILLOWFORT', h: ['Sketch it,', 'play it'], hs: 82, sub: 'Pillowfort turns ideas into 2D and 3D games', logos: ['google'],
+    screen: { type: 'list', title: 'Pillowfort preview', rows: [{ t: 'Price', v: 'Free' }, { t: 'Countries', v: '7' }, { t: 'Age', v: '18+' }, { t: 'Coding needed', ok: false }] },
+    badges: [{ t: 'Free preview', icon: 'check' }, { t: 'Weekly limits', icon: 'clock' }] },
+  { slug: 'how-to-block-report-spam-texts-android-iphone', cat: 'how-to', bg: 'citynight', lay: 'cards', kicker: 'ANDROID AND IPHONE', h: ['Block scam', 'texts fast'], hs: 82, sub: 'Report, block and filter in under a minute', logos: ['googlemessages', 'apple'],
+    screen: { type: 'alert', appName: 'Messages', color: '#dc2626', icon: 'mail', title: 'Parcel could not be delivered', text: 'Tap the link to reschedule', rows: [['This text', 'Scam'], ['Forward to', '7726', '#16a34a']], button: 'Report spam' },
+    badges: [{ t: 'Do not tap links', icon: 'x', c: '#dc2626' }, { t: 'Turn on filtering', icon: 'shield' }] }
 
 ];
