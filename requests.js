@@ -41,7 +41,9 @@ async function load() {
     snap.forEach(doc => { const d = doc.data(); list.append(row(d, d.createdAt?.toDate?.())); });
     list.hidden = !list.childElementCount;
     empty.hidden = !!list.childElementCount;
-  } catch (e) { /* the form still works if the list cannot be read */ }
+    // The section stays hidden until the list can be read, so nobody meets a form that cannot send.
+    document.getElementById("requests").hidden = false;
+  } catch (e) { /* leave the section hidden */ }
 }
 
 form?.addEventListener("submit", async e => {
