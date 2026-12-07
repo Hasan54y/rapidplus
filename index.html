@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/style.css?v=c6114676">
+<link rel="stylesheet" href="/style.css?v=5e5c3424">
 </head>
 <body>
 <header class="nav" id="nav"><div class="wrap">
@@ -47,6 +47,21 @@
     <div class="phone"><img src="assets/shot-light.png" alt="Rapid+ start page" width="600" height="1300"></div>
   </div>
 </div></section>
+
+<section id="requests"><div class="wrap"><div class="req-card center">
+  <div class="eyebrow">We are updating</div>
+  <h2 class="title">What should come next?</h2>
+  <p class="sub">We are working on the next Rapid+ update. Tell us what you want in it. Everyone can see this list, so please leave out personal details.</p>
+  <form id="reqForm">
+    <div class="req-pick" role="radiogroup" aria-label="Which app"><label><input type="radio" name="platform" value="android"><span>Android</span></label><label><input type="radio" name="platform" value="windows"><span>Windows</span></label><label><input type="radio" name="platform" value="both" checked><span>Both</span></label></div>
+    <div class="field"><textarea name="message" required maxlength="300" rows="3" placeholder="I would like Rapid+ to..." aria-label="Your request"></textarea></div>
+    <div class="field"><input name="who" type="text" maxlength="40" placeholder="Your name (optional)" autocomplete="nickname" aria-label="Your name (optional)"></div>
+    <div id="reqStatus" class="alert" role="status" hidden></div>
+    <button class="btn primary wide" type="submit">Send request</button>
+  </form>
+  <ul class="req-list" id="reqList" hidden></ul>
+  <p class="req-empty" id="reqEmpty">No requests yet. Be the first.</p>
+</div></div></section>
 
 <section class="peek" id="peek"><div class="wrap">
   <div class="center"><div class="eyebrow">Try it now</div><h2 class="title">What this page can see about you</h2><p class="sub">Websites get these without asking. This panel reads them on your device and does not send or save them.</p></div>
@@ -77,7 +92,7 @@
 
 <!--whatsnew--><section id="whats-new"><div class="wrap">
   <div class="center"><div class="eyebrow">What's new</div><h2 class="title">Always getting better</h2><p class="sub">New versions and new guides, every week.</p></div>
-  <div class="rels"><div class="rel"><div class="rel-h"><span class="rel-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><div><b>Android 1.5</b><span>Latest version</span></div><a href="https://rapidplusbrowser.online/download">Get it<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><ul><li>Music and video now keep playing when you leave the app, with previous, next, shuffle and repeat buttons and the cover art in the notification.</li><li>Rapid+ can open mp3, mp4, pictures and text files from other apps with its own player.</li><li>Background tabs keep running and pages open at the right size.</li><li>New in Settings: unload inactive tabs, hide your IP from WebRTC, and choose the time zone websites see.</li></ul></div><div class="rel"><div class="rel-h"><span class="rel-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3.5" width="20" height="13" rx="1.6"/><path d="M8.5 20.5h7M12 16.5v4"/></svg></span><div><b>Windows 1.7.2</b><span>Latest version</span></div><a href="https://rapidplusbrowser.online/download-windows">Get it<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><ul><li>A stronger ad blocker: it stops more ads, pop-ups and trackers, hides ad boxes and skips video ads on YouTube.</li><li>A more advanced player with an equalizer, volume boost, subtitles, A-B loop, picture in picture and a music visualizer. Long videos continue where you stopped.</li><li>Large files download much faster, and extensions are downloaded first, then added and left off until you turn them on.</li><li>A live speed gauge, a timer you can restart in one tap, updates that download inside the app, and an installer that asks permission once.</li></ul></div></div>
+  <div class="rels"><div class="rel"><div class="rel-h"><span class="rel-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><div><b>Android 1.5</b><span>Latest version</span></div><a href="https://rapidplusbrowser.online/download">Get it<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><ul><li>Music and video now keep playing when you leave the app, with previous, next, shuffle and repeat buttons and the cover art in the notification.</li><li>Rapid+ can open mp3, mp4, pictures and text files from other apps with its own player.</li><li>Background tabs keep running and pages open at the right size.</li><li>New in Settings: unload inactive tabs, hide your IP from WebRTC, and choose the time zone websites see.</li></ul></div><div class="rel"><div class="rel-h"><span class="rel-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3.5" width="20" height="13" rx="1.6"/><path d="M8.5 20.5h7M12 16.5v4"/></svg></span><div><b>Windows 1.7.2</b><span>Latest version</span></div><a href="https://rapidplusbrowser.online/download-windows">Get it<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><ul><li>Large files download much faster.</li><li>Extensions are downloaded first, then added, and stay off until you turn them on.</li><li>The Update now button is easy to see again.</li></ul></div></div>
   <div class="center"><a class="more" href="windows-releases">Windows release history <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
 </div></section><!--/whatsnew-->
 
@@ -131,6 +146,7 @@
 <script src="firebase-config.js"></script>
 <script type="module" src="analytics.js"></script>
 <script type="module" src="feedback.js"></script>
+<script type="module" src="/requests.js"></script>
 </main>
 <footer><div class="wrap">
   <div class="fgrid">

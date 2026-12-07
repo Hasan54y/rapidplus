@@ -331,3 +331,144 @@ footer{border-top:1px solid var(--line);padding:40px 0 100px;color:var(--muted);
 .peek-ua code{font-size:12.5px;line-height:1.6;overflow-wrap:anywhere;background:none;border:0;padding:0;color:inherit}
 @media(max-width:860px){.peek-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.peek-grid{gap:10px}.peek-item{padding:13px}.peek-item b{font-size:16px}.peek-item small{display:none}}
+
+/* =====================================================================
+   One UI layer: soft grey ground, big rounded white cards without borders,
+   large titles, pill controls and colourful squircle icons.
+   ===================================================================== */
+:root{
+  --bg:#f2f2f6; --bg2:#e9e9ee; --card:#ffffff; --text:#101014; --muted:#6c6c75; --line:#e6e6ec; --field:#f1f1f5;
+  --shadow:0 1px 2px rgba(16,16,20,.04); --shadow-lg:0 18px 40px -22px rgba(16,16,20,.28);
+  --r-xl:32px; --r-lg:26px; --r-md:20px;
+  --nav-h:76px;
+}
+
+/* floating pill header */
+header.nav{border-bottom:0;padding-top:8px}
+header.nav::before{background:linear-gradient(var(--bg) 55%,color-mix(in srgb,var(--bg) 0%,transparent));backdrop-filter:none;-webkit-backdrop-filter:none}
+.nav .wrap{height:calc(var(--nav-h) - 14px);max-width:1140px}
+.nav .wrap::before{content:"";position:absolute;inset:0 8px;z-index:-1;border-radius:999px;background:color-mix(in srgb,#fff 88%,transparent);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);box-shadow:0 6px 24px -14px rgba(16,16,20,.25)}
+.brand{padding-left:4px}
+.brand img{border-radius:30%}
+.links a{border-radius:999px;padding:8px 12px;font-weight:600;font-size:14.5px;white-space:nowrap}
+.links a .i{display:none}
+.links a:hover{background:var(--field)}
+.links a.active{background:rgba(255,107,0,.12);color:#c75300}
+.links a.cta{padding:9px 20px;box-shadow:none}
+.links a.cta .i{display:inline-block}
+@media(max-width:1000px){
+  .nav .wrap::before{inset:0 8px}
+  .links{top:calc(var(--nav-h) + 4px);left:10px;right:10px;bottom:auto;max-height:calc(100dvh - var(--nav-h) - 20px);border-radius:var(--r-xl);background:#fff;box-shadow:0 30px 60px -24px rgba(16,16,20,.35);padding:12px;gap:2px}
+  .links a{border-bottom:0;border-radius:var(--r-md);font-size:17px;padding:14px 16px;white-space:normal}
+  .links a .i{display:inline-block;width:34px;height:34px;padding:7px;border-radius:12px;background:var(--field)}
+  .links a.active .i{background:var(--accent);color:#fff}
+  .links a.cta{border-radius:999px;margin-top:10px}
+  .links a.cta .i{width:1.25em;height:1.25em;padding:0;background:none}
+}
+
+/* large titles and sections */
+section{padding-top:44px;padding-bottom:44px}
+section.alt{background:transparent;border:0}
+.eyebrow{display:inline-block;padding:5px 14px;border-radius:999px;background:rgba(255,107,0,.11);color:#c75300;letter-spacing:.6px}
+h2.title{font-size:clamp(30px,4.6vw,46px);letter-spacing:-1.3px;line-height:1.1}
+
+/* hero as one big card */
+.hero{padding:14px 12px 20px}
+.hero::before,.hero::after{display:none}
+.hero .wrap{max-width:1100px;background:var(--card);border-radius:44px;padding:48px 44px;overflow:hidden}
+.hero h1{letter-spacing:-2.2px}
+.hero .logo{filter:none;border-radius:28%;width:72px;height:72px}
+.phone-glow{opacity:.45}
+.pagehead{background:transparent;border:0}
+.pagehead::before,.pagehead::after{display:none}
+.pagehead h1{font-size:clamp(34px,5.4vw,54px);letter-spacing:-1.6px}
+
+/* pill controls */
+.btn{border:0;border-radius:999px;background:var(--card);padding:14px 26px;box-shadow:var(--shadow)}
+.hero .btn,.card .btn,.authcard .btn,.fb-form .btn,.xpanel .btn,.xmodal-box .btn,.xcard .btn,.req-card .btn{background:var(--field)}
+.btn.primary,.hero .btn.primary,.card .btn.primary,.authcard .btn.primary,.fb-form .btn.primary,.xpanel .btn.primary,.xmodal-box .btn.primary,.xcard .btn.primary,.req-card .btn.primary{background:var(--accent);color:#fff;box-shadow:none}
+.win-btn{border:0;border-radius:999px;background:var(--field);padding-right:26px}
+.play-badge img{border-radius:14px}
+.field input,.field textarea,.field select{border:2px solid transparent;border-radius:var(--r-md);background:var(--field);padding:14px 18px}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent);background:#fff;box-shadow:none;outline:0}
+.field span{padding-left:6px}
+.alert{border-radius:var(--r-md)}
+
+/* cards */
+.card,.step,.stat,.peek-item,.price,.authcard,.plancard,.rel,.hpost,.fb-card,.xcard,.xpanel,.postcard,.feature-post{border:0;border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.card{padding:28px}
+.card:hover,.hpost:hover,.xcard:hover{box-shadow:var(--shadow-lg)}
+.rel::before,.card.pro::before{display:none}
+.card.pro{box-shadow:0 0 0 2px var(--accent)}
+.card .ico,.step::before{border-radius:34%;box-shadow:none}
+.grid .card:nth-child(6n+1) .ico{background:#ff6b00;color:#fff}
+.grid .card:nth-child(6n+2) .ico{background:#2f7cf6;color:#fff}
+.grid .card:nth-child(6n+3) .ico{background:#7b57e8;color:#fff}
+.grid .card:nth-child(6n+4) .ico{background:#12a869;color:#fff}
+.grid .card:nth-child(6n+5) .ico{background:#e0457b;color:#fff}
+.grid .card:nth-child(6n) .ico{background:#00a0b8;color:#fff}
+.rel-badge{border-radius:34%;box-shadow:none}
+.peek-ua{border-radius:var(--r-lg)}
+.cta-band{border-radius:44px}
+.promo-card{border-radius:var(--r-xl)}
+.stats{gap:0;background:var(--card);border-radius:var(--r-lg);overflow:hidden}
+.stats .stat{border-radius:0;box-shadow:none;background:transparent}
+
+/* lists grouped like a settings screen */
+details{border:0;border-radius:var(--r-md);background:var(--card);box-shadow:var(--shadow);margin-bottom:10px;padding-left:22px;padding-right:22px}
+details[open]{box-shadow:var(--shadow-lg)}
+table.spec{background:var(--card);border-radius:var(--r-lg);overflow:hidden;border-collapse:separate;border-spacing:0}
+table.spec td{padding-left:20px;padding-right:20px}
+.doc .toc,.note,.legal{border-radius:var(--r-lg)}
+.legal{background:var(--card);padding:34px 30px;margin-top:20px;margin-bottom:30px}
+
+/* extensions store and blog follow the same shapes */
+.xsearch,.xchip{border:0;border-radius:999px;box-shadow:var(--shadow)}
+.xico{border-radius:34%}
+.xnum{border-radius:999px}
+.xmodal-box{border-radius:var(--r-xl)}
+
+/* footer */
+footer{background:var(--card);border:0;border-radius:44px 44px 0 0;margin-top:30px}
+
+/* ---------- home: what should come next (public requests) */
+.req-card{max-width:760px;margin:0 auto;background:var(--card);border-radius:44px;padding:34px 32px;box-shadow:var(--shadow)}
+.req-card h2.title{margin-top:12px}
+.req-card form{display:grid;gap:12px;margin-top:20px;text-align:left}
+.req-pick{display:flex;flex-wrap:wrap;gap:8px}
+.req-pick label{cursor:pointer}
+.req-pick input{position:absolute;opacity:0;pointer-events:none}
+.req-pick span{display:inline-block;padding:9px 18px;border-radius:999px;background:var(--field);font-weight:700;font-size:14px}
+.req-pick input:checked+span{background:var(--accent);color:#fff}
+.req-pick input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.req-list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px;max-height:420px;overflow-y:auto;text-align:left}
+.req-list li{display:flex;gap:12px;align-items:flex-start;background:var(--field);border-radius:var(--r-md);padding:14px 16px;min-width:0}
+.req-av{flex:none;width:38px;height:38px;border-radius:34%;display:grid;place-items:center;color:#fff;font-weight:800;background:#7b57e8}
+.req-body{min-width:0;flex:1}
+.req-who{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:800;font-size:14px}
+.req-who em{font-style:normal;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;background:#fff;color:var(--muted)}
+.req-who time{font-weight:600;font-size:12px;color:var(--muted)}
+.req-body p{margin:4px 0 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.req-empty{margin:18px 0 0;color:var(--muted)}
+
+@media(max-width:860px){
+  .hero .wrap{padding:30px 22px;border-radius:36px}
+  section{padding-top:32px;padding-bottom:32px}
+  .req-card{padding:26px 18px;border-radius:32px}
+  .cta-band{border-radius:32px}
+  footer{border-radius:32px 32px 0 0}
+  .legal{padding:26px 18px}
+}
+.win-btn,.win-btn.sm{border-radius:999px;padding-left:24px;padding-right:28px}
+
+/* blog header and cards in the same shapes (blog.css loads after this file, so these name the page too) */
+header.bnav{border-bottom:0}
+header.bnav .wrap{max-width:1200px;gap:12px}
+header.bnav .bnav-cats{margin-left:4px;gap:0}
+header.bnav .bnav-cats a{border-radius:999px;padding:8px 9px;font-size:14px}
+body .postcard,body .feature-post{border:0;border-radius:var(--r-lg)}
+body .bloghero::before{display:none}
+
+/* Windows download page */
+.winhero .win-btn{border:0;background:var(--card);box-shadow:var(--shadow-lg)}
+.winhero::before,.winhero::after{display:none}
