@@ -99,6 +99,11 @@ if(/\\.html$/.test(location.pathname)){var cp=location.pathname.replace(/index\\
 const OG_DEFAULT = '/assets/blog/og-default.jpg', OG_DEFAULT_ALT = 'Rapid+ Blog: a phone and a browser window showing the blog over a city skyline at sunset, with topics Cybersecurity, Privacy, Browsers and AI, Online Safety and Phones and Apps';
 const RSS_LINK = '<link rel="alternate" type="application/rss+xml" title="Rapid+ Blog" href="/blog/feed.xml">';
 
+// every list page has its own preview picture, drawn by tools/og.js
+const ogFor = (name, title) => fs.existsSync(path.join(root, 'assets', 'og', name + '.jpg'))
+  ? { ogImage: `/assets/og/${name}.jpg`, ogAlt: esc(title + ' | Rapid+') }
+  : { ogImage: OG_DEFAULT, ogAlt: OG_DEFAULT_ALT };
+
 const shell = ({ title, desc, canonical, robots, ogImage, ogAlt, ld, current, body, bodyClass }) => `<!doctype html>
 <html lang="en">
 <head>
@@ -246,7 +251,7 @@ function homeSections() {
 write(path.join(dir, 'index.html'), shell({
   title: 'Rapid+ Blog (Rapid Plus Blog): Browser Privacy and Security',
   desc: 'Rapid Plus Blog from the team behind Rapid+ Browser: researched guides on browser privacy, security news, VPNs, fingerprinting, passkeys and how the web works.',
-  canonical: '/blog/', ogImage: OG_DEFAULT, ogAlt: OG_DEFAULT_ALT, bodyClass: 'hub',
+  canonical: '/blog/', ...ogFor('blog-home', 'Rapid+ Blog'), bodyClass: 'hub',
   ld: [{ '@context': 'https://schema.org', '@type': 'Blog', name: 'Rapid+ Blog', alternateName: ['Rapid Plus Blog', 'RapidPlus Blog'], description: 'Researched guides on browser privacy, security and how the web works, from the team behind Rapid+ Browser.', inLanguage: 'en', url: SITE + '/blog/', publisher, blogPost: posts.map(p => ({ '@type': 'BlogPosting', headline: p.title, url: `${SITE}/blog/${p.slug}` })) }, crumbLd(['Home', '/'], ['Blog', '/blog/'])],
   body: `<section class="blogtop slim"><div class="wrap">
   <h1 class="sr-only">Rapid+ Blog: latest articles</h1>
@@ -270,7 +275,7 @@ for (const [name, s, blurb] of usedCats) {
   const ps = posts.filter(p => p.cs === s), lead = ps[0];
   write(path.join(dir, 'category', s + '.html'), shell({
     title: `${name} Articles | Rapid+ Blog`, desc: `${blurb} ${ps.length} ${ps.length === 1 ? 'article' : 'articles'} from the Rapid+ Blog.`,
-    canonical: `/blog/category/${s}`, ogImage: OG_DEFAULT, ogAlt: OG_DEFAULT_ALT, current: s,
+    canonical: `/blog/category/${s}`, ...ogFor('blog-cat-' + s, name), current: s,
     ld: [crumbLd(['Home', '/'], ['Blog', '/blog/'], [name, `/blog/category/${s}`])],
     body: `<section class="blogtop"><div class="wrap">
   <div class="crumbs"><a href="/blog/">Rapid+ Blog</a> / ${esc(name)}</div>
@@ -295,7 +300,7 @@ for (const [old, now] of Object.entries(LEGACY)) if (!CATS.some(c => c[1] === ol
 // ---------- search page
 write(path.join(dir, 'search.html'), shell({
   title: 'Search | Rapid+ Blog', desc: 'Search every Rapid+ Blog article by title and full text.', canonical: '/blog/search', robots: 'noindex, follow',
-  ogImage: OG_DEFAULT, ogAlt: OG_DEFAULT_ALT,
+  ...ogFor('blog-search', 'Search the blog'),
   body: `<section class="pagebody searchpage"><div class="wrap wide">
   <div class="crumbs"><a href="/blog/">Rapid+ Blog</a> / Search</div>
   <h1>Search</h1>
@@ -320,7 +325,7 @@ write(path.join(dir, 'feed.xml'), rss);
 // A normal page that explains the feed (linked from the footer, menu and sidebar). Feed readers use feed.xml directly.
 write(path.join(dir, 'rss.html'), shell({
   title: 'RSS Feed | Rapid+ Blog', desc: 'Follow Rapid+ Blog in your news reader with the RSS feed.', canonical: '/blog/rss',
-  ogImage: OG_DEFAULT, ogAlt: OG_DEFAULT_ALT,
+  ...ogFor('blog-rss', 'RSS feed'),
   body: `<section class="pagebody"><div class="wrap">
   <div class="crumbs"><a href="/blog/">Rapid+ Blog</a> / RSS feed</div>
   <h1>RSS feed</h1>
@@ -343,7 +348,7 @@ write(path.join(dir, 'rss.html'), shell({
 // ---------- advertise page
 write(path.join(dir, 'advertise.html'), shell({
   title: 'Advertise | Rapid+ Blog', desc: 'Advertise your brand, business or service on the Rapid+ Blog. Ad formats, requirements, and a form to get in touch.', canonical: '/blog/advertise',
-  ogImage: OG_DEFAULT, ogAlt: OG_DEFAULT_ALT, ld: [crumbLd(['Home', '/'], ['Blog', '/blog/'], ['Advertise', '/blog/advertise'])],
+  ...ogFor('blog-advertise', 'Advertise with us'), ld: [crumbLd(['Home', '/'], ['Blog', '/blog/'], ['Advertise', '/blog/advertise'])],
   body: `<section class="pagebody adpage"><div class="wrap">
   <div class="crumbs"><a href="/blog/">Rapid+ Blog</a> / Advertise</div>
   <h1>Advertise on Rapid+ Blog</h1>
@@ -420,9 +425,14 @@ for (const f of files) {
   if (PUSH_ON && !s.includes('src="/push.js"')) s = s.replace('<script type="module" src="/blog.js"></script>', () => '<script type="module" src="/blog.js"></script>\n<script type="module" src="/push.js"></script>');
   if (!PUSH_ON) s = s.replace('\n<script type="module" src="/push.js"></script>', '');
   const p = posts.find(x => f.endsWith(path.sep + x.slug + '.html'));
-  if (!p && !s.includes('name="twitter:image"')) s = s.replace('<meta name="twitter:card" content="summary_large_image">', () => `<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${SITE}${OG_DEFAULT}">`);
-  if (!p && !s.includes('og:image:width')) s = s.replace(/(<meta property="og:image" content="[^"]*">)/, (m, a) => `${a}\n<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${OG_DEFAULT_ALT}">`);
-  if (!p) s = s.replace(/(<meta property="og:image" content=")[^"]*(">)/, (m, a, b) => a + SITE + OG_DEFAULT + b).replace(/(<meta name="twitter:image" content=")[^"]*(">)/, (m, a, b) => a + SITE + OG_DEFAULT + b);
+  if (!p) {
+    // about, contact, rss and advertise: point each one at its own preview picture
+    const name = path.basename(f, '.html'), title = (s.match(/<title>([^<|]+)/) || [, 'Rapid+ Blog'])[1].trim();
+    const og = ogFor('blog-' + name, dec(title));
+    s = s.replace(/<meta property="og:image:(?:width|height|alt)" content="[^"]*">/g, '').replace(/<meta name="twitter:image" content="[^"]*">/g, '');
+    s = s.replace(/<meta property="og:image" content="[^"]*">/, () => `<meta property="og:image" content="${SITE}${og.ogImage}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${og.ogAlt}">`);
+    s = s.replace('<meta name="twitter:card" content="summary_large_image">', () => `<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${SITE}${og.ogImage}">`);
+  }
   if (p) {
     s = s.replace(/(<header class="post-head">[\s\S]*?)<(?:span|a) class="chip"[^>]*>([^<]+)<\/(?:span|a)>/, (m, a, c) => `${a}<a class="chip" href="/blog/category/${p.cs}">${c}</a>`);
     s = s.replace(/<div class="crumbs"><a href="\/blog\/">Rapid\+ Blog<\/a> \/ (?:<a[^>]*>)?([^<]+)(?:<\/a>)?<\/div>/, (m, c) => `<div class="crumbs"><a href="/blog/">Rapid+ Blog</a> / <a href="/blog/category/${p.cs}">${c}</a></div>`);
