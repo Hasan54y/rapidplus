@@ -329,6 +329,9 @@ module.exports = [
     badges: [{ t: 'Free preview', icon: 'check' }, { t: 'Weekly limits', icon: 'clock' }] },
   { slug: 'how-to-block-report-spam-texts-android-iphone', cat: 'how-to', bg: 'citynight', lay: 'cards', kicker: 'ANDROID AND IPHONE', h: ['Block scam', 'texts fast'], hs: 82, sub: 'Report, block and filter in under a minute', logos: ['googlemessages', 'apple'],
     screen: { type: 'alert', appName: 'Messages', color: '#dc2626', icon: 'mail', title: 'Parcel could not be delivered', text: 'Tap the link to reschedule', rows: [['This text', 'Scam'], ['Forward to', '7726', '#16a34a']], button: 'Report spam' },
-    badges: [{ t: 'Do not tap links', icon: 'x', c: '#dc2626' }, { t: 'Turn on filtering', icon: 'shield' }] }
+    badges: [{ t: 'Do not tap links', icon: 'x', c: '#dc2626' }, { t: 'Turn on filtering', icon: 'shield' }] },
+  { slug: 'ai-toys-pulled-amazon-ebay-rebranding-loophole', cat: 'tech-news', bg: 'shopping', lay: 'left', kicker: 'AI TOYS PULLED', h: ['AI toys back', 'with new labels'], hs: 70, sub: 'Retailers pulled them, some returned as 14+', logos: [],
+    screen: { type: 'alert', appName: 'Listing changed', color: '#f59e0b', icon: 'warn', title: 'AI plush companion', text: 'Now marketed for ages 14+', rows: [['eBay', 'Banned'], ['Amazon', 'Vetting']], button: 'Check before you buy' },
+    badges: [{ t: 'CA ban: Jan 1, 2027', icon: 'clock' }, { t: 'NY fines up to $15,000/day', icon: 'warn' }] }
 
 ];
