@@ -332,6 +332,9 @@ module.exports = [
     badges: [{ t: 'Do not tap links', icon: 'x', c: '#dc2626' }, { t: 'Turn on filtering', icon: 'shield' }] },
   { slug: 'ai-toys-pulled-amazon-ebay-rebranding-loophole', cat: 'tech-news', bg: 'shopping', lay: 'left', kicker: 'AI TOYS PULLED', h: ['AI toys back', 'with new labels'], hs: 70, sub: 'Retailers pulled them, some returned as 14+', logos: [],
     screen: { type: 'alert', appName: 'Listing changed', color: '#f59e0b', icon: 'warn', title: 'AI plush companion', text: 'Now marketed for ages 14+', rows: [['eBay', 'Banned'], ['Amazon', 'Vetting']], button: 'Check before you buy' },
-    badges: [{ t: 'CA ban: Jan 1, 2027', icon: 'clock' }, { t: 'NY fines up to $15,000/day', icon: 'warn' }] }
+    badges: [{ t: 'CA ban: Jan 1, 2027', icon: 'clock' }, { t: 'NY fines up to $15,000/day', icon: 'warn' }] },
+  { slug: 'set-up-parental-controls-kids-phone-iphone-android', cat: 'how-to', bg: 'laptop', lay: 'browser', kicker: 'KID\'S FIRST PHONE', h: ['Parental', 'controls'], hs: 84, sub: 'Step by step on iPhone and Android', logos: ['apple', 'android'],
+    screen: { type: 'list', title: 'Before you wrap it', rows: [{ t: 'Child account', ok: true }, { t: 'Bedtime schedule', ok: true }, { t: 'Website filter', ok: true }, { t: 'Ask to Buy', ok: true }] },
+    badges: [{ t: 'New in iOS 27', icon: 'check' }, { t: 'Ask Family Link: US', icon: 'clock' }] }
 
 ];
