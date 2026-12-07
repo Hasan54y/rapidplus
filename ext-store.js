@@ -34,7 +34,7 @@ function refresh() {
     b.classList.add("primary");
     b.classList.remove("xremove");
     b.dataset.mode = "add";
-    b.textContent = "Add to Rapid+ Browser";
+    b.textContent = b.dataset.label || "Add to Rapid+ Browser";
     if (!app) continue;
     if (!supported(b, app.platform)) {
       b.disabled = true;
@@ -44,7 +44,7 @@ function refresh() {
       b.dataset.mode = "remove";
       b.classList.remove("primary");
       b.classList.add("xremove");
-      b.textContent = "Remove from Rapid+";
+      b.textContent = b.dataset.label ? "Remove" : "Remove from Rapid+";
       b.setAttribute("aria-label", "Remove " + name + " from Rapid+");
     }
   }
@@ -117,6 +117,8 @@ function applyFilter() {
     if (ok) shown++;
   });
   document.querySelectorAll(".xsection").forEach(s => { s.hidden = !s.querySelector(".xcard:not([hidden])"); });
+  const spot = document.querySelector(".xspot");
+  if (spot) spot.hidden = !!text || filter !== "all";
   const empty = document.getElementById("xEmpty");
   if (empty) empty.hidden = shown > 0;
 }
@@ -127,7 +129,23 @@ chips.forEach(c => c.addEventListener("click", () => {
   applyFilter();
 }));
 
-// ---- ratings: a number from 1 to 5, kept per extension; one vote per browser that can be changed
+// ---- sorting inside each section
+const ratings = {};
+const sorter = document.getElementById("xsort");
+function applySort() {
+  const how = sorter?.value || "order";
+  const score = c => ratings[c.dataset.id] || { n: 0, avg: 0 };
+  document.querySelectorAll(".xgrid").forEach(grid => {
+    [...grid.children].sort((a, b) => {
+      if (how === "name") return a.dataset.name.localeCompare(b.dataset.name);
+      if (how === "rating") { const x = score(a), y = score(b); if (y.avg !== x.avg) return y.avg - x.avg; if (y.n !== x.n) return y.n - x.n; }
+      return a.dataset.order - b.dataset.order;
+    }).forEach(c => grid.append(c));
+  });
+}
+sorter?.addEventListener("change", applySort);
+
+// ---- ratings: 1 to 5 stars, kept per extension; one vote per browser that can be changed
 const cfg = window.RAPID_FIREBASE || {};
 const configured = !!cfg.apiKey && !String(cfg.apiKey).startsWith("PASTE");
 const db = configured ? getFirestore(getApps().length ? getApp() : initializeApp(cfg)) : null;
@@ -139,30 +157,41 @@ function summary(data) {
   for (let i = 1; i <= 5; i++) { const c = Math.max(0, +(data?.["r" + i] || 0)); n += c; sum += c * i; }
   return { n, avg: n ? sum / n : 0 };
 }
-function line(s) {
-  return s.n ? "<b>" + s.avg.toFixed(1) + "</b> out of 5 · " + s.n + (s.n === 1 ? " rating" : " ratings") : "No ratings yet";
+// Fills the stars to the average and writes how many people rated.
+function paintStars(el, s) {
+  const stars = el.querySelector(".stars"), on = el.querySelector(".stars-on"), count = el.querySelector("small");
+  if (!stars || !on || !count) return;
+  on.style.width = (s.n ? s.avg / 5 * 100 : 0) + "%";
+  const people = s.n + (s.n === 1 ? " rating" : " ratings");
+  stars.setAttribute("aria-label", s.n ? s.avg.toFixed(1) + " out of 5 stars" : "No ratings yet");
+  stars.title = s.n ? s.avg.toFixed(1) + " out of 5" : "";
+  count.textContent = s.n ? people : "No ratings yet";
 }
 async function stats(id) {
   if (!db) return null;
   try { const snap = await getDoc(doc(db, "ext_stats", id)); return snap.exists() ? snap.data() : {}; } catch { return null; }
 }
 
-document.querySelectorAll("[data-rate-summary]").forEach(async el => {
-  const data = await stats(el.dataset.rateSummary);
-  if (data) el.innerHTML = line(summary(data));
-});
+// The same extension can appear twice on a page, so each one is read once.
+async function showRating(id) {
+  const data = await stats(id);
+  if (!data) return;
+  ratings[id] = summary(data);
+  document.querySelectorAll('[data-rate-summary="' + id + '"]').forEach(el => paintStars(el, ratings[id]));
+}
+Promise.all([...new Set([...document.querySelectorAll("[data-rate-summary]")].map(el => el.dataset.rateSummary))].map(showRating))
+  .then(() => { if (sorter?.value === "rating") applySort(); });
 
 const box = document.getElementById("xRate");
 if (box && db) {
   const id = box.dataset.ext;
-  const lineEl = box.querySelector(".xrate-line");
-  const nums = [...box.querySelectorAll(".xnum")];
+  const nums = [...box.querySelectorAll(".xstar")];
   const hint = box.querySelector(".xrate-hint");
   box.hidden = false;
-  const paint = n => nums.forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.n === n)));
+  const fill = n => nums.forEach(b => b.classList.toggle("lit", +b.dataset.n <= n));
+  const paint = n => { nums.forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.n === n))); fill(n); };
   paint(mine(id));
-  const show = async () => { const d = await stats(id); if (d) lineEl.innerHTML = line(summary(d)); };
-  show();
+  nums.forEach(b => { b.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") fill(+b.dataset.n); }); b.addEventListener("pointerleave", () => fill(mine(id))); });
   nums.forEach(b => b.addEventListener("click", async () => {
     const n = +b.dataset.n, before = mine(id);
     if (n === before) return;
@@ -174,7 +203,7 @@ if (box && db) {
       keep(id, n);
       paint(n);
       hint.textContent = before ? "Your rating was changed." : "Thanks, your rating was saved.";
-      show();
+      showRating(id);
     } catch {
       hint.textContent = "Could not save the rating right now.";
     }

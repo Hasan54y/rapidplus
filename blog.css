@@ -735,40 +735,14 @@ body.noscroll{overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){.hx-fx i,.hx-ph1,.hx-ph2,.hx-ring,.hx-cta,.hx-cta::after,.hx-chips i,.hx-brand img{animation:none}.hx-toast{animation:none;opacity:0}.hx-t1{opacity:1;transform:none}}
 
-/* ---------- black and white (see the same block in style.css) */
-.chip,.hub .chip[style*="--cc"]{color:var(--text);background:var(--bg2)}
-.hub .hhero-txt .chip.chip,.hub .hovc-txt .chip.chip{background:#fff;color:#111}
-a.chip:hover,.ptxt .chip:hover{background:var(--hl);color:#fff}
-.bm-dot{background:var(--text)}
-.hsec-h{border-bottom:2px solid var(--text)}
-.hsec-all{background:var(--bg2);color:var(--text)}
-.hsec-all:hover{background:var(--hl);color:#fff}
-.hsec-h h2 a:hover,.htxt h3 a:hover,.ptxt h3 a:hover,.side-pop a:hover,.side-cats a:hover,.crumbs a:hover,.bfoot-links a:hover,.bm-list a:hover,.bm-links a:hover,.bnav-cats a:hover,.adx-top a:hover,.pagebody .crumbs a:hover{color:var(--link)}
-.hhero-main:hover .hhero-h,.hovc a:hover .hovc-h,.pitem:hover h3 a{color:var(--hl)}
-.lay-num .hnum{color:var(--text)}
-.cats a:hover{border-color:var(--hl);color:var(--link)}
-.cats a.on,.cats a.on:hover{background:var(--text);border-color:var(--text);color:#fff;box-shadow:none}
-.post-toc a:hover{border-left-color:var(--hl);color:var(--link)}
-.prose a:hover{text-decoration-color:var(--hl)}
-.side-search button:hover{background:var(--hl)}
-.loadmore:hover{border-color:var(--hl);color:var(--link);box-shadow:var(--shadow-lg)}
-.sh.facebook,.sh.messenger,.sh.whatsapp,.sh.x,.sh.linkedin{background:var(--text)}
-.sh.facebook:hover{background:#0866ff}
-.sh.messenger:hover{background:#0099ff}
-.sh.whatsapp:hover{background:#25d366}
-.sh.x:hover{background:var(--hl)}
-.sh.linkedin:hover{background:#0a66c2}
-.v.up:hover,.v.down:hover{color:var(--hl);background:var(--bg)}
-.v.up.on,.v.down.on,.vote .sc.up,.vote .sc.down{color:var(--text)}
-.av{background:#333}
-.adbanner{background:linear-gradient(120deg,#0e0e0e,#2a2a2a);box-shadow:var(--shadow-lg)}
-.adbanner::after{display:none}
-.adwords{color:#b5b5b5}
-.adring{border-color:rgba(255,255,255,.35)}
-.adc svg,.adc.c2 svg,.adc.c3 svg{background:#111}
-.adcta{color:#111}
-.adpaid .adcta{color:#fff;box-shadow:none}
-.adbanner:hover .adcta,.adpaid:hover .adcta{background:var(--hl);color:#fff}
-/* house ads carry their own colours inline */
-.hx{--b1:#0e0e0e!important;--b2:#262626!important;--ac:#ffffff!important;--ink:#0e0e0e!important}
-.hx:hover .hx-cta{background:var(--hl);color:#fff}
+/* ---------- on the dark glass ground (see style.css) */
+.hub .chip[style*="--cc"]{color:color-mix(in srgb,var(--cc) 55%,#fff);background:color-mix(in srgb,var(--cc) 22%,transparent)}
+.hub .hhero-txt .chip.chip,.hub .hovc-txt .chip.chip{background:#fff;color:var(--cc)}
+.hsec-all{color:color-mix(in srgb,var(--cc) 55%,#fff);background:color-mix(in srgb,var(--cc) 22%,transparent)}
+.hsec-all:hover{color:#fff;background:var(--cc)}
+.hsec-h h2 a:hover,.htxt h3 a:hover{color:color-mix(in srgb,var(--cc,#ff6b00) 55%,#fff)}
+.v:hover{background:rgba(255,255,255,.09)}
+.sh.x{border-color:rgba(255,255,255,.28)}
+header.bnav{border-bottom:1px solid var(--line)}
+.bnav-cats a:hover{color:var(--link)}
+.bmenu{background:var(--bg)}
