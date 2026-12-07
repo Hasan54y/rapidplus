@@ -9,39 +9,31 @@
     ["Memento: your paperwork, remembered", "https://mementoapp.online/", "https://mementoapp.online/assets/og/home.jpg"],
     ["Free online tools from Memento", "https://mementoapp.online/tools/", "https://mementoapp.online/assets/og/tools.jpg"]
   ];
-  const TEMPLATE_HINT = {
-    hero: "One big picture with the title on it. Best for a single important thing.",
-    cards: "Two pictures per row, with the title underneath.",
-    list: "Small picture on the left, title and a line of text. Good for news.",
-    carousel: "A row people swipe sideways.",
-    app: "An app icon, its name, one line and an Install button.",
-    note: "Text only. No picture. Good for an announcement."
-  };
   const blankItem = () => ({ id: "i" + Math.random().toString(36).slice(2, 8), title: "", text: "", image: "", video: "", button: "", url: "", sponsored: false, on: true, from: "", to: "" });
   const blankSection = template => ({ id: "s" + Math.random().toString(36).slice(2, 8), title: "", template, platform: "all", on: true, from: "", to: "", items: [blankItem()] });
 
   const STYLE = `
   .spe-grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:18px;align-items:start}
   @media (max-width:1000px){.spe-grid{grid-template-columns:1fr}}
-  .spe-sec{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px;background:var(--card)}
+  .spe-sec{border:1px solid var(--line);border-radius:22px;padding:14px;margin-bottom:14px;background:var(--card)}
   .spe-sec.off{opacity:.62}
   .spe-row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
-  .spe-row label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--muted,#777);min-width:120px;flex:1}
+  .spe-row label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--muted);min-width:120px;flex:1}
   .spe-row label.sm{flex:0 0 auto;min-width:0}
-  .spe input[type=text],.spe input[type=url],.spe input[type=date],.spe select{font:inherit;font-size:13px;font-weight:500;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg2,var(--card));color:var(--text);min-width:0}
+  .spe input[type=text],.spe input[type=url],.spe input[type=date],.spe select{font:inherit;font-size:13px;font-weight:500;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--field);color:var(--text);min-width:0;color-scheme:dark}
   .spe input:focus,.spe select:focus{outline:0;border-color:var(--accent)}
   .spe-item{border:1px dashed var(--line);border-radius:12px;padding:12px;margin-top:10px}
   .spe-item.off{opacity:.6}
   .spe-bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}
   .spe-bar .sp{flex:1}
   .spe-chk{flex-direction:row!important;align-items:center;gap:6px!important;font-weight:600!important;color:var(--text)!important;min-width:0!important;flex:0 0 auto!important}
-  .spe-tip{margin:6px 0 0;font-size:12px;color:var(--muted,#777)}
-  .spe-problems{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,#d93025 10%,transparent);color:var(--text);font-size:13px}
+  .spe-tip{margin:6px 0 0;font-size:12px;color:var(--muted)}
+  .spe-problems{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,#ff8f80 10%,transparent);color:var(--text);font-size:13px}
   .spe-problems li{margin:3px 0 3px 16px}
-  .spe-phone{position:sticky;top:96px}
+  .spe-phone{position:sticky;top:88px}
   .spe-phone iframe{width:100%;height:640px;border:1px solid var(--line);border-radius:22px;background:#fff}
   .spe-bar select{padding:6px 8px}
-  .spe-del{color:#d93025}
+  .spe-del{color:var(--c3)}
   `;
 
   function mount(root, io) {
@@ -50,11 +42,7 @@
     let previewDevice = "android", previewDark = false, savedText = "", loaded = false;
 
     root.innerHTML = `<div class="spe">
-      <div class="ad-card">
-        <h3>Start page</h3>
-        <p class="hint">The sections below replace the built-in "Recommended" row on the start page of the Android and Windows apps. Anything marked <b>Sponsored</b> is labelled so on the page. With no sections here, the apps show their built-in picks. Apps look for changes when they are opened, at most every two hours.</p>
-        <p class="note" id="speNote" style="text-align:left;margin:8px 0 0"></p>
-      </div>
+      <p class="note" id="speNote"></p>
       <div class="spe-grid">
         <div>
           <div id="speProblems"></div>
@@ -63,9 +51,9 @@
             <div class="spe-bar" style="margin-top:0">
               <select id="speNewTemplate" aria-label="Layout">${F.TEMPLATES.map(([id, name]) => `<option value="${id}">${esc(name)}</option>`).join("")}</select>
               <button class="sbtn" id="speAdd">Add section</button>
-              <button class="sbtn" id="speBuiltIn">Add the built-in picks</button>
+              <button class="sbtn" id="speBuiltIn">Add built-in picks</button>
               <span class="sp"></span>
-              <button class="sbtn" id="speTakeDown">Take everything down</button>
+              <button class="sbtn" id="speTakeDown">Take down</button>
               <button class="sbtn pri" id="speSave">Save and publish</button>
             </div>
           </div>
@@ -77,12 +65,11 @@
             <select id="spePreviewTheme" aria-label="Preview theme"><option value="light">Light</option><option value="dark">Dark</option></select>
           </div>
           <iframe id="spePreview" title="Preview" sandbox=""></iframe>
-          <p class="spe-tip">Shown as the app draws it today, for the chosen device. Sections that are switched off or outside their dates are left out.</p>
         </div>
       </div>
     </div>`;
     const $ = id => root.querySelector("#" + id);
-    const note = (text, bad) => { const n = $("speNote"); n.textContent = text || ""; n.style.color = bad ? "#d93025" : ""; };
+    const note = (text, bad) => { const n = $("speNote"); n.textContent = text || ""; n.classList.toggle("err", !!bad); };
 
     function itemHtml(it, s, i, n, count) {
       const f = (k, label, extra = "", type = "text") => `<label class="${extra}">${label}<input type="${type}" data-s="${s}" data-i="${i}" data-k="${k}" value="${esc(it[k])}"></label>`;
@@ -109,7 +96,6 @@
           <label class="sm">Layout<select data-s="${s}" data-k="template">${F.TEMPLATES.map(([id, name]) => `<option value="${id}" ${sec.template === id ? "selected" : ""}>${esc(name)}</option>`).join("")}</select></label>
           <label class="sm">Show on<select data-s="${s}" data-k="platform">${F.PLATFORMS.map(p => `<option value="${p}" ${sec.platform === p ? "selected" : ""}>${{ all: "Android and Windows", android: "Android only", windows: "Windows only" }[p]}</option>`).join("")}</select></label>
         </div>
-        <p class="spe-tip">${esc(TEMPLATE_HINT[sec.template] || "")}</p>
         <div class="spe-bar">
           <label class="spe-chk"><input type="checkbox" data-s="${s}" data-k="on" ${sec.on !== false ? "checked" : ""}> On</label>
           <label class="spe-chk">From <input type="date" data-s="${s}" data-k="from" value="${esc(sec.from)}"></label>
@@ -127,7 +113,7 @@
     function drawSections() {
       $("speSections").innerHTML = feed.sections.length
         ? feed.sections.map((s, n) => sectionHtml(s, n, feed.sections.length)).join("")
-        : `<div class="ad-card"><p class="hint" style="margin:0">Nothing here yet, so the apps show their built-in picks. Add a section, or start from the built-in picks and change them.</p></div>`;
+        : `<div class="ad-card"><p class="hint">No sections yet. The apps show their built-in picks.</p></div>`;
       refresh();
     }
 
@@ -188,14 +174,14 @@
     $("speSave").addEventListener("click", async () => {
       if (F.problems(feed).length) return;
       const text = JSON.stringify(feed);
-      try { await io.save(text); savedText = text; note("Published. Apps pick it up the next time they are opened (at most every two hours)."); }
+      try { await io.save(text); savedText = text; note("Published. Apps show it within two hours."); }
       catch (err) { note("Couldn't save: " + (err.code || err.message), true); }
     });
     $("speTakeDown").addEventListener("click", async e => {
       const b = e.currentTarget;
       if (b.dataset.armed !== "1") { b.dataset.armed = "1"; b.textContent = "Click again to take down"; return; }
-      b.dataset.armed = ""; b.textContent = "Take everything down";
-      try { await io.remove(); feed = { v: 1, sections: [] }; savedText = ""; drawSections(); note("Taken down. The apps go back to their built-in picks."); }
+      b.dataset.armed = ""; b.textContent = "Take down";
+      try { await io.remove(); feed = { v: 1, sections: [] }; savedText = ""; drawSections(); note("Taken down."); }
       catch (err) { note("Couldn't take it down: " + (err.code || err.message), true); }
     });
     window.addEventListener("beforeunload", e => { if (loaded && JSON.stringify(feed) !== savedText && feed.sections.length) { e.preventDefault(); e.returnValue = ""; } });
@@ -206,7 +192,7 @@
           const text = await io.load();
           feed = text ? Object.assign({ v: 1, sections: [] }, JSON.parse(text)) : { v: 1, sections: [] };
           feed.sections.forEach(s => { s.items = s.items || []; });
-          savedText = JSON.stringify(feed); loaded = true; note(text ? "" : "Nothing is published yet.");
+          savedText = JSON.stringify(feed); loaded = true; note("");
         } catch (err) { note("Couldn't load: " + (err.code || err.message), true); }
         drawSections();
       }
