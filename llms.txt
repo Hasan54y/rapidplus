@@ -14,6 +14,7 @@
 - [Multiple profiles](https://rapidplusbrowser.online/multiple-profiles): separate logins and cookies for each profile
 - [Proxy browser](https://rapidplusbrowser.online/proxy-browser): using an HTTP or SOCKS5 proxy
 - [User agent switcher](https://rapidplusbrowser.online/user-agent-switcher): changing which browser and device sites see
+- [Extensions](https://rapidplusbrowser.online/extensions): free extensions you add to the app in one tap
 - [Pricing](https://rapidplusbrowser.online/pricing): Rapid+ is free
 - [Download](https://rapidplusbrowser.online/download): Android and Windows
 
