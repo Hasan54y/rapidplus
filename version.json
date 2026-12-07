@@ -5,8 +5,8 @@
   "url": "https://rapidplusbrowser.online/download",
   "minVersionCode": 0,
   "desktop": {
-    "version": "1.7.2",
+    "version": "1.7.3",
     "url": "https://rapidplusbrowser.online/download-windows",
-    "notes": "Large files download much faster. Extensions are downloaded first, then added, and stay off until you turn them on. The Update now button is easy to see again."
+    "notes": "The timer on the toolbar no longer covers the button next to it."
   }
 }
