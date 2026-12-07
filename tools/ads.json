@@ -1,5 +1,5 @@
 {
-  "_help": "Ads on the Rapid+ Blog. 'house' = our own products, shown in the slots listed under 'slots' (several names rotate across pages). 'ads' = paid ads; a live paid ad for a slot replaces the house ad there. Slots: home-top, home-mid, sidebar, category-top, article-mid, article-end. Paid ad fields: id, active, slot, sponsor, title (max 60), text (max 120), cta, url, image (1200x630 or GIF/WebP), from/to (YYYY-MM-DD). After editing run: node tools/build-blog.js and push.",
+  "_help": "Ads on the Rapid+ Blog. 'house' = our own products, shown in the slots listed under 'slots' (several names rotate across pages). A house ad with 'video' (silent phone-screen MP4) and 'poster' plays it in the first phone, and 'shots' fill the phone behind it. 'ads' = paid ads; a live paid ad for a slot replaces the house ad there. Slots: home-top, home-mid, sidebar, category-top, article-mid, article-end. Paid ad fields: id, active, slot, sponsor, title (max 60), text (max 120), cta, url, image (1200x630 or GIF/WebP), from/to (YYYY-MM-DD). After editing run: node tools/build-blog.js and push.",
   "_example": {
     "id": "acme-2026-12",
     "active": true,
@@ -57,44 +57,28 @@
     },
     "rapidplus": {
       "name": "Rapid+ Browser",
-      "tagline": "Fast, private browsing on Android.",
-      "text": "Separate profiles for work and personal life, a proxy and VPN mode and a built-in password manager. Free.",
+      "tagline": "One browser, many logins.",
+      "text": "Keep work, personal and shopping accounts apart with separate profiles. Add your own proxy, block ads and turn on built-in extensions. Free.",
       "chips": [
-        "Multiple profiles",
-        "Proxy / VPN mode",
-        "Password manager"
+        "Separate profiles",
+        "Your own proxy",
+        "Built-in extensions"
       ],
       "cta": "Get it on Google Play",
       "url": "https://play.google.com/store/apps/details?id=com.rapidplus.browser&referrer=utm_source%3Drapidplusbrowser.online%26utm_medium%3Dblog-ad%26utm_campaign%3D{slot}",
       "site": "rapidplusbrowser.online",
       "logo": "/assets/logo.png",
+      "video": "/assets/ads/rapidplus-promo.mp4",
+      "poster": "/assets/ads/rapidplus-poster.webp",
       "shots": [
-        "/assets/ads/rapidplus-light.webp",
-        "/assets/ads/rapidplus-dark.webp"
+        "/assets/ads/rapidplus-home.webp"
       ],
       "theme": {
-        "bg1": "#190f33",
-        "bg2": "#38207a",
+        "bg1": "#0f0c12",
+        "bg2": "#3d1f0c",
         "accent": "#ff6b00",
-        "ink": "#1b1330"
-      },
-      "toasts": [
-        [
-          "user",
-          "Work profile",
-          "Separate logins"
-        ],
-        [
-          "shield",
-          "VPN mode on",
-          "Your proxy, your rules"
-        ],
-        [
-          "key",
-          "Password saved",
-          "Encrypted on device"
-        ]
-      ]
+        "ink": "#1c0c00"
+      }
     }
   },
   "slots": {

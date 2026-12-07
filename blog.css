@@ -746,3 +746,22 @@ body.noscroll{overflow:hidden}
 header.bnav{border-bottom:1px solid var(--line)}
 .bnav-cats a:hover{color:var(--link)}
 .bmenu{background:var(--bg)}
+
+/* ad with a screen video: bigger front phone so the captions in the video can be read */
+.hx-ph video{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.hx-hasvid .hx-art{height:310px}
+.hx-hasvid .hx-ph1{width:140px;margin:-152px 0 0 -112px;transform:rotate(-3deg);animation:hxfloat 5s ease-in-out infinite}
+.hx-hasvid .hx-ph2{width:112px;margin:-121px 0 0 12px}
+.hx-hasvid .hx-glow{width:290px;height:290px;margin:-145px 0 0 -145px}
+.hx-inline.hx-hasvid{grid-template-columns:minmax(0,1fr) 150px}
+.hx-inline.hx-hasvid .hx-art{height:270px}
+.hx-inline.hx-hasvid .hx-ph1{width:122px;margin:-132px 0 0 -61px}
+.hx-side.hx-hasvid{grid-template-columns:minmax(0,1fr)}
+.hx-side.hx-hasvid .hx-art{height:272px}
+.hx-side.hx-hasvid .hx-ph1{width:122px;margin:-132px 0 0 -61px}
+@media(max-width:760px){
+  .hx.hx-hasvid,.hx-inline.hx-hasvid{grid-template-columns:minmax(0,1fr) 116px}
+  .hx-side.hx-hasvid{grid-template-columns:minmax(0,1fr)}
+  .hx-hasvid .hx-art,.hx-inline.hx-hasvid .hx-art,.hx-side.hx-hasvid .hx-art{height:232px}
+  .hx-hasvid .hx-ph1,.hx-inline.hx-hasvid .hx-ph1,.hx-side.hx-hasvid .hx-ph1{width:104px;margin:-113px 0 0 -52px}
+}

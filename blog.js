@@ -442,4 +442,15 @@ document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click"
 document.querySelectorAll("[data-subscribe]").forEach(h => h.append(subscribeCard(h.dataset.subscribe || "page")));
 // old links like /blog/#privacy now go to the real category page
 if (/^\/blog\/?(index)?(\.html)?$/.test(location.pathname) && /^#(tech-news|ai|hacks-breaches|scams-safety|privacy-vpn|phones-gadgets|how-to)$/.test(location.hash)) location.replace("/blog/category/" + location.hash.slice(1));
+// ad videos load and play only while on screen; the still picture stays for reduced motion or data saver
+const adVideos = document.querySelectorAll("video[data-src]");
+if (adVideos.length && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches && !(navigator.connection && navigator.connection.saveData)) {
+  const watch = new IntersectionObserver(list => list.forEach(({ target: v, isIntersecting }) => {
+    if (!isIntersecting) return v.pause();
+    if (!v.getAttribute("src")) v.src = v.dataset.src;
+    v.muted = true;
+    v.play().catch(() => {});
+  }), { threshold: 0.25 });
+  adVideos.forEach(v => watch.observe(v));
+}
 if (isPost) initPost(); else { initListing(); initSearchPage(); }

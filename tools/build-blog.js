@@ -191,7 +191,9 @@ const TOAST_ICON = Object.fromEntries(Object.entries({
 }).map(([k, d]) => [k, `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`]));
 const houseCard = (slot, id, h, fmt) => {
   const t = h.theme || {}, shots = h.shots || [];
-  return `<a class="hx hx-${fmt}" href="${esc((h.url || '').replace('{slot}', slot))}" target="_blank" rel="noopener" data-ad="${id}-${slot}" style="--b1:${t.bg1};--b2:${t.bg2};--ac:${t.accent};--ink:${t.ink}">
+  // phones, front first: a screen video (loaded by blog.js once visible) takes the front one when the ad has it
+  const screens = (h.video ? [`<video muted loop playsinline preload="none" poster="${h.poster}" data-src="${h.video}" width="432" height="936"></video>`] : []).concat(shots.map(src => `<img src="${src}" width="360" height="780" alt="" loading="lazy">`)).slice(0, fmt === 'banner' ? 2 : 1);
+  return `<a class="hx hx-${fmt}${h.video ? ' hx-hasvid' : ''}" href="${esc((h.url || '').replace('{slot}', slot))}" target="_blank" rel="noopener" data-ad="${id}-${slot}" style="--b1:${t.bg1};--b2:${t.bg2};--ac:${t.accent};--ink:${t.ink}">
   <span class="hx-fx" aria-hidden="true"><i class="hx-b1"></i><i class="hx-b2"></i><i class="hx-beam"></i>${'<i class="hx-spark"></i>'.repeat(8)}</span>
   <span class="hx-txt">
     <span class="hx-brand"><img src="${h.logo}" width="40" height="40" alt=""><b>${esc(h.name)}</b></span>
@@ -200,7 +202,7 @@ const houseCard = (slot, id, h, fmt) => {
     <span class="hx-chips">${(h.chips || []).map(c => `<i>${esc(c)}</i>`).join('')}</span>
     <span class="hx-cta">${I_PLAY}${esc(h.cta || 'Learn more')}</span>
   </span>
-  <span class="hx-art" aria-hidden="true"><span class="hx-glow"></span>${shots.slice(0, fmt === 'banner' ? 2 : 1).map((src, i) => `<span class="hx-ph hx-ph${i + 1}"><img src="${src}" width="360" height="780" alt="" loading="lazy"></span>`).join('')}${(h.toasts || []).slice(0, 3).map(([ic, a, b], i) => `<span class="hx-toast hx-t${i + 1}"><span class="hx-ti">${TOAST_ICON[ic] || TOAST_ICON.check}</span><span><b>${esc(a)}</b><small>${esc(b)}</small></span></span>`).join('')}<span class="hx-ring"></span></span>
+  <span class="hx-art" aria-hidden="true"><span class="hx-glow"></span>${screens.map((m, i) => `<span class="hx-ph hx-ph${i + 1}">${m}</span>`).join('')}${(h.toasts || []).slice(0, 3).map(([ic, a, b], i) => `<span class="hx-toast hx-t${i + 1}"><span class="hx-ti">${TOAST_ICON[ic] || TOAST_ICON.check}</span><span><b>${esc(a)}</b><small>${esc(b)}</small></span></span>`).join('')}<span class="hx-ring"></span></span>
 </a>`;
 };
 const adUnit = (slot, n = 0, fmt = 'banner') => {
