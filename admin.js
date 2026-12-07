@@ -25,6 +25,9 @@ $("forgotLink").addEventListener("click", async e => {
 });
 $("signOutBtn").addEventListener("click", () => signOut(auth));
 
+$("menu").addEventListener("toggle", () => { $("forgetKeyBtn").hidden = !window.RapidUpload?.hasKey(); });
+$("forgetKeyBtn").addEventListener("click", () => window.RapidUpload?.forgetKey());
+
 // ---------- helpers ----------
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const nf = n => Number(n || 0).toLocaleString("en-US");

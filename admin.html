@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="admin.css?v=2">
+<link rel="stylesheet" href="admin.css?v=3">
 </head>
 <body>
 
@@ -80,6 +80,7 @@
           <label>Don't count my visits <input type="checkbox" id="ignoreChk"></label>
           <button id="csvBtn">Export events (CSV)</button>
           <button id="csvDayBtn">Export days (CSV)</button>
+          <button id="forgetKeyBtn" hidden>Forget upload key</button>
           <button id="signOutBtn">Sign out</button>
         </div>
       </details>
@@ -173,7 +174,8 @@
 
 <script src="firebase-config.js"></script>
 <script src="startfeed.js"></script>
-<script src="admin-startpage.js?v=2"></script>
-<script type="module" src="admin.js?v=2"></script>
+<script src="admin-upload.js?v=1"></script>
+<script src="admin-startpage.js?v=3"></script>
+<script type="module" src="admin.js?v=3"></script>
 </body>
 </html>
