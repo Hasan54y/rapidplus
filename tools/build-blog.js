@@ -106,7 +106,7 @@ const shell = ({ title, desc, canonical, robots, ogImage, ogAlt, ld, current, bo
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="theme-color" content="#ff6b00">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="${SITE}${canonical}">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Rapid+ Blog">
@@ -468,8 +468,8 @@ function homeFresh(h) {
   const AND_I = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>';
   const WIN_I = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3.5" width="20" height="13" rx="1.6"/><path d="M8.5 20.5h7M12 16.5v4"/></svg>';
   const whats = `<!--whatsnew--><section id="whats-new"><div class="wrap">
-  <div class="center"><div class="eyebrow">What's new</div><h2 class="title">Always getting better</h2><p class="sub">New versions and new guides, every week.</p></div>
-  <div class="rels">${rel(AND_I, 'Android', and, v.notes, v.url || '/download')}${rel(WIN_I, 'Windows', win, (v.desktop || {}).notes, (v.desktop || {}).url || '/download-windows')}</div>
+  <div class="center"><div class="eyebrow">Get Rapid+</div><h2 class="title">One browser, two apps</h2><p class="sub">The latest versions and what changed in them.</p></div>
+  <div class="rels">${rel(AND_I, 'Android', and, v.notes, '/download-android')}${rel(WIN_I, 'Windows', win, (v.desktop || {}).notes, (v.desktop || {}).url || '/download-windows')}</div>
   <div class="center"><a class="more" href="windows-releases">Windows release history <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
 </div></section><!--/whatsnew-->`;
   const card = p => `<a class="hpost" href="/blog/${p.slug}"><span class="hpost-img"><img src="/assets/blog/${p.slug}.jpg" width="1200" height="630" alt="" loading="lazy">${fresh(p) ? '<span class="hpost-new">NEW</span>' : ''}</span><span class="hpost-txt"><span class="hpost-meta"><b>${esc(p.cat)}</b>${esc(p.date)}</span><span class="hpost-t">${esc(p.title)}</span></span></a>`;

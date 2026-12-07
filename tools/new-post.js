@@ -81,7 +81,7 @@ fs.mkdirSync(path.dirname(heroOut), { recursive: true });
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(tagTitle)} | Rapid+ Blog</title>
 <meta name="description" content="${esc(spec.description)}">
-<meta name="theme-color" content="#ff6b00">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="${URL}">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Rapid+ Blog">

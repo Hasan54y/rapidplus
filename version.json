@@ -1,7 +1,7 @@
 {
-  "versionCode": 31,
-  "versionName": "1.5",
-  "notes": "Music and video now keep playing when you leave the app, with previous, next, shuffle and repeat buttons and the cover art in the notification. Rapid+ can open mp3, mp4, pictures and text files from other apps with its own player. Background tabs keep running and pages open at the right size. New in Settings: unload inactive tabs, hide your IP from WebRTC, and choose the time zone websites see.",
+  "versionCode": 34,
+  "versionName": "1.7",
+  "notes": "A new look with the address bar and buttons at the bottom. A new tab page with previews, search and undo. Extensions with an ad blocker, reader, translate, timer and more. A cleaner start page and shorter settings.",
   "url": "https://rapidplusbrowser.online/download",
   "minVersionCode": 0,
   "desktop": {
