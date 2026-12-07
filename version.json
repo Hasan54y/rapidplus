@@ -5,8 +5,8 @@
   "url": "https://rapidplusbrowser.online/download",
   "minVersionCode": 0,
   "desktop": {
-    "version": "1.7.1",
+    "version": "1.7.2",
     "url": "https://rapidplusbrowser.online/download-windows",
-    "notes": "A stronger ad blocker that also stops pop-ups and skips video ads on YouTube. A more advanced player with an equalizer, volume boost, subtitles, A-B loop and picture in picture. The timer can be restarted in one tap after the alarm. The Add button on the extensions page now opens the app on every install."
+    "notes": "Large files download much faster. Extensions are downloaded first, then added, and stay off until you turn them on. The Update now button is easy to see again."
   }
 }
