@@ -1,7 +1,7 @@
 {
-  "versionCode": 34,
-  "versionName": "1.7",
-  "notes": "A new look with the address bar and buttons at the bottom. A new tab page with previews, search and undo. Extensions with an ad blocker, reader, translate, timer and more. A cleaner start page and shorter settings.",
+  "versionCode": 37,
+  "versionName": "1.8",
+  "notes": "Find in page is back in the menu. Add extensions straight from this website and turn them on when you want. A full Timer page with alarm sounds and a Time is up screen. An internet speed meter, history grouped by day and real site logos.",
   "url": "https://rapidplusbrowser.online/download",
   "minVersionCode": 0,
   "desktop": {
