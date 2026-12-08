@@ -348,4 +348,7 @@ module.exports = [
     logos: ['apple'],
     screen: { type: 'stat', label: 'Siri AI daily use', big: '20x', bigSize: 64, sub: 'Most extra use, on a 12TB iCloud+ plan', rows: [{ t: '200GB plan', v: 'Up to 2x' }, { t: '2TB plan', v: 'Up to 5x' }, { t: '6TB plan', v: 'Up to 10x' }] },
     badges: [{ t: 'RC out December 7', icon: 'clock' }, { t: 'Back up first', icon: 'check', c: '#16a34a' }] }
+  ,{ slug: 'fake-amazon-reviews-how-to-spot-them', cat: 'scams-safety', bg: 'shopping', lay: 'left', kicker: 'BEFORE YOU BUY', h: ['Fake reviews', 'spot them'], hs: 80, sub: 'Two real FTC cases and eight quick checks', logos: [],
+    screen: { type: 'alert', appName: 'Review check', color: '#dc2626', icon: 'warn', title: 'Warning signs found', text: 'Demo on a made-up product', rows: [['Listed rating', '4.5'], ['Adjusted', '3.7']], button: 'Read before you buy' },
+    badges: [{ t: 'Check the dates', icon: 'clock' }, { t: 'Match the item', icon: 'check', c: '#16a34a' }] }
 ];
