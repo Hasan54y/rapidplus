@@ -337,4 +337,8 @@ module.exports = [
     screen: { type: 'list', title: 'Before you wrap it', rows: [{ t: 'Child account', ok: true }, { t: 'Bedtime schedule', ok: true }, { t: 'Website filter', ok: true }, { t: 'Ask to Buy', ok: true }] },
     badges: [{ t: 'New in iOS 27', icon: 'check' }, { t: 'Ask Family Link: US', icon: 'clock' }] }
 
+  ,{ slug: 'fake-airline-customer-service-numbers-holiday-travel', cat: 'scams-safety', bg: 'aerial', lay: 'right', kicker: 'HOLIDAY TRAVEL SCAM', sticker: { big: '5,000+', small: 'calls to fake numbers' }, h: ['Fake airline', 'phone numbers'], hs: 70, sub: 'Planted in search results and AI answers', logos: ['google'],
+    screen: { type: 'alert', appName: 'Incoming call', color: '#dc2626', icon: 'warn', title: '"Airline support"', text: 'Found in an AI answer', rows: [['Calls in Norway', '5,000+'], ['Brands copied', '20+']], button: 'Hang up' },
+    badges: [{ t: 'Use the airline app', icon: 'check', c: '#16a34a' }, { t: 'No gift cards, no crypto', icon: 'x', c: '#dc2626' }] }
+
 ];
