@@ -1,7 +1,8 @@
 // Site analytics for rapidplusbrowser.online. Write-only: events go straight to Firestore over its REST API
 // (no SDK download on every page), and only the admin account can read them back (firebase/firestore.rules).
-// No cookies and no ID that follows a visitor across visits: a random per-tab session id (sessionStorage) and a
-// one-bit "has visited before" flag (localStorage) are the only things kept in the browser.
+// Our own statistics use no cookies and no ID that follows a visitor across visits: a random per-tab session id
+// (sessionStorage) and a one-bit "has visited before" flag (localStorage) are the only things they keep.
+// Google Analytics, which does set cookies, is loaded only after the visitor presses Accept in the notice.
 const cfg = window.RAPID_FIREBASE || {};
 
 // "Don't count me": visit any page once with ?notrack on a device/browser to stop counting it (kept in
@@ -17,14 +18,40 @@ const q0 = new URLSearchParams(location.search);
 if (q0.has("notrack")) flag(true); else if (q0.has("track")) flag(false);
 const ignored = flag();
 
-// Visitor's privacy choice: "yes" keeps the anonymous statistics on, "no" switches them off (and the blog's view
-// counter). Nothing is stored as a cookie either way. No choice yet means the statistics run (they are anonymous
-// and cookie-free) and the banner asks.
+// Visitor's privacy choice: "yes" keeps statistics on and allows Google Analytics, "no" switches everything off
+// (and the blog's view counter). No choice yet means only our own cookie-free statistics run and the banner asks.
 const choice = (set) => { try { if (set) localStorage.setItem("rp_consent", set); return localStorage.getItem("rp_consent"); } catch { return null; } };
 
 let off = choice() === "no" || !cfg.apiKey || !cfg.projectId || navigator.webdriver || ignored ||
   /^\/admin/.test(location.pathname) || !/^https?:$/.test(location.protocol) ||
   /^(localhost|127\.)/.test(location.hostname);
+
+// Google Analytics. "rp_ga" is only set by the Accept button of the notice that names Google, so a yes given to the
+// earlier cookie-free notice does not count.
+const GA_ID = "G-3DGS8DSYEN";
+const gaAllowed = (set) => { try { if (set) localStorage.setItem("rp_ga", "1"); return localStorage.getItem("rp_ga") === "1"; } catch { return false; } };
+function startGoogle() {
+  if (off || choice() !== "yes" || !gaAllowed()) return;
+  window["ga-disable-" + GA_ID] = false;
+  if (window.gtag) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag("js", new Date());
+  window.gtag("config", GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+  document.head.appendChild(s);
+}
+function stopGoogle() {
+  window["ga-disable-" + GA_ID] = true;
+  const host = location.hostname.replace(/^www\./, "");
+  for (const c of document.cookie.split(";")) {
+    const name = c.split("=")[0].trim();
+    if (name.startsWith("_ga")) for (const domain of ["", "; domain=." + host, "; domain=" + host]) document.cookie = name + "=; Max-Age=0; path=/" + domain;
+  }
+}
+startGoogle();
 
 const DOCS = `projects/${cfg.projectId}/databases/(default)/documents`;
 const URL_COMMIT = `https://firestore.googleapis.com/v1/${DOCS}:commit?key=${cfg.apiKey}`;
@@ -145,7 +172,8 @@ document.addEventListener("click", e => {
 
 // ---- Privacy banner: shown once, reopened from "Privacy choices" buttons and links
 function banner(force) {
-  if (!force && (ignored || navigator.webdriver || /^\/admin/.test(location.pathname) || !/^https?:$/.test(location.protocol) || choice())) return;
+  const answered = choice() === "no" || (choice() === "yes" && gaAllowed());
+  if (!force && (ignored || navigator.webdriver || /^\/admin/.test(location.pathname) || !/^https?:$/.test(location.protocol) || answered)) return;
   if (document.getElementById("rp-consent")) return;
   if (!document.getElementById("rp-consent-css")) {
     const st = document.createElement("style"); st.id = "rp-consent-css";
@@ -159,10 +187,10 @@ function banner(force) {
   const box = document.createElement("div");
   box.id = "rp-consent"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Privacy choices");
   const cur = choice();
-  box.innerHTML = '<p><b>No cookies.</b> Anonymous page stats only; sponsor cards are labelled and do not track you. <a href="/privacy#analytics">Privacy</a></p>' +
-    '<div class="rp-row"><button type="button" class="rp-yes">' + (cur === "yes" ? "Stats on" : "Accept") + '</button><button type="button" class="rp-no">' + (cur === "no" ? "Stats off" : "Decline") + '</button></div>';
-  box.querySelector(".rp-yes").addEventListener("click", () => { choice("yes"); off = !cfg.apiKey || !cfg.projectId || navigator.webdriver || ignored || /^\/admin/.test(location.pathname) || !/^https?:$/.test(location.protocol) || /^(localhost|127\.)/.test(location.hostname); box.remove(); });
-  box.querySelector(".rp-no").addEventListener("click", () => { choice("no"); off = true; box.remove(); });
+  box.innerHTML = '<p><b>Cookies and stats.</b> Our own page stats use no cookies. If you accept, Google Analytics also runs and sets cookies. <a href="/privacy#analytics">Privacy</a></p>' +
+    '<div class="rp-row"><button type="button" class="rp-yes">' + (cur === "yes" && gaAllowed() ? "Stats on" : "Accept") + '</button><button type="button" class="rp-no">' + (cur === "no" ? "Stats off" : "Decline") + '</button></div>';
+  box.querySelector(".rp-yes").addEventListener("click", () => { choice("yes"); off = !cfg.apiKey || !cfg.projectId || navigator.webdriver || ignored || /^\/admin/.test(location.pathname) || !/^https?:$/.test(location.protocol) || /^(localhost|127\.)/.test(location.hostname); gaAllowed(true); startGoogle(); box.remove(); });
+  box.querySelector(".rp-no").addEventListener("click", () => { choice("no"); off = true; stopGoogle(); box.remove(); });
   document.body.appendChild(box);
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => banner()); else banner();
