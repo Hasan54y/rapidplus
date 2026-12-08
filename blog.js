@@ -41,13 +41,26 @@ const bump = (path, d) => commit([{
 const int = f => Number(f && f.integerValue || 0);
 const rid = () => Array.from(crypto.getRandomValues(new Uint8Array(15)), b => "abcdefghijklmnopqrstuvwxyz0123456789"[b % 36]).join("");
 
-let countsP;
-function loadCounts() {
-  if (!countsP) countsP = live ? api(`${BASE}/blog_posts?pageSize=300&${KEY}`).then(j => {
-    const m = {}; for (const d of j.documents || []) { const f = d.fields || {}; m[d.name.split("/").pop()] = { views: int(f.views), up: int(f.up), down: int(f.down) }; }
+// View and vote counts. Every document read counts against the free daily limit of the database, so read as few
+// as possible: an article page reads only its own count, listing pages read the 30 most viewed and keep them.
+const toCounts = f => ({ views: int(f.views), up: int(f.up), down: int(f.down) });
+async function postCounts(id) {
+  const none = { views: 0, up: 0, down: 0 };
+  if (!live) return none;
+  try { return toCounts((await api(`${BASE}/blog_posts/${id}?${KEY}`)).fields || {}); } catch { return none; }
+}
+const COUNTS_KEY = "rp_counts", COUNTS_AGE = 6 * 36e5;
+async function topCounts() {
+  const saved = store.get(COUNTS_KEY, null);
+  if (saved && Date.now() - saved.at < COUNTS_AGE) return saved.m;
+  if (!live) return {};
+  try {
+    const rows = await post(`${BASE}:runQuery?${KEY}`, { structuredQuery: { from: [{ collectionId: "blog_posts" }], orderBy: [{ field: { fieldPath: "views" }, direction: "DESCENDING" }], limit: 30 } });
+    const m = {};
+    for (const r of rows) if (r.document) m[r.document.name.split("/").pop()] = toCounts(r.document.fields || {});
+    store.set(COUNTS_KEY, { at: Date.now(), m });
     return m;
-  }).catch(() => ({})) : Promise.resolve({});
-  return countsP;
+  } catch { return saved ? saved.m : {}; }
 }
 
 // ---- small bits of local state (all optional, wrapped so private mode never breaks the page)
@@ -243,8 +256,7 @@ async function initPost() {
     commentsSection());
   (end || article).after(engage);
 
-  const counts = await loadCounts();
-  const cur = counts[slug] || { views: 0, up: 0, down: 0 };
+  const cur = await postCounts(slug);
   botA.voteSlot.append(voteBox("blog_posts/" + slug, cur, "Vote on this article"));
 
   let views = cur.views, counted = false;
@@ -269,7 +281,7 @@ async function initListing() {
     if (bar && total) bar.style.width = Math.round(shown / total * 100) + "%";
     if (cnt) cnt.textContent = "Showing " + shown + " of " + total + " articles";
   });
-  const counts = await loadCounts();
+  const counts = await topCounts();
   const viewsText = v => `${nf(v)} ${v === 1 ? "view" : "views"}`;
   document.querySelectorAll(".feature-post[data-slug], .pitem[data-slug]").forEach(c => {
     const v = (counts[c.dataset.slug] || {}).views, meta = c.querySelector(".postmeta");
