@@ -340,5 +340,8 @@ module.exports = [
   ,{ slug: 'fake-airline-customer-service-numbers-holiday-travel', cat: 'scams-safety', bg: 'aerial', lay: 'right', kicker: 'HOLIDAY TRAVEL SCAM', sticker: { big: '5,000+', small: 'calls to fake numbers' }, h: ['Fake airline', 'phone numbers'], hs: 70, sub: 'Planted in search results and AI answers', logos: ['google'],
     screen: { type: 'alert', appName: 'Incoming call', color: '#dc2626', icon: 'warn', title: '"Airline support"', text: 'Found in an AI answer', rows: [['Calls in Norway', '5,000+'], ['Brands copied', '20+']], button: 'Hang up' },
     badges: [{ t: 'Use the airline app', icon: 'check', c: '#16a34a' }, { t: 'No gift cards, no crypto', icon: 'x', c: '#dc2626' }] }
+  ,{ slug: 'liberty-mutual-breach-claim-photos-redwire', cat: 'hacks-breaches', bg: 'hacker', lay: 'center', kicker: 'LIBERTY MUTUAL BREACH', h: ['Home photos', 'leaked'], hs: 80, sub: 'Hackers emailed claim customers', logos: [], person: true,
+    screen: { type: 'alert', appName: 'Email from Redwire', color: '#dc2626', icon: 'warn', title: 'Your home photos were leaked', text: 'Claim photos from the mobile app', rows: [['Records claimed', '165,014'], ['Home photos', '257,063']], button: 'Do not click' },
+    badges: [{ t: 'Vendor tool breached', icon: 'warn', c: '#dc2626' }, { t: 'Check claims in the app', icon: 'check', c: '#16a34a' }] }
 
 ];
