@@ -185,7 +185,7 @@ module.exports = [
   { slug: 'fifa-cyberattack-data-breach-november-2026', cat: 'hacks-breaches', bg: 'hacker', lay: 'cards', kicker: 'FIFA CYBERATTACK', h: ['FIFA hacked,', 'data taken'], hs: 80, sub: 'Hackers claim 12 GB of files after posing as FIFA staff', logos: ['fifa'], person: true,
     screen: { type: 'list', title: 'What hackers claim', rows: [{ t: 'Identity documents', ok: false }, { t: 'Immigration records', ok: false }, { t: 'Financial records', ok: false }, { t: 'Legal documents', ok: false }] },
     badges: [{ t: 'Claims not verified', icon: 'warn', c: '#d97706' }, { t: 'Type fifa.com yourself', icon: 'check' }] },
-  { slug: 'whatsapp-scheduled-messages-how-to', cat: 'tech-news', bg: 'sunset', lay: 'bottom', kicker: 'NEW ON WHATSAPP', h: ['Schedule', 'messages now'], hs: 84, sub: 'Hold the send button, pick a time up to 14 days ahead', logos: ['whatsapp'],
+  { slug: 'whatsapp-scheduled-messages-how-to', cat: 'tech-news', bg: 'sunset', lay: 'bignum', num: '20x', kicker: 'NEW ON WHATSAPP', h: ['Schedule', 'messages now'], hs: 84, sub: 'Hold the send button, pick a time up to 14 days ahead', logos: ['whatsapp'],
     screen: { type: 'notif', date: 'Scheduled messages', items: [{ logo: 'whatsapp', app: 'WhatsApp', title: 'Birthday wishes', text: 'Sends tomorrow at 00:00' }, { logo: 'whatsapp', app: 'WhatsApp', title: 'Team update', text: 'Sends Monday at 09:00' }, { icon: 'check', c: '#16a34a', app: 'WhatsApp', title: 'Works with phone off', text: 'Still end-to-end encrypted' }] },
     badges: [{ t: '10 min to 14 days', icon: 'clock' }, { t: 'Android and iPhone', icon: 'check' }] },
   { slug: 'free-up-gmail-storage', cat: 'how-to', bg: 'laptop', lay: 'center', kicker: 'STEP BY STEP', h: ['Gmail full?', 'Free up space'], hs: 78, sub: 'Your 15 GB is shared with Drive and Photos. Here is where it goes', logos: ['gmail', 'googledrive', 'googlephotos'],
@@ -218,7 +218,7 @@ module.exports = [
   { slug: 'google-account-locked-disabled-recover', cat: 'how-to', bg: 'laptop', lay: 'left', kicker: 'STEP BY STEP', h: ['Google account', 'disabled?'], hs: 74, sub: 'Google is expanding SMS checks. How to appeal or recover access', logos: ['google', 'gmail'],
     screen: { type: 'alert', app: 'google', appName: 'Google Account', color: '#dc2626', title: 'Account disabled', text: 'Google says this one was a mistake', rows: [['Start Appeal', 'Step 1'], ['SMS verification', 'New', '#16a34a']], button: 'Start Appeal' },
     badges: [{ t: 'Up to 2 appeals', icon: 'check' }, { t: 'Add a recovery phone', icon: 'lock' }] },
-  { slug: 'social-media-age-checks-2027-uk-us', cat: 'privacy-vpn', bg: 'citynight', lay: 'bottom', kicker: 'AGE CHECKS IN 2027', h: ['ID to scroll', 'social media?'], hs: 74, sub: '52% of UK adults surveyed would likely quit over ID uploads', logos: [],
+  { slug: 'social-media-age-checks-2027-uk-us', cat: 'privacy-vpn', bg: 'citynight', lay: 'bignum', num: '20x', kicker: 'AGE CHECKS IN 2027', h: ['ID to scroll', 'social media?'], hs: 74, sub: '52% of UK adults surveyed would likely quit over ID uploads', logos: [],
     screen: { type: 'list', title: 'Age checks coming', rows: [{ t: 'UK: under-16 ban, Spring 2027', ok: false }, { t: 'California: 1 January', ok: false }, { t: 'New York: 25 January', ok: false }, { t: 'WhatsApp and Signal excluded', ok: true }] },
     badges: [{ t: '73% fear data leaks', icon: 'warn', c: '#dc2626' }, { t: 'Pick the lightest check', icon: 'lock' }] }
   ,
@@ -255,7 +255,7 @@ module.exports = [
   ,{ slug: 'usps-holiday-scams-fake-stamps-delivery-texts', cat: 'scams-safety', bg: 'shopping', lay: 'right', kicker: 'USPS HOLIDAY WARNING', h: ['Fake parcel', 'texts and stamps'], hs: 70, sub: 'AARP: 47% got a fake shipping alert', logos: ['usps'],
     screen: { type: 'notif', date: 'Wednesday 2 December', items: [{ logo: 'usps', app: 'Messages', title: 'Your parcel is on hold', text: 'Tap the link to update your address' }, { icon: 'tag', c: '#d97706', app: 'Marketplace ad', title: 'Forever stamps 50% off', text: 'Bulk books, ships today' }, { icon: 'warn', c: '#dc2626', app: 'Package card', title: 'Scan to claim your gift', text: 'QR code in a parcel you never ordered' }] },
     badges: [{ t: 'Real USPS texts have no link', icon: 'shield' }, { t: 'Forward to 7726', icon: 'check' }] }
-  ,{ slug: 'backblaze-linkedin-tracker-file-names', cat: 'privacy-vpn', bg: 'server', lay: 'bottom', kicker: 'BACKBLAZE B2', h: ['File names sent', 'to ad tracker'], hs: 72, sub: 'Second leak from the same page since 2021', logos: ['backblaze'],
+  ,{ slug: 'backblaze-linkedin-tracker-file-names', cat: 'privacy-vpn', bg: 'server', lay: 'bignum', num: '20x', kicker: 'BACKBLAZE B2', h: ['File names sent', 'to ad tracker'], hs: 72, sub: 'Second leak from the same page since 2021', logos: ['backblaze'],
     screen: { type: 'alert', app: 'backblaze', appName: 'B2 file browser', color: '#dc2626', title: 'Sent to LinkedIn ads', text: 'When you click a file name', rows: [['File name and path', 'Sent'], ['File contents', 'Not sent', '#16a34a']], button: 'Opt out of ad tracking' },
     badges: [{ t: 'New policy from 1 Dec', icon: 'eye' }, { t: 'Backups not affected', icon: 'check' }] }
   ,{ slug: 'raspberry-pi-os-daily-images-no-browser', cat: 'tech-news', bg: 'code', lay: 'left', kicker: 'RASPBERRY PI OS', h: ['Daily images,', 'no browser'], hs: 74, sub: 'Chromium and Firefox now optional', logos: ['raspberrypi'],
@@ -309,7 +309,7 @@ module.exports = [
   { slug: 'whatsapp-username-key-stop-strangers', cat: 'tech-news', bg: 'nightsky', lay: 'center', kicker: 'WHATSAPP USERNAMES', h: ['Lock your', 'username'], hs: 86, sub: 'A longer key to stop messages from strangers', logos: ['whatsapp'],
     screen: { type: 'list', title: 'Username key', rows: [{ t: 'Old key', v: '4 digits' }, { t: 'New key (beta)', v: '6 chars' }, { t: 'Strangers without key', ok: false }, { t: 'Existing chats', ok: true }] },
     badges: [{ t: 'Settings, Account, Username', icon: 'key' }, { t: 'In beta now', icon: 'clock' }] },
-  { slug: 'apple-app-store-awards-2026-winners', cat: 'phones-gadgets', bg: 'sunset', lay: 'bottom', kicker: 'APP STORE AWARDS 2026', h: ['iPhone App', 'of the Year'], hs: 80, sub: '17 winners picked from 45 finalists', logos: ['apple', 'appstore'],
+  { slug: 'apple-app-store-awards-2026-winners', cat: 'phones-gadgets', bg: 'sunset', lay: 'bignum', num: '20x', kicker: 'APP STORE AWARDS 2026', h: ['iPhone App', 'of the Year'], hs: 80, sub: '17 winners picked from 45 finalists', logos: ['apple', 'appstore'],
     screen: { type: 'list', title: '2026 winners', rows: [{ t: '(Not Boring) Camera', v: 'iPhone' }, { t: 'BALL x PIT', v: 'Game' }, { t: 'Things 3', v: 'Mac' }, { t: 'Letterboxd', v: 'TV' }] },
     badges: [{ t: '17 winners', icon: 'check' }, { t: 'Check the developer', icon: 'eye' }] },
   { slug: 'banks-ssn-reddit-x-ad-trackers', cat: 'privacy-vpn', bg: 'laptop', lay: 'browser', kicker: 'BANK FORMS LEAKED', h: ['Your SSN', 'sent to ads'], hs: 80, sub: 'Trackers fired before you hit submit', logos: ['reddit', 'x'],
@@ -343,5 +343,9 @@ module.exports = [
   ,{ slug: 'liberty-mutual-breach-claim-photos-redwire', cat: 'hacks-breaches', bg: 'hacker', lay: 'center', kicker: 'LIBERTY MUTUAL BREACH', h: ['Home photos', 'leaked'], hs: 80, sub: 'Hackers emailed claim customers', logos: [], person: true,
     screen: { type: 'alert', appName: 'Email from Redwire', color: '#dc2626', icon: 'warn', title: 'Your home photos were leaked', text: 'Claim photos from the mobile app', rows: [['Records claimed', '165,014'], ['Home photos', '257,063']], button: 'Do not click' },
     badges: [{ t: 'Vendor tool breached', icon: 'warn', c: '#dc2626' }, { t: 'Check claims in the app', icon: 'check', c: '#16a34a' }] }
-
+  ,{ slug: 'ios-27-3-release-candidate-siri-ai-limits-health-app', cat: 'phones-gadgets', bg: 'nightsky', lay: 'bignum', num: '20x',
+    kicker: 'IOS 27.3 RELEASE CANDIDATE', h: ['iOS 27.3', 'AI limits'], hs: 84, sub: 'Daily Siri AI caps and a new Health app',
+    logos: ['apple'],
+    screen: { type: 'stat', label: 'Siri AI daily use', big: '20x', bigSize: 64, sub: 'Most extra use, on a 12TB iCloud+ plan', rows: [{ t: '200GB plan', v: 'Up to 2x' }, { t: '2TB plan', v: 'Up to 5x' }, { t: '6TB plan', v: 'Up to 10x' }] },
+    badges: [{ t: 'RC out December 7', icon: 'clock' }, { t: 'Back up first', icon: 'check', c: '#16a34a' }] }
 ];
