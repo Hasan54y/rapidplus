@@ -67,6 +67,9 @@ const [sid] = store("sessionStorage", "rp_sid", rid);
 const [, firstVisit] = store("localStorage", "rp_seen", () => "1");
 
 function browser(ua) {
+  if (/FBAN|FBAV|FB_IAB/.test(ua)) return "Facebook app";
+  if (/Instagram/.test(ua)) return "Instagram app";
+  if (/musical_ly|BytedanceWebview|TikTok/i.test(ua)) return "TikTok app";
   if (/; wv\)/.test(ua)) return "Android WebView";
   if (/Edg\//.test(ua)) return "Edge";
   if (/OPR\/|Opera/.test(ua)) return "Opera";
@@ -113,9 +116,15 @@ const ua = navigator.userAgent, qs = new URLSearchParams(location.search);
 let refHost = "";
 try { refHost = document.referrer ? new URL(document.referrer).hostname : ""; } catch { }
 if (refHost === location.hostname) refHost = "";
-send("page_view", {
+const ref = refHost ? cut(document.referrer, 200) : "";
+// some apps open links without a referrer but add a click tag; only the app's name is kept, never the tag itself
+if (!refHost && !qs.get("utm_source")) {
+  const tag = [["fbclid", "facebook.com"], ["igshid", "instagram.com"], ["ttclid", "tiktok.com"], ["msclkid", "bing.com"]].find(t => qs.has(t[0]));
+  if (tag) refHost = tag[1];
+}
+const pageView = () => send("page_view", {
   title: cut(document.title, 120),
-  ref: refHost ? cut(document.referrer, 200) : "",
+  ref,
   refHost: cut(refHost, 80),
   utmSource: cut(qs.get("utm_source"), 60),
   utmMedium: cut(qs.get("utm_medium"), 60),
@@ -128,9 +137,17 @@ send("page_view", {
   screen: `${screen.width}x${screen.height}`,
   newVisitor: firstVisit
 });
+pageView();
 
-// Engagement: visible time and deepest scroll, sent once when the page is hidden or left.
-let visibleMs = 0, since = document.visibilityState === "visible" ? performance.now() : 0, maxScroll = 0, sentEngage = false;
+// Engagement: visible time and deepest scroll, sent when the page is first hidden or left. The first one also
+// says how long the page took to load. Reading that goes on after coming back is added later, marked "more".
+let visibleMs = 0, since = document.visibilityState === "visible" ? performance.now() : 0, maxScroll = 0;
+let sentMs = 0, sends = 0;
+function loadTime() {
+  const nav = performance.getEntriesByType("navigation")[0];
+  const ms = Math.round((nav && (nav.loadEventEnd || nav.domContentLoadedEventEnd)) || 0);
+  return ms > 0 && ms < 600000 ? "load=" + ms : "";
+}
 function trackScroll() {
   const h = document.documentElement.scrollHeight - innerHeight;
   const pct = h <= 0 ? 100 : Math.round(scrollY / h * 100);
@@ -140,20 +157,47 @@ addEventListener("scroll", trackScroll, { passive: true });
 trackScroll();
 function flush() {
   if (since) { visibleMs += performance.now() - since; since = 0; }
-  if (sentEngage) return;
-  sentEngage = true;
-  const dur = Math.round(visibleMs / 1000);
-  if (dur >= 1) send("engage", { dur: Math.min(dur, 86400), scroll: maxScroll }, true);
+  const dur = Math.round((visibleMs - sentMs) / 1000);
+  if (sends >= 4 || dur < (sends ? 15 : 1)) return;
+  send("engage", { dur: Math.min(dur, 86400), scroll: maxScroll, label: sends ? "more" : loadTime() }, true);
+  sends++; sentMs = visibleMs;
 }
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "hidden") flush();
   else if (!since) since = performance.now();
 });
 addEventListener("pagehide", flush);
+// a page brought back with the Back button counts as a new view
+addEventListener("pageshow", e => {
+  if (!e.persisted) return;
+  visibleMs = 0; sentMs = 0; sends = 0; maxScroll = 0; since = performance.now();
+  pageView(); trackScroll();
+});
+
+// Other things worth knowing travel as "click" events with a kind in "platform". A few per page at most.
+const used = {};
+function act(kind, max, data) {
+  used[kind] = (used[kind] || 0) + 1;
+  if (used[kind] <= max) send("click", { platform: kind, ...data }, true);
+}
+// words typed into the blog search, with anything that looks like an email address or a long number removed
+const clean = s => cut(String(s || "").replace(/\S+@\S+/g, "").replace(/\d[\d\s().+-]{4,}\d/g, ""), 60);
+const searched = q => { const label = clean(q).toLowerCase(); if (label.length >= 2) act("search", 3, { label }); };
+if (/^\/blog\/search/.test(location.pathname)) {
+  searched(qs.get("q"));
+  document.addEventListener("submit", e => { const box = e.target.querySelector("input[type=search]"); if (box) searched(box.value); }, true);
+}
+// that something was copied, not what
+document.addEventListener("copy", e => { if (!e.target.closest?.("input, textarea")) act("copy", 1, {}); });
+// errors in this site's own scripts, so broken pages can be found and fixed
+addEventListener("error", e => {
+  if (!e.filename || !e.filename.startsWith(location.origin)) return;
+  act("error", 2, { label: cut(e.message, 60), target: cut(new URL(e.filename).pathname + ":" + e.lineno, 120) });
+});
 
 // Clicks: download buttons get their own event type; everything else is a plain click.
 document.addEventListener("click", e => {
-  const el = e.target.closest("a[href], button");
+  const el = e.target.closest("a[href], button, summary");
   if (!el) return;
   const label = cut(el.getAttribute("aria-label") || el.innerText || el.querySelector("img")?.alt || el.getAttribute("title"), 60);
   let target = "";

@@ -147,7 +147,7 @@ const country = tz => tz ? (TZ[tz] || tz) : undefined;
 const isBlogPath = p => /^\/blog(\/|$)/.test(p || "");
 
 // ---------- state ----------
-const S = { scope: "all", preset: "7", from: null, to: null, trend: "traffic", cap: CAP_START, events: [], prevRaw: null, cursor: null, exhausted: true, sessions: new Map(), selected: null, pSort: ["views", -1], dSort: ["day", -1], filter: "", tab: "overview" };
+const S = { scope: "all", preset: "7", from: null, to: null, trend: "traffic", cap: CAP_START, events: [], prevRaw: null, cursor: null, exhausted: true, sessions: new Map(), selected: null, pSort: ["views", -1], dSort: ["day", -1], filter: "", tab: "overview", recent: [], feed: "all" };
 try {
   const saved = JSON.parse(localStorage.getItem("rp_admin") || "null");
   if (saved) { S.preset = saved.preset || "7"; S.scope = ["all", "site", "blog"].includes(saved.scope) ? saved.scope : "all"; if (S.preset === "custom") { S.from = saved.from; S.to = saved.to; } }
@@ -195,7 +195,7 @@ function buildSessions(evs) {
     s.events.push(e);
     if (e.type === "page_view") s.pvs.push(e);
     else if (e.type === "download_click") s.downloads++;
-    else if (e.type === "click") s.clicks++;
+    else if (e.type === "click") { if (!e.platform) s.clicks++; }
     else if (e.type === "engage") s.dur += e.dur || 0;
   }
   for (const [k, s] of [...m]) {
@@ -241,14 +241,14 @@ function buckets(ev, sess) {
 // ---------- render analytics ----------
 function render() {
   const ev = S.events.filter(inScope), sess = S.scope === "all" ? S.sessions : buildSessions(ev);
-  const pv = ev.filter(e => e.type === "page_view"), eng = ev.filter(e => e.type === "engage"), dl = ev.filter(e => e.type === "download_click"), ck = ev.filter(e => e.type === "click");
+  const pv = ev.filter(e => e.type === "page_view"), eng = ev.filter(e => e.type === "engage"), dl = ev.filter(e => e.type === "download_click"), ck = ev.filter(e => e.type === "click" && !e.platform);
   const ss = [...sess.values()], nS = ss.length, entry = ss.map(s => s.entry);
   const K = totals(ev, sess);
   let P = null;
   if (S.prevRaw) { const pe = S.prevRaw.filter(inScope); P = totals(pe, buildSessions(pe)); }
   const B_ = buckets(ev, sess);
 
-  $("liveNow").textContent = new Set(S.events.filter(e => e.t > Date.now() - 5 * 60e3).map(e => e.sid)).size;
+  seedRecent();
   $("scopeSeg").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.s === S.scope));
 
   // headline numbers, each with its change against the period before
@@ -294,11 +294,15 @@ function render() {
   const camp = top(count(entry.filter(e => e.utmSource), e => [e.utmSource, e.utmMedium, e.utmCampaign].filter(Boolean).join(" / ")), 10);
   $("campPanel").hidden = !camp.length;
   bars($("campaigns"), camp, nS);
+  bars($("browsers"), top(count(entry, "browser"), 8), nS);
+  bars($("langs"), top(count(entry, e => langName(e.lang)), 8), nS);
+  bars($("screens"), top(count(entry, "screen"), 8), nS);
   renderVisits(ss);
+
+  renderActivity(ss, ev, ck);
 
   // content
   renderPages(ss, pv, eng, dl);
-  bars($("clicks"), top(count(ck, e => e.label ? `${e.label} → ${e.target || "button"}` : e.target), 10));
   renderBlog();
   renderExt();
 
@@ -343,14 +347,14 @@ function renderVisits(ss) {
 const PAGE_COLS = [["path", "Page"], ["views", "Views"], ["visits", "Visits"], ["entries", "Landings"], ["avgDur", "Time"], ["avgScroll", "Scroll"], ["downloads", "Downloads"]];
 function renderPages(ss, pv, eng, dl) {
   const pages = new Map();
-  const pg = p => { let o = pages.get(p); if (!o) { o = { path: p, title: "", views: 0, sids: new Set(), entries: 0, durs: [], scrolls: [], downloads: 0 }; pages.set(p, o); } return o; };
+  const pg = p => { let o = pages.get(p); if (!o) { o = { path: p, title: "", views: 0, sids: new Set(), entries: 0, scrolls: [], downloads: 0 }; pages.set(p, o); } return o; };
   for (const e of pv) { const o = pg(e.path); o.views++; o.sids.add(e.sid); if (e.title) o.title = e.title; }
-  for (const e of eng) { const o = pg(e.path); o.durs.push(e.dur || 0); if (typeof e.scroll === "number") o.scrolls.push(e.scroll); }
+  for (const e of eng) { const o = pg(e.path); o.time = (o.time || 0) + (e.dur || 0); if (e.label === "more") continue; o.reads = (o.reads || 0) + 1; if (typeof e.scroll === "number") o.scrolls.push(e.scroll); }
   for (const e of dl) pg(e.path).downloads++;
   for (const s of ss) pg(s.entry.path).entries++;
   const f = S.filter.toLowerCase();
   const rows = [...pages.values()].filter(o => o.views && (!f || o.path.toLowerCase().includes(f) || o.title.toLowerCase().includes(f)))
-    .map(o => ({ ...o, visits: o.sids.size, avgDur: avg(o.durs), avgScroll: o.scrolls.length ? avg(o.scrolls) : -1 }))
+    .map(o => ({ ...o, visits: o.sids.size, avgDur: o.reads ? o.time / o.reads : 0, avgScroll: o.scrolls.length ? avg(o.scrolls) : -1 }))
     .sort(cmpBy(S.pSort[0], S.pSort[1]));
   $("pagesTbl").innerHTML = head(PAGE_COLS, S.pSort) + (rows.length ? `<tbody>${rows.map(o => `<tr class="row ${o.path === S.selected ? "sel" : ""}" data-p="${esc(o.path)}"><td><span class="pg">${esc(o.path)}<small>${esc(o.title)}</small></span></td><td>${nf(o.views)}</td><td>${nf(o.visits)}</td><td>${nf(o.entries)}</td><td>${fmtDur(o.avgDur)}</td><td>${o.avgScroll < 0 ? "–" : Math.round(o.avgScroll) + "%"}</td><td>${nf(o.downloads)}</td></tr>`).join("")}</tbody>` : emptyRow("No pages found", PAGE_COLS.length));
 }
@@ -359,7 +363,8 @@ function renderDetail(path) {
   const el = $("detail"), ev = S.events;
   const pv = ev.filter(e => e.type === "page_view" && e.path === path);
   if (!pv.length) { el.hidden = true; return; }
-  const eng = ev.filter(e => e.type === "engage" && e.path === path);
+  const all = ev.filter(e => e.type === "engage" && e.path === path), eng = all.filter(e => e.label !== "more");
+  const time = eng.length ? all.reduce((a, e) => a + (e.dur || 0), 0) / eng.length : 0;
   const sids = new Set(pv.map(e => e.sid));
   const ss = [...S.sessions.values()].filter(s => sids.has(s.sid));
   const entries = ss.filter(s => s.entry.path === path), bounces = entries.filter(s => s.bounce).length;
@@ -380,7 +385,7 @@ function renderDetail(path) {
     <div class="mini">
       <div><span>Views</span><b>${nf(pv.length)}</b></div><div><span>Visits</span><b>${nf(sids.size)}</b></div>
       <div><span>Landings</span><b>${nf(entries.length)}</b></div><div><span>Bounce</span><b>${pct(bounces, entries.length)}</b></div>
-      <div><span>Time</span><b>${fmtDur(avg(eng.map(e => e.dur || 0)))}</b></div><div><span>Scroll</span><b>${eng.length ? Math.round(avg(eng.map(e => e.scroll || 0))) + "%" : "–"}</b></div>
+      <div><span>Time</span><b>${fmtDur(time)}</b></div><div><span>Scroll</span><b>${eng.length ? Math.round(avg(eng.map(e => e.scroll || 0))) + "%" : "–"}</b></div>
     </div>
     <div class="chart">${chartSvg(pts, [{ key: "views", color: "rgba(255,107,0,.78)", name: "views" }], { width: narrow ? 380 : 1000, height: 190 })}</div>
     <div class="cols c3" style="margin:14px 0 0">
@@ -388,6 +393,122 @@ function renderDetail(path) {
     </div>`;
   bars($("dPrev"), top(prev, 6), pv.length); bars($("dNext"), top(next, 6), pv.length); bars($("dGeo"), top(count(pv, e => country(e.tz)), 6), pv.length);
   $("closeDetail").onclick = () => { S.selected = null; render(); };
+}
+
+// ---------- activity: what people do ----------
+const missing = e => e.type === "page_view" && /^Page not found/i.test(e.title || "");
+const kindOf = e => e.type === "page_view" ? (missing(e) ? "error" : "page") : e.type === "download_click" ? "download" : e.type === "engage" ? "time" : e.platform || "click";
+function describe(e) {
+  const b = s => `<b>${esc(s)}</b>`;
+  switch (kindOf(e)) {
+    case "page": return `Viewed ${b(e.path)}`;
+    case "download": return `${b("Download click")} ${e.platform === "windows" ? "Windows" : "Play Store"}`;
+    case "time": return `<span class="hint">Stayed ${fmtDur(e.dur)}${e.label === "more" ? " more" : ""}, scrolled ${Number(e.scroll) || 0}%</span>`;
+    case "search": return `Searched ${b(e.label)}`;
+    case "copy": return `Copied text on ${b(e.path)}`;
+    case "error": return e.type === "page_view" ? `Missing page ${b(e.path)}` : `Page error ${b(e.label || e.target)}`;
+    default: return `Clicked ${b(e.label || e.target || "a button")}`;
+  }
+}
+const ago = t => { const s = Math.max(0, Math.round((Date.now() - t) / 1000)); return s < 60 ? "now" : s < 3600 ? Math.floor(s / 60) + "m" : s < 86400 ? Math.floor(s / 3600) + "h" : Math.floor(s / 86400) + "d"; };
+const langNames = (() => { try { return new Intl.DisplayNames(["en"], { type: "language" }); } catch { return null; } })();
+function langName(code) { if (!code) return ""; try { return langNames?.of(code.split("-")[0]) || code; } catch { return code; } }
+const shortHost = h => String(h || "").replace(/^www\./, "");
+
+// events of the range plus whatever has arrived since, without counting any twice
+function merged() {
+  const R = resolveRange();
+  if (R.endMs <= Date.now()) return S.events;
+  const have = new Set(S.events.map(e => e.id));
+  return S.events.concat(S.recent.filter(e => !have.has(e.id) && (R.startMs == null || e.t >= R.startMs)));
+}
+function whoMap(list) {
+  const m = new Map();
+  for (const e of [...list].sort((a, b) => a.t - b.t)) if (e.type === "page_view" && !m.has(e.sid)) m.set(e.sid, e);
+  return m;
+}
+const whoText = e => e ? [country(e.tz), e.device, e.browser].filter(Boolean).join(" · ") : "";
+
+// the loaded range already holds the last half hour when it reaches today, so those are not read twice
+function seedRecent() {
+  const since = Date.now() - 30 * 60e3, m = new Map(S.recent.map(e => [e.id, e]));
+  for (const e of S.events) if (e.t > since) m.set(e.id, e);
+  S.recent = [...m.values()].filter(e => e.t > since).sort((a, b) => b.t - a.t);
+}
+function renderNow() {
+  const list = S.recent.filter(inScope);
+  $("liveNow").textContent = new Set(S.recent.filter(e => e.t > Date.now() - 5 * 60e3).map(e => e.sid)).size;
+  const by = new Map();
+  for (const e of list) { if (!by.has(e.sid)) by.set(e.sid, []); by.get(e.sid).push(e); }
+  const who = whoMap(S.events.concat(list));
+  const rows = [...by.entries()].map(([sid, a]) => {
+    a.sort((x, y) => y.t - x.t);
+    const first = who.get(sid), doing = a.find(e => e.type !== "engage") || a[0];
+    return { sid, t: a[0].t, first, doing, pages: a.filter(e => e.type === "page_view").length };
+  }).sort((a, b) => b.t - a.t).slice(0, 40);
+  $("nowCount").textContent = nf(by.size);
+  $("nowList").innerHTML = rows.length ? rows.map(r => `<li data-s="${esc(r.sid)}"><i class="dot ${r.t > Date.now() - 5 * 60e3 ? "on" : ""}"></i><div><p>${describe(r.doing)}</p><small>${esc([whoText(r.first), r.first ? "from " + (shortHost(hostOf(r.first)) || sourceOf(r.first)) : ""].filter(Boolean).join(" · "))}</small></div><time>${ago(r.t)}</time></li>`).join("") : `<li class="none"><span class="empty">Nobody right now</span></li>`;
+}
+const FEEDS = [["all", "All"], ["page", "Pages"], ["click", "Clicks"], ["download", "Downloads"], ["search", "Searches"], ["error", "Problems"]];
+function renderFeed() {
+  const all = merged().filter(inScope), who = whoMap(all);
+  const list = all.filter(e => e.type !== "engage" && (S.feed === "all" || kindOf(e) === S.feed)).sort((a, b) => b.t - a.t).slice(0, 80);
+  $("feedFilters").innerHTML = FEEDS.map(([k, l]) => `<button data-f="${k}" class="${S.feed === k ? "on" : ""}">${l}</button>`).join("");
+  $("feedList").innerHTML = list.length ? list.map(e => `<li data-s="${esc(e.sid)}"><i class="dot k-${kindOf(e)}"></i><div><p>${describe(e)}</p><small>${esc(whoText(who.get(e.sid)) || e.path)}</small></div><time title="${esc(fmtWhen(e.t))}">${ago(e.t)}</time></li>`).join("") : `<li class="none"><span class="empty">Nothing yet</span></li>`;
+}
+function renderHeat(pv) {
+  const grid = Array.from({ length: 7 }, () => Array(24).fill(0));
+  for (const e of pv) { const d = new Date(e.t); grid[(d.getDay() + 1) % 7][d.getHours()]++; }
+  const max = Math.max(1, ...grid.flat()), names = ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"];
+  $("heat").innerHTML = `<span></span>${Array.from({ length: 24 }, (_, h) => `<em>${h % 3 ? "" : h}</em>`).join("")}` +
+    grid.map((row, d) => `<em>${names[d]}</em>` + row.map((n, h) => `<i style="--a:${n ? (0.16 + 0.84 * n / max).toFixed(2) : 0}" title="${names[d]} ${h}:00, ${n} views"></i>`).join("")).join("");
+}
+function miniTable(el, rows, none) {
+  el.innerHTML = rows.length ? rows.map(([label, value, sub]) => `<div class="barrow" title="${esc(sub || label)}"><span class="lbl">${esc(label)}</span><span class="n">${esc(value)}</span></div>`).join("") : `<p class="empty">${none}</p>`;
+}
+function renderActivity(ss, ev, ck) {
+  const pv = ev.filter(e => e.type === "page_view"), nS = ss.length, timed = ss.filter(s => s.dur);
+  const returning = ss.filter(s => s.entry.newVisitor === false).length;
+  const card = (label, color, value, extra) => `<div class="kpi" style="--k:${color}"><span>${label}</span><b>${value}</b><small>${extra}</small></div>`;
+  $("actKpis").innerHTML =
+    card("Time per visit", "var(--c1)", fmtDur(avg(timed.map(s => s.dur))), "") +
+    card("Pages per visit", "var(--c5)", nS ? (pv.length / nS).toFixed(1) : "–", "") +
+    card("Left after one page", "var(--c3)", pct(ss.filter(s => s.bounce).length, nS), "") +
+    card("Came back", "var(--c6)", pct(returning, nS), nS ? `${nf(returning)} visits` : "");
+
+  renderNow();
+  renderFeed();
+  renderHeat(pv);
+  bars($("entryPages"), top(count(ss, s => s.entry.path), 8), nS);
+  bars($("exitPages"), top(count(ss, s => s.exit.path), 8), nS);
+  bars($("clicks"), top(count(ck, e => e.label || e.target), 8));
+  bars($("searches"), top(count(ev.filter(e => e.platform === "search"), "label"), 8));
+  bars($("outbound"), top(count(ck.filter(e => e.target && !e.target.startsWith("/")), e => shortHost(e.target).replace(/\/$/, "")), 8));
+  bars($("copies"), top(count(ev.filter(e => e.platform === "copy"), "path"), 8));
+
+  const bins = [["Under 10s", 0, 10], ["10 to 30s", 10, 30], ["30s to 1m", 30, 60], ["1 to 3m", 60, 180], ["Over 3m", 180, Infinity]];
+  bars($("lengths"), timed.length ? bins.map(([l, a, z]) => [l, timed.filter(s => s.dur >= a && s.dur < z).length]) : [], timed.length);
+
+  const loads = new Map();
+  for (const e of ev) {
+    const ms = e.type === "engage" && Number(/^load=(\d+)$/.exec(e.label || "")?.[1]);
+    if (!ms) continue;
+    if (!loads.has(e.path)) loads.set(e.path, []);
+    loads.get(e.path).push(ms);
+  }
+  // the middle value, so one very slow phone does not decide a page's number
+  const middle = a => { const s = [...a].sort((x, y) => x - y); return s[Math.floor((s.length - 1) / 2)]; };
+  miniTable($("speed"), [...loads.entries()].map(([p, a]) => [p, middle(a), a.length]).sort((a, b) => b[1] - a[1]).slice(0, 8)
+    .map(([p, ms, n]) => [p, (ms / 1000).toFixed(1) + "s", `${p} (${n} loads)`]), "No data yet");
+
+  const bad = new Map();
+  for (const e of ev) {
+    if (kindOf(e) !== "error") continue;
+    const gone = e.type === "page_view", label = gone ? `Missing: ${e.path}` : e.label || e.target;
+    const o = bad.get(label) || { n: 0, sub: gone ? (e.ref ? "Linked from " + e.ref : label) : `${e.path} · ${e.target}` };
+    o.n++; bad.set(label, o);
+  }
+  miniTable($("problems"), [...bad.entries()].sort((a, b) => b[1].n - a[1].n).slice(0, 8).map(([l, o]) => [l, nf(o.n), o.sub]), "None found");
 }
 
 // ---------- extensions: ratings and page views ----------
@@ -587,17 +708,23 @@ $("sessTbl").addEventListener("click", async e => {
   const s = S.sessions.get(tr.dataset.s); if (!s) return;
   const lines = s.events.map(ev => {
     const off = Math.round((ev.t - s.start) / 1000), t = off >= 60 ? `+${Math.floor(off / 60)}m${off % 60}s` : `+${off}s`;
-    let txt = "";
-    if (ev.type === "page_view") txt = `Viewed <b>${esc(ev.path)}</b>`;
-    else if (ev.type === "engage") txt = `<span class="hint">Stayed ${fmtDur(ev.dur)}, scrolled ${Number(ev.scroll) || 0}%</span>`;
-    else if (ev.type === "click") txt = `Clicked <b>${esc(ev.label || ev.target || "a button")}</b>`;
-    else if (ev.type === "download_click") txt = `<b>Download click</b>: ${esc(ev.platform || "")}`;
-    return `<div><time>${t}</time><span>${txt}</span></div>`;
+    return `<div><time>${t}</time><span>${describe(ev)}</span></div>`;
   }).join("");
   const like = [...S.sessions.values()].filter(x => fingerprint(x) === fingerprint(s));
   const btns = `<div class="act"><button class="sbtn sm" data-del="one" data-sid="${esc(s.sid)}">Delete this visit</button>${like.length > 1 ? `<button class="sbtn sm" data-del="like" data-sid="${esc(s.sid)}">Delete all ${like.length} from this device</button>` : ""}</div>`;
   tr.insertAdjacentHTML("afterend", `<tr class="jrow"><td class="jr" colspan="8"><div class="journey">${lines}${btns}</div></td></tr>`);
 });
+
+$("feedFilters").addEventListener("click", e => { const b = e.target.closest("button[data-f]"); if (!b) return; S.feed = b.dataset.f; renderFeed(); });
+function openVisit(e) {
+  const li = e.target.closest("li[data-s]"); if (!li) return;
+  const tr = [...$("sessTbl").querySelectorAll("tr[data-s]")].find(x => x.dataset.s === li.dataset.s);
+  if (!tr) return;
+  if (!tr.nextElementSibling?.classList.contains("jrow")) tr.click();
+  tr.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+$("nowList").addEventListener("click", openVisit);
+$("feedList").addEventListener("click", openVisit);
 
 // ---------- range, scope, loading ----------
 function syncControls() {
@@ -648,15 +775,26 @@ async function load(fresh) {
     if (mine !== loadNo) return;
     S.events = cur.events; S.cursor = cur.cursor; S.exhausted = cur.exhausted; S.sessions = buildSessions(S.events); S.prevRaw = prev;
     render();
+    refreshLive();
   } catch (err) { if (mine === loadNo) { $("note").classList.add("err"); $("note").textContent = "Couldn't load analytics: " + (err.code || err.message); } }
   $("refreshBtn").disabled = false;
 }
+// asks only for events newer than the newest one already held (saves database reads)
+let liveBusy = false;
 async function refreshLive() {
+  if (liveBusy) return;
+  liveBusy = true;
   try {
-    const snap = await getDocs(query(collection(db, "analytics_events"), where("ts", ">=", Timestamp.fromMillis(Date.now() - 5 * 60e3)), orderBy("ts", "desc"), limit(500)));
-    const s = new Set(); snap.forEach(d => { const e = d.data(); s.add(e.sid || d.id); });
-    $("liveNow").textContent = s.size;
+    const newest = S.recent[0]?.ts, since = Date.now() - 30 * 60e3;
+    const after = newest && newest.toMillis() > since ? newest : Timestamp.fromMillis(since);
+    const snap = await getDocs(query(collection(db, "analytics_events"), where("ts", ">", after), orderBy("ts", "desc"), limit(500)));
+    const m = new Map(S.recent.map(e => [e.id, e]));
+    for (const d of snap.docs) { const e = d.data(); if (!e.ts) continue; e.t = e.ts.toMillis(); e.id = d.id; e.sid = e.sid || "x" + d.id; m.set(d.id, e); }
+    S.recent = [...m.values()].filter(e => e.t > since).sort((a, b) => b.t - a.t);
+    renderNow();
+    renderFeed();
   } catch { }
+  liveBusy = false;
 }
 
 // ---------- start page content (sponsored and recommended items shown by the apps) ----------
@@ -669,8 +807,8 @@ const startPage = StartPageEditor.mount($("startPageEditor"), {
 let startPageLoaded = false;
 
 // ---------- sections ----------
-const TABS = { overview: "Overview", visitors: "Visitors", content: "Content", inbox: "Inbox", startpage: "Start page" };
-const OLD_TABS = { pages: "content", audience: "visitors", sessions: "visitors", blog: "inbox" };
+const TABS = { overview: "Overview", activity: "Activity", visitors: "Visitors", content: "Content", inbox: "Inbox", startpage: "Start page" };
+const OLD_TABS = { pages: "content", audience: "visitors", sessions: "activity", blog: "inbox" };
 function setTab(t) {
   t = OLD_TABS[t] || t;
   if (!TABS[t]) t = "overview";
