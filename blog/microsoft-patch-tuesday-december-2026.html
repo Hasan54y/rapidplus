@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>December Patch Tuesday: 1,329 Fixes, 2 Exploited | Rapid+ Blog</title>
+<meta name="description" content="Microsoft's December 2026 updates fix a record number of flaws, two already exploited. What changed for Windows and Office, and what to install today.">
+<meta name="theme-color" content="#0c0b0f">
+<link rel="canonical" href="https://rapidplusbrowser.online/blog/microsoft-patch-tuesday-december-2026">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Rapid+ Blog">
+<meta property="og:title" content="December Patch Tuesday: 1,329 Fixes, 2 Exploited | Rapid+ Blog"><meta property="og:description" content="Microsoft's December 2026 updates fix a record number of flaws, two already exploited. What changed for Windows and Office, and what to install today.">
+<meta property="og:url" content="https://rapidplusbrowser.online/blog/microsoft-patch-tuesday-december-2026"><meta property="og:image" content="https://rapidplusbrowser.online/assets/blog/microsoft-patch-tuesday-december-2026.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="1,329 fixes, 2 exploited in large 3D letters beside a phone showing a KB5135566 is ready alert"><meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-09"><meta property="article:section" content="Tech News">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="December Patch Tuesday: 1,329 Fixes, 2 Exploited | Rapid+ Blog"><meta name="twitter:description" content="Microsoft's December 2026 updates fix a record number of flaws, two already exploited. What changed for Windows and Office, and what to install today."><meta name="twitter:image" content="https://rapidplusbrowser.online/assets/blog/microsoft-patch-tuesday-december-2026.jpg">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Microsoft's Record December Patch Tuesday: 2 Flaws Exploited, Exchange Still Unpatched","description":"Microsoft's December 2026 updates fix a record number of flaws, two already exploited. What changed for Windows and Office, and what to install today.","image":"https://rapidplusbrowser.online/assets/blog/microsoft-patch-tuesday-december-2026.jpg","datePublished":"2026-12-09","dateModified":"2026-12-09","author":{"@type":"Organization","name":"Rapid+ Team","url":"https://rapidplusbrowser.online/","logo":{"@type":"ImageObject","url":"https://rapidplusbrowser.online/assets/logo.png"}},"publisher":{"@type":"Organization","name":"HM Dev Studio","url":"https://rapidplusbrowser.online/","logo":{"@type":"ImageObject","url":"https://rapidplusbrowser.online/assets/logo.png"}},"mainEntityOfPage":{"0":"h","1":"t","2":"t","3":"p","4":"s","5":":","6":"/","7":"/","8":"r","9":"a","10":"p","11":"i","12":"d","13":"p","14":"l","15":"u","16":"s","17":"b","18":"r","19":"o","20":"w","21":"s","22":"e","23":"r","24":".","25":"o","26":"n","27":"l","28":"i","29":"n","30":"e","31":"/","32":"b","33":"l","34":"o","35":"g","36":"/","37":"b","38":"i","39":"n","40":"a","41":"n","42":"c","43":"e","44":"-","45":"h","46":"a","47":"c","48":"k","@id":"https://rapidplusbrowser.online/blog/microsoft-patch-tuesday-december-2026"},"wordCount":1811,"articleSection":"Tech News"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rapidplusbrowser.online/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://rapidplusbrowser.online/blog/"},{"@type":"ListItem","position":3,"name":"Microsoft's Record December Patch Tuesday: 2 Flaws Exploited, Exchange Still Unpatched","item":"https://rapidplusbrowser.online/blog/microsoft-patch-tuesday-december-2026"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do home users need to worry about the two exploited flaws?","acceptedAnswer":{"@type":"Answer","text":"Not directly. The exploited bugs are in Azure API Management, a business cloud service, and in self-hosted Exchange Server. Consumer Outlook.com and Exchange Online are not affected by the Exchange flaw, according to Microsoft as quoted by Help Net Security."}},{"@type":"Question","name":"Is the Exchange zero-day fixed?","acceptedAnswer":{"@type":"Answer","text":"Most reports say no. Help Net Security and Ivanti say only a temporary mitigation exists and Microsoft has not given a date for a permanent fix. BleepingComputer's summary lists it as fixed, so check Microsoft's advisory if you run Exchange."}},{"@type":"Question","name":"Which update should my Windows 11 PC get?","acceptedAnswer":{"@type":"Answer","text":"KB5135566, released December 8, 2026. Microsoft lists builds 26300.10248 for version 26H2 and 26200.10248 for version 25H2."}},{"@type":"Question","name":"Can someone use the Narrator bug over the internet?","acceptedAnswer":{"@type":"Answer","text":"No. The flaw needs physical access to the device at the lock screen, according to Microsoft's description. Installing December's update closes it."}},{"@type":"Question","name":"Why are there so many fixes this month?","acceptedAnswer":{"@type":"Answer","text":"Sources point to AI-assisted bug hunting. The Zero Day Initiative's Dustin Childs says it has inflated vulnerability counts across the industry, and Tenable says the share that matters to most organizations is much smaller."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="alternate" type="application/rss+xml" title="Rapid+ Blog" href="/blog/feed.xml">
+<link rel="stylesheet" href="/style.css?v=fa32e58c">
+<link rel="stylesheet" href="/blog.css?v=cbef7036">
+</head>
+<body>
+<header class="bnav" id="bnav"><div class="wrap">
+  <a class="bbrand" href="/blog/"><img src="/assets/logo.png" alt=""><span>Rapid<b>+</b> Blog</span></a>
+  <nav class="bnav-cats" aria-label="Categories"><a href="/blog/category/tech-news">Tech News</a><a href="/blog/category/ai">AI</a><a href="/blog/category/hacks-breaches">Hacks & Breaches</a><a href="/blog/category/scams-safety">Scams & Safety</a><a href="/blog/category/privacy-vpn">Privacy & VPN</a><a href="/blog/category/phones-gadgets">Phones & Gadgets</a><a href="/blog/category/how-to">How-To</a></nav>
+  <div class="bnav-r">
+<button type="button" class="bicon bnotify" id="bnotify" aria-label="Get an alert for new articles" title="Get an alert for new articles" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
+    <button type="button" class="bicon" id="bsearch" aria-label="Search articles" title="Search (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>
+    <a class="btn primary sm bnav-dl" href="/download">Download</a>
+    <button type="button" class="bicon bburger" id="bburger" aria-label="Menu" aria-expanded="false" aria-controls="bmenu"><svg class="ib-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ib-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+</div>
+<nav class="bmenu" id="bmenu" aria-label="Menu">
+  <div class="bmenu-in">
+    <form class="bm-search" action="/blog/search" method="get" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input type="search" name="q" placeholder="Search articles" aria-label="Search articles" autocomplete="off"></form>
+    <p class="bmenu-h">Topics</p>
+    <ul class="bm-list">
+      <li><a href="/blog/"><span class="bm-dot" style="--cc:var(--text)"></span>All articles<i>110</i></a></li>
+      <li><a href="/blog/category/tech-news"><span class="bm-dot" style="--cc:#2563eb"></span>Tech News<i>17</i></a></li><li><a href="/blog/category/ai"><span class="bm-dot" style="--cc:#8b5cf6"></span>AI<i>11</i></a></li><li><a href="/blog/category/hacks-breaches"><span class="bm-dot" style="--cc:#e11d48"></span>Hacks & Breaches<i>28</i></a></li><li><a href="/blog/category/scams-safety"><span class="bm-dot" style="--cc:#d97706"></span>Scams & Safety<i>13</i></a></li><li><a href="/blog/category/privacy-vpn"><span class="bm-dot" style="--cc:#059669"></span>Privacy & VPN<i>16</i></a></li><li><a href="/blog/category/phones-gadgets"><span class="bm-dot" style="--cc:#0284c7"></span>Phones & Gadgets<i>12</i></a></li><li><a href="/blog/category/how-to"><span class="bm-dot" style="--cc:#ff6b00"></span>How-To<i>13</i></a></li>
+    </ul>
+    <p class="bmenu-h">Rapid+ Blog</p>
+    <div class="bm-links"><a href="/blog/about">About</a><a href="/blog/contact">Contact</a><a href="/blog/advertise">Advertise</a><a href="/blog/rss">RSS feed</a></div>
+    <a class="bm-dl" href="/download"><img src="/assets/logo.png" width="26" height="26" alt="">Download Rapid+ Browser</a>
+    <div class="bm-foot"><a href="https://www.facebook.com/rapidplusbrowser" target="_blank" rel="noopener">Facebook</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+  </div>
+</nav></header>
+<main>
+<article>
+<header class="post-head">
+  <div class="crumbs"><a href="/blog/">Rapid+ Blog</a> / <a href="/blog/category/tech-news">Tech News</a></div>
+  <a class="chip" href="/blog/category/tech-news">Tech News</a>
+  <h1>Microsoft's Record December Patch Tuesday: 2 Flaws Exploited, Exchange Still Unpatched</h1>
+  <p class="dek">Microsoft's December 8 release fixes at least 1,329 flaws. Two were already used in attacks, one Exchange bug has no patch yet, and Windows 11 gets a lock screen fix.</p>
+  <div class="byline"><img src="/assets/logo.png" alt=""><div><span><b>Rapid+ Team</b> · 9 Dec 2026 · 9 min read</span></div></div>
+</header>
+<figure class="post-hero"><img src="/assets/blog/microsoft-patch-tuesday-december-2026.jpg" width="1200" height="630" alt="1,329 fixes, 2 exploited in large 3D letters beside a phone showing a KB5135566 is ready alert" fetchpriority="high"></figure>
+<div class="post-layout">
+  <nav class="post-toc" aria-label="On this page"><h4>On this page</h4><a href="#short-version">The short version</a><a href="#how-big">How big is this release</a><a href="#exploited">The two flaws already used in attacks</a><a href="#narrator">The Windows 11 lock screen bug</a><a href="#servers">Two server flaws admins should not skip</a><a href="#why-so-many">Why the numbers keep climbing</a><a href="#what-to-do">What to do on your own PC</a><a href="#known-issues">Known problems with the update</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+  <div class="prose">
+<div class="note"><b>Written on 9 December 2026.</b> This is based on Microsoft's own release notes for the Windows updates, and on reporting by CyberScoop, BleepingComputer, The Hacker News, Help Net Security and Ivanti's monthly analysis. These sources give different totals for the release and different dates for one fix, and we show both where they disagree. Microsoft has not said who exploited the two attacked flaws or how many organizations were hit.</div>
+
+<p class="lede">Microsoft's December security release landed on Tuesday, December 8, and by most counts it is the biggest Patch Tuesday the company has ever shipped. CyberScoop and The Hacker News put it at 1,329 Microsoft vulnerabilities, while BleepingComputer counts 1,541. Two of the flaws have already been used in attacks, and one of those, in Exchange Server, still has no permanent fix. For most people at home, the job is simple: install the Windows and Office updates and restart. Here is what is in the release and what it means for your PC.</p>
+
+<h2 id="short-version">The short version</h2>
+<ul>
+<li>Microsoft released its December 2026 security updates on December 8. Counts range from 1,326 (Ivanti) to 1,329 (CyberScoop, The Hacker News) to 1,541 (BleepingComputer).</li>
+<li>Two flaws were exploited before the release: one in Azure API Management (CVE-2026-139934) and one in Outlook on the web for on-premises Exchange Server (CVE-2026-145693).</li>
+<li>The Exchange flaw has only a temporary mitigation so far, according to Help Net Security and Ivanti. Exchange Online, the cloud version, is not affected.</li>
+<li>Home PCs mostly need the regular cumulative update: KB5135566 for Windows 11 and KB5134642 for Windows 10 machines enrolled in Extended Security Updates.</li>
+<li>A publicly known Windows 11 bug lets someone with the PC in hand use Narrator to get past the lock screen. December's update fixes it.</li>
+</ul>
+
+<h2 id="how-big">How big is this release</h2>
+<p>The answer depends on who is counting. CyberScoop and The Hacker News both report 1,329 vulnerabilities in Microsoft products, which The Hacker News calls a record for the company. Adding 197 flaws in non-Microsoft components that Microsoft also lists brings that total to 1,526, the outlet says. BleepingComputer counts 1,541 and describes it as the largest Patch Tuesday in Microsoft's history, with 105 rated Critical. Ivanti counts 1,326 CVEs, 105 Critical and 1,221 Important, and says this is only the second largest release of 2026, behind October's 1,407.</p>
+<p>The split by product is less disputed. According to CyberScoop, 811 fixes are for Windows, 220 for Office, 104 for SQL Server and 78 for developer tools. The Hacker News adds 43 for SharePoint Server.</p>
+
+<div class="tablewrap"><table class="cmp" style="min-width:0">
+<thead><tr><th>Source</th><th>December total</th><th>Critical</th></tr></thead>
+<tbody>
+<tr><td>CyberScoop</td><td>1,329</td><td>Not stated</td></tr>
+<tr><td>The Hacker News</td><td>1,329 (1,526 with third-party flaws)</td><td>Not stated</td></tr>
+<tr><td>BleepingComputer</td><td>1,541</td><td>105</td></tr>
+<tr><td>Ivanti</td><td>1,326</td><td>105</td></tr>
+</tbody></table></div>
+
+<!--adx--><aside class="adx adx-inline" aria-label="Advertisement"><div class="adx-top"><span>Ad</span><a href="/blog/advertise">Advertise here</a></div><a class="hx hx-inline" href="https://play.google.com/store/apps/details?id=com.hmdevstudio.memento&amp;referrer=utm_source%3Drapidplusbrowser.online%26utm_medium%3Dblog-ad%26utm_campaign%3Darticle-mid" target="_blank" rel="noopener" data-ad="memento-article-mid" style="--b1:#03140a;--b2:#0a3a1c;--ac:#1fe05a;--ink:#04130a">
+  <span class="hx-fx" aria-hidden="true"><i class="hx-b1"></i><i class="hx-b2"></i><i class="hx-beam"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i></span>
+  <span class="hx-txt">
+    <span class="hx-brand"><img src="/assets/ads/memento-logo.png" width="40" height="40" alt=""><b>Memento</b></span>
+    <strong>More than a notepad. Your paperwork, remembered.</strong>
+    <span class="hx-p">Snap a receipt, warranty or ID. Memento fills in the details, finds it in seconds and reminds you before it is due.</span>
+    <span class="hx-chips"><i>Scan any document</i><i>Find it in seconds</i><i>Due-date reminders</i></span>
+    <span class="hx-cta"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M5 3.5v17l14-8.5L5 3.5z"/></svg>Get it on Google Play</span>
+  </span>
+  <span class="hx-art" aria-hidden="true"><span class="hx-glow"></span><span class="hx-ph hx-ph1"><img src="/assets/ads/memento-home.webp" width="360" height="780" alt="" loading="lazy"></span><span class="hx-toast hx-t1"><span class="hx-ti"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Receipt saved</b><small>Details filled in</small></span></span><span class="hx-toast hx-t2"><span class="hx-ti"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Warranty</b><small>22 months left</small></span></span><span class="hx-toast hx-t3"><span class="hx-ti"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><span><b>Reminder</b><small>Bill due on Friday</small></span></span><span class="hx-ring"></span></span>
+</a></aside><!--/adx-->
+<h2 id="exploited">The two flaws already used in attacks</h2>
+<p><b>Azure API Management (CVE-2026-139934).</b> This is a cloud service businesses use to publish and manage their APIs, not something home users run. The Hacker News lists its severity score as 9.8 out of 10. BleepingComputer reports that attackers used it to steal customers' API credentials and secrets, including in attacks on Norwegian organizations such as Equinor and Skagerak Energi. Microsoft fixed the service on its side before Patch Tuesday, though sources differ on the date: BleepingComputer says November 19, Ivanti says December 3. Both stress that the fix does not cancel secrets that were already stolen, so affected customers need to rotate them.</p>
+<p><b>Exchange Server, Outlook on the web (CVE-2026-145693).</b> This one affects companies, schools and agencies that run their own Exchange mail servers. According to Help Net Security, an attacker sends a specially crafted email, and if the user opens it in Outlook on the web under certain conditions, the attacker's code runs in the browser and may be able to read or send mail as that user. The Hacker News gives it a score of 9.3. Proofpoint researcher Gregory Lesnewich reported it, BleepingComputer says.</p>
+<p>The key detail: there is no permanent patch yet. Help Net Security reports that as of December 8 Microsoft was still working on one and had not given a date. The current protection is an emergency mitigation that Exchange servers can receive automatically. Help Net Security notes it can break calendar printing and inline images in Outlook on the web. Microsoft says Exchange 2016 and 2019, which are out of support, should be considered permanently vulnerable. BleepingComputer's summary lists the flaw among those fixed, which conflicts with the other reports; Microsoft's own statements, as quoted by Help Net Security, point to mitigation only.</p>
+<p>The US Cybersecurity and Infrastructure Security Agency (CISA) has added both flaws to its list of known exploited vulnerabilities. The Hacker News reports that federal agencies had deadlines of December 7 for the Azure flaw and December 10 for the Exchange flaw.</p>
+
+<h2 id="narrator">The Windows 11 lock screen bug</h2>
+<p>The fix most likely to matter on a personal laptop is CVE-2026-135312 in Windows Narrator, the built-in screen reader. Microsoft's description, quoted by The Hacker News, says an attacker with physical access could use Narrator from the lock screen to get past sign-in and run code. The device has to offer a Microsoft account sign-in option. BleepingComputer reports the technique was already public, after a researcher posted it on GitHub.</p>
+<p>The risk is limited to someone who has your PC in their hands, such as a thief or a person in a shared office. Adam Barnett of Rapid7 told The Hacker News that Narrator, an accessibility tool, is being abused to get around an on-screen control. He also said only Windows 11 version 24H2 or newer and Windows Server 2025 received patches, which suggests older versions are not affected. The Hacker News rates it 6.8 out of 10.</p>
+
+<h2 id="servers">Two server flaws admins should not skip</h2>
+<p><b>"NemesIIS" (CVE-2026-142748).</b> This critical bug, scored 9.8, lets an attacker who is not logged in run code on IIS web servers that use classic ASP.NET with a single web request, according to CyberScoop. Adam Kues of Searchlight Cyber found it, and Searchlight says it works on a fresh, default install. Affected systems run Windows Server 2012 through 2025.</p>
+<p><b>"IIS2Bleed" (CVE-2026-145705).</b> The Hacker News reports this out-of-bounds read in the HTTP.sys driver, rated 7.5, can leak server memory, including keys that could then lead to a full takeover. It affects Windows Server 2022 and 2025 and Windows 11 builds of HTTP.sys.</p>
+<p>Also on the list is "Syncjacking" (CVE-2026-20961) in Microsoft Entra Connect, which Ivanti notes is not fixed through Windows Update. We covered an earlier Entra Connect problem in <a href="/blog/microsoft-entra-connect-health-breach">our report on the Entra Connect Health breach</a>.</p>
+
+<h2 id="why-so-many">Why the numbers keep climbing</h2>
+<p>December caps a year of unusually large releases. Satnam Narang of Tenable told The Hacker News that Microsoft has patched nearly 6,500 vulnerabilities so far in 2026, a 474% increase over 2025's 1,130. CyberScoop gives a higher year-to-date figure of 6,861.</p>
+<p>Dustin Childs of the Zero Day Initiative called raw bug counts a "vanity metric" and said AI-assisted discovery has "inflated vulnerability volume across the entire industry," according to The Hacker News. The NemesIIS flaw is one example: Searchlight Cyber found it with help from OpenAI's models, CyberScoop and The Hacker News report.</p>
+
+<h2 id="what-to-do">What to do on your own PC</h2>
+<ol>
+<li><b>Install the Windows update.</b> On Windows 11, open Start, go to Settings, then Windows Update, and select Check for Windows updates. On Windows 10, the path is Settings, then Update &amp; Security, then Windows Update. Download, install and restart when asked.</li>
+<li><b>Check you got the right build.</b> Microsoft lists KB5135566 as build 26300.10248 for Windows 11 version 26H2 and 26200.10248 for version 25H2. Its notes say Windows 11 version 24H2 also gets build 26100.10248, listed for Enterprise and Education editions. For Windows 10 with Extended Security Updates, KB5134642 brings build 19045.7940 on version 22H2.</li>
+<li><b>Update Office too.</b> Office got 220 fixes, by CyberScoop's count. Microsoft says to open an app such as Word, go to File, then Account, and choose Update Options, then Update Now.</li>
+<li><b>If you are still on Windows 10 without Extended Security Updates,</b> you are not getting these fixes. Microsoft's support page says free Windows 10 updates ended on October 14, 2025. Microsoft also says Windows 11 version 23H2 Enterprise and Education editions received their last security update in November.</li>
+<li><b>Update your browser.</b> Ivanti notes Chrome 159 shipped on December 8, a week after a Chrome 158 update that fixed 229 security issues. Restart your browser to pick up the latest version. Our guide to <a href="/blog/chrome-zero-day-cve-2026-125350">Chrome's exploited zero-days this year</a> shows why that matters.</li>
+<li><b>If you use Outlook on the web at work,</b> be careful with unexpected emails, and leave the server side to your IT team. Exchange Online users are not affected, Microsoft says.</li>
+</ol>
+
+<h2 id="known-issues">Known problems with the update</h2>
+<p>Microsoft's release notes for KB5135566 list one known issue so far: with Autodesk Desktop Connector, some files synced from the cloud may be unreadable, and apps such as Revit may report that a file is corrupt. Microsoft says it is investigating.</p>
+
+<!--adx--><aside class="adx adx-banner" aria-label="Advertisement"><div class="adx-top"><span>Ad</span><a href="/blog/advertise">Advertise here</a></div><a class="hx hx-banner hx-hasvid" href="https://play.google.com/store/apps/details?id=com.rapidplus.browser&amp;referrer=utm_source%3Drapidplusbrowser.online%26utm_medium%3Dblog-ad%26utm_campaign%3Darticle-end" target="_blank" rel="noopener" data-ad="rapidplus-article-end" style="--b1:#0f0c12;--b2:#3d1f0c;--ac:#ff6b00;--ink:#1c0c00">
+  <span class="hx-fx" aria-hidden="true"><i class="hx-b1"></i><i class="hx-b2"></i><i class="hx-beam"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i></span>
+  <span class="hx-txt">
+    <span class="hx-brand"><img src="/assets/logo.png" width="40" height="40" alt=""><b>Rapid+ Browser</b></span>
+    <strong>One browser, many logins.</strong>
+    <span class="hx-p">Keep work, personal and shopping accounts apart with separate profiles. Add your own proxy, block ads and turn on built-in extensions. Free.</span>
+    <span class="hx-chips"><i>Separate profiles</i><i>Your own proxy</i><i>Built-in extensions</i></span>
+    <span class="hx-cta"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M5 3.5v17l14-8.5L5 3.5z"/></svg>Get it on Google Play</span>
+  </span>
+  <span class="hx-art" aria-hidden="true"><span class="hx-glow"></span><span class="hx-ph hx-ph1"><video muted loop playsinline preload="none" poster="/assets/ads/rapidplus-poster.webp" data-src="/assets/ads/rapidplus-promo.mp4" width="432" height="936"></video></span><span class="hx-ph hx-ph2"><img src="/assets/ads/rapidplus-home.webp" width="360" height="780" alt="" loading="lazy"></span><span class="hx-ring"></span></span>
+</a></aside><!--/adx-->
+<h2 id="faq">Frequently asked questions</h2>
+<details><summary>Do home users need to worry about the two exploited flaws?</summary><p>Not directly. The exploited bugs are in Azure API Management, a business cloud service, and in self-hosted Exchange Server. Consumer Outlook.com and Exchange Online are not affected by the Exchange flaw, according to Microsoft as quoted by Help Net Security.</p></details>
+<details><summary>Is the Exchange zero-day fixed?</summary><p>Most reports say no. Help Net Security and Ivanti say only a temporary mitigation exists and Microsoft has not given a date for a permanent fix. BleepingComputer's summary lists it as fixed, so check Microsoft's advisory if you run Exchange.</p></details>
+<details><summary>Which update should my Windows 11 PC get?</summary><p>KB5135566, released December 8, 2026. Microsoft lists builds 26300.10248 for version 26H2 and 26200.10248 for version 25H2.</p></details>
+<details><summary>Can someone use the Narrator bug over the internet?</summary><p>No. The flaw needs physical access to the device at the lock screen, according to Microsoft's description. Installing December's update closes it.</p></details>
+<details><summary>Why are there so many fixes this month?</summary><p>Sources point to AI-assisted bug hunting. The Zero Day Initiative's Dustin Childs says it has inflated vulnerability counts across the industry, and Tenable says the share that matters to most organizations is much smaller.</p></details>
+
+<h2 id="sources">Sources</h2>
+<ol class="sources">
+<li><a href="https://support.microsoft.com/help/5135566" target="_blank" rel="noopener">Microsoft Support: KB5135566 security update for Windows 11 (December 8, 2026)</a></li>
+<li><a href="https://support.microsoft.com/help/5134642" target="_blank" rel="noopener">Microsoft Support: KB5134642 security update for Windows 10 (December 8, 2026)</a></li>
+<li><a href="https://cyberscoop.com/microsoft-december-2026-patch-tuesday-1329-vulnerabilities/" target="_blank" rel="noopener">CyberScoop: Microsoft December Patch Tuesday covers 1,329 vulnerabilities, including two under active exploitation (December 8, 2026)</a></li>
+<li><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/" target="_blank" rel="noopener">BleepingComputer: Microsoft December 2026 Patch Tuesday fixes 1,541 flaws, four zero-days (December 8, 2026)</a></li>
+<li><a href="https://thehackernews.com/2026/12/microsoft-patches-record-1329-security.html" target="_blank" rel="noopener">The Hacker News: Microsoft Patches Record 1,329 Security Flaws as Hackers Actively Exploit Two of Them (December 2026)</a></li>
+<li><a href="https://www.helpnetsecurity.com/2026/12/07/exchange-server-zero-day-cve-2026-145693-exploited/" target="_blank" rel="noopener">Help Net Security: Exchange Server OWA zero-day exploited via crafted emails, no patch yet (December 7, 2026)</a></li>
+<li><a href="https://www.ivanti.com/blog/december-2026-patch-tuesday" target="_blank" rel="noopener">Ivanti: December 2026 Patch Tuesday (December 2026)</a></li>
+<li><a href="https://support.microsoft.com/en-us/windows/install-windows-updates-3c5ae7fc-9fb6-9af1-1984-b5e0412c556a" target="_blank" rel="noopener">Microsoft Support: Install Windows updates</a></li>
+<li><a href="https://support.microsoft.com/en-us/office/install-office-updates-2ab296f3-7f03-43a2-8e50-46de917611c5" target="_blank" rel="noopener">Microsoft Support: Install Office updates</a></li>
+</ol>
+<div class="post-end"><img src="/assets/logo.png" alt=""><p><b>Written by the Rapid+ Team</b>. We build Rapid+ Browser for Android and Windows. Spotted a mistake or have a question? Email us at <a href="mailto:admin@rapidplusbrowser.online">admin@rapidplusbrowser.online</a>.</p></div>
+
+  </div>
+</div>
+</article>
+<section class="alt"><div class="wrap">
+  <h2 class="title">Keep reading</h2>
+  <div class="postgrid"><a class="postcard" href="/blog/fake-amazon-reviews-how-to-spot-them"><div class="thumb"><img src="/assets/blog/fake-amazon-reviews-how-to-spot-them.jpg" width="1200" height="630" alt="Spot fake reviews: an Amazon five star review under a magnifying glass that reads FAKE, with the Review X-Ray icon" loading="lazy"></div><div class="txt"><span class="chip">Scams &amp;amp; Safety</span><h3>Fake Amazon Reviews: Two Real Cases and How to Spot Them Before You Buy</h3><p>One seller was accused of paying for stars, another of borrowing them from other products. What the cases show, what the law says now and eight checks to run first.</p><div class="postmeta"><span>8 Dec 2026</span><span class="dot">·</span><span>7 min read</span></div></div></a><a class="postcard" href="/blog/ios-27-3-release-candidate-siri-ai-limits-health-app"><div class="thumb"><img src="/assets/blog/ios-27-3-release-candidate-siri-ai-limits-health-app.jpg" width="1200" height="630" alt="iOS 27.3 AI limits in large 3D letters beside a phone showing Siri AI daily use 20x, with the Apple logo" loading="lazy"></div><div class="txt"><span class="chip">Phones &amp;amp; Gadgets</span><h3>iOS 27.3 Release Candidate Is Out: Siri AI Limits, New Health App and When It Ships</h3><p>Apple sent the iOS 27.3 release candidate to testers on December 7. It adds daily caps on cloud AI features tied to iCloud+ plans, a new Health app and a Safari privacy setting.</p><div class="postmeta"><span>8 Dec 2026</span><span class="dot">·</span><span>8 min read</span></div></div></a><a class="postcard" href="/blog/liberty-mutual-breach-claim-photos-redwire"><div class="thumb"><img src="/assets/blog/liberty-mutual-breach-claim-photos-redwire.jpg" width="1200" height="630" alt="Home photos leaked in large 3D letters beside a phone showing a Your home photos were leaked alert" loading="lazy"></div><div class="txt"><span class="chip">Hacks &amp;amp; Breaches</span><h3>Liberty Mutual Breach: Hackers Email Customers About Leaked Home Claim Photos</h3><p>An extortion group says it stole 165,014 claim records and 257,063 home photos from a vendor in Liberty Mutual's app. What the insurer confirms, what is only claimed and what to do.</p><div class="postmeta"><span>8 Dec 2026</span><span class="dot">·</span><span>8 min read</span></div></div></a></div>
+</div></section>
+</main>
+<footer class="bfoot"><div class="wrap">
+  <div class="bfoot-top">
+    <div><a class="bbrand" href="/blog/"><img src="/assets/logo.png" alt=""><span>Rapid<b>+</b> Blog</span></a><p>Researched guides on privacy, browsers and the web, from the team behind Rapid+ Browser.</p></div>
+    <div class="bfoot-links"><a href="/blog/">All articles</a><a href="/blog/about">About</a><a href="/blog/contact">Contact</a><a href="/blog/advertise">Advertise</a><a href="/blog/rss">RSS feed</a><a href="/">Rapid+ Browser</a><a href="/download-android">Download for Android</a><a href="/download-windows">Download for Windows</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/privacy#analytics" data-privacy-choice>Privacy choices</a><a href="https://www.facebook.com/rapidplusbrowser" target="_blank" rel="noopener">Facebook</a><a href="mailto:admin@rapidplusbrowser.online">admin@rapidplusbrowser.online</a></div>
+  </div>
+  <div class="copy">© 2026 HM Dev Studio · Rapid+ Blog</div>
+</div></footer>
+<div class="dlbar"><img src="/assets/logo.png" alt=""><div><b>Rapid+ Browser</b>Free, always</div><a class="btn primary" href="/download">Get app</a></div>
+<script>
+if(/\.html$/.test(location.pathname)){var cp=location.pathname.replace(/index\.html$/,'').replace(/\.html$/,'')||'/';history.replaceState(null,'',cp+location.search+location.hash)}
+</script>
+<script src="/firebase-config.js?v=13587a92"></script>
+<script type="module" src="/analytics.js?v=a3d9615f"></script>
+<script type="module" src="/blog.js?v=0d83bd12"></script>
+<script type="module" src="/push.js?v=37ae4576"></script>
+</body></html>

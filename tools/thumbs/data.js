@@ -348,4 +348,9 @@ module.exports = [
     logos: ['apple'],
     screen: { type: 'stat', label: 'Siri AI daily use', big: '20x', bigSize: 64, sub: 'Most extra use, on a 12TB iCloud+ plan', rows: [{ t: '200GB plan', v: 'Up to 2x' }, { t: '2TB plan', v: 'Up to 5x' }, { t: '6TB plan', v: 'Up to 10x' }] },
     badges: [{ t: 'RC out December 7', icon: 'clock' }, { t: 'Back up first', icon: 'check', c: '#16a34a' }] }
+  ,{ slug: 'microsoft-patch-tuesday-december-2026', cat: 'tech-news', bg: 'code', lay: 'bottom',
+    kicker: 'DECEMBER PATCH TUESDAY', h: ['1,329 fixes,', '2 exploited'], hs: 80, sub: 'Install the Windows update and restart',
+    logos: [],
+    screen: { type: 'alert', appName: 'Windows Update', color: '#2563eb', icon: 'shield', title: 'KB5135566 is ready', text: 'Windows 11 security update', rows: [['Exploited flaws', '2'], ['Exchange fix', 'Not yet', '#dc2626']], button: 'Restart now' },
+    badges: [{ t: 'Released December 8', icon: 'clock' }, { t: 'Narrator lock screen bug fixed', icon: 'check', c: '#16a34a' }] }
 ];
