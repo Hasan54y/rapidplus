@@ -353,4 +353,8 @@ module.exports = [
     logos: [],
     screen: { type: 'alert', appName: 'Windows Update', color: '#2563eb', icon: 'shield', title: 'KB5135566 is ready', text: 'Windows 11 security update', rows: [['Exploited flaws', '2'], ['Exchange fix', 'Not yet', '#dc2626']], button: 'Restart now' },
     badges: [{ t: 'Released December 8', icon: 'clock' }, { t: 'Narrator lock screen bug fixed', icon: 'check', c: '#16a34a' }] }
+  ,{ slug: 'avant-data-breach-11-million', cat: 'hacks-breaches', bg: 'server', lay: 'left',
+    kicker: 'AVANT LENDER BREACH', h: ['11 million', 'exposed'], hs: 80, sub: 'SSNs, IDs and bank numbers involved', logos: [], person: true,
+    screen: { type: 'alert', appName: 'Avant notice', color: '#dc2626', icon: 'warn', title: 'Your data was involved', text: 'Vendor login used since April 8', rows: [['Affected', '10,986,148'], ['Monitoring', '24 months', '#16a34a']], button: 'Freeze your credit' },
+    badges: [{ t: 'Notices sent December 7', icon: 'clock' }, { t: 'Enroll within 90 days', icon: 'check', c: '#16a34a' }] }
 ];
