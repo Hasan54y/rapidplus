@@ -161,7 +161,9 @@ details.menu>summary::-webkit-details-marker{display:none}
 
 /* ---------- activity ---------- */
 .kpis.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.kpis.k4 .kpi{padding-bottom:14px}
+.kpis.k4 .kpi,.kpis.flat .kpi{padding-bottom:14px}
+.kpis.flat .kpi{background:var(--field);box-shadow:none}
+.panel .detail h4,#winPanel h4{margin:0 0 8px;font-size:13px}
 @media(max-width:900px){.kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .feed{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:4px;height:420px;overflow-y:auto}
 .feed li{display:flex;gap:11px;align-items:center;padding:8px 12px;border-radius:13px;background:var(--field);cursor:pointer}

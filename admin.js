@@ -395,6 +395,57 @@ function renderDetail(path) {
   $("closeDetail").onclick = () => { S.selected = null; render(); };
 }
 
+// ---------- Windows app: installer downloads (GitHub) and the app's anonymous counts ----------
+// The app sends one tiny record per day, week and month, and one on its first start (firebase/firestore.rules, app_* collections).
+// Periods are UTC, the same as the app counts them. Reads are cheap (count queries) and happen once per load of the page or refresh.
+const W = { loaded: false };
+const utcDay = (t = Date.now()) => { const d = new Date(t); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); };
+async function countIn(name, a, b) {
+  const q = query(collection(db, name), where("ts", ">=", Timestamp.fromMillis(a)), where("ts", "<", Timestamp.fromMillis(b)));
+  return (await getCountFromServer(q)).data().count;
+}
+async function loadWindowsApp() {
+  W.loaded = true;
+  const today = utcDay(), DAY = 864e5, wd = (new Date(today).getUTCDay() + 6) % 7, now = new Date(today);
+  const weekStart = today - wd * DAY, monthStart = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1), monthEnd = Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1);
+  const out = { dl: null, users: null, today: null, week: null, month: null, days: null, vers: null };
+  await Promise.all([
+    fetch("https://api.github.com/repos/Hasan54y/rapidplus/releases?per_page=100").then(r => r.json()).then(rel => {
+      out.dl = rel.filter(x => /^desktop-v/.test(x.tag_name)).map(x => ({ v: x.tag_name.replace("desktop-v", ""), n: x.assets.filter(a => /\.exe$/i.test(a.name)).reduce((s, a) => s + a.download_count, 0) }));
+    }).catch(() => { }),
+    (async () => {
+      try {
+        const [users, td, wk, mo, ...days] = await Promise.all([
+          getCountFromServer(collection(db, "app_first")).then(s => s.data().count),
+          countIn("app_day", today, today + DAY), countIn("app_week", weekStart, weekStart + 7 * DAY), countIn("app_month", monthStart, monthEnd),
+          ...Array.from({ length: 14 }, (_, i) => countIn("app_day", today - (13 - i) * DAY, today - (12 - i) * DAY))
+        ]);
+        Object.assign(out, { users, today: td, week: wk, month: mo, days: days.map((n, i) => ({ label: fmtDay(new Date(today - (13 - i) * DAY), { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }), short: fmtDay(new Date(today - (13 - i) * DAY), { day: "numeric", month: "short", timeZone: "UTC" }), n })) });
+        const snap = await getDocs(query(collection(db, "app_day"), where("ts", ">=", Timestamp.fromMillis(today)), limit(300)));
+        out.vers = top(count(snap.docs.map(d => d.data()), "v"), 8);
+      } catch { }
+    })()
+  ]);
+  W.data = out;
+  renderWindowsApp();
+}
+function renderWindowsApp() {
+  const o = W.data; if (!o) return;
+  const total = o.dl ? o.dl.reduce((s, x) => s + x.n, 0) : null, counting = o.users !== null;
+  const card = (label, color, value, extra) => `<div class="kpi" style="--k:${color}"><span>${label}</span><b>${value}</b><small>${extra}</small></div>`;
+  const v = n => n === null ? "–" : nf(n);
+  $("winKpis").innerHTML =
+    card("Installer downloads", "var(--c1)", v(total), o.dl ? `${o.dl.length} versions` : "") +
+    card("Users counted", "var(--c5)", v(o.users), counting ? "since counting began" : "") +
+    card("Active today", "var(--c6)", v(o.today), counting ? "UTC day" : "") +
+    card("Active this week", "var(--c2)", v(o.week), counting ? "Monday to Sunday" : "") +
+    card("Active this month", "var(--c4)", v(o.month), counting ? "calendar month" : "");
+  $("winNote").textContent = counting ? "" : "No counts yet. They start with the app version that sends them.";
+  $("winDau").innerHTML = o.days ? chartSvg(o.days, [{ key: "n", color: "var(--c6)", name: "active" }], { width: 520, height: 210 }) : `<p class="empty">No data yet</p>`;
+  bars($("winVers"), o.vers || [], o.today || 0);
+  bars($("winDl"), o.dl ? o.dl.filter(x => x.n).sort((a, b) => b.n - a.n).slice(0, 8).map(x => ["v" + x.v, x.n]) : [], total || 0);
+}
+
 // ---------- activity: what people do ----------
 const missing = e => e.type === "page_view" && /^Page not found/i.test(e.title || "");
 const kindOf = e => e.type === "page_view" ? (missing(e) ? "error" : "page") : e.type === "download_click" ? "download" : e.type === "engage" ? "time" : e.platform || "click";
@@ -764,6 +815,7 @@ async function load(fresh) {
   $("refreshBtn").disabled = true;
   if (!$("kpis").children.length) $("kpis").innerHTML = Array(5).fill('<div class="skel"></div>').join("");
   loadCommunity();
+  if (fresh || !W.loaded) loadWindowsApp();
   try {
     const cur = await fetchUpTo(R.startMs, R.endMs, CAP_START);
     let prev = null;

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="admin.css?v=4">
+<link rel="stylesheet" href="admin.css?v=5">
 </head>
 <body>
 
@@ -91,6 +91,15 @@
     <!-- Overview -->
     <section class="pane" data-pane="overview">
       <div class="kpis" id="kpis"></div>
+      <div class="panel" id="winPanel">
+        <div class="ph"><h3>Windows app</h3><span class="sp"></span><span class="hint" id="winNote"></span></div>
+        <div class="kpis flat" id="winKpis"></div>
+        <div class="cols c3" style="margin:14px 0 0">
+          <div><h4>Active per day</h4><div class="chart" id="winDau"></div></div>
+          <div><h4>Versions used today</h4><div id="winVers"></div></div>
+          <div><h4>Installer downloads by version</h4><div id="winDl"></div></div>
+        </div>
+      </div>
       <div class="cols c21">
         <div class="panel">
           <div class="ph"><h3 id="trendTitle">Traffic</h3><span class="sp"></span><div class="seg" id="trendSeg"><button data-m="traffic" class="on">Traffic</button><button data-m="downloads">Downloads</button></div></div>
@@ -205,6 +214,6 @@
 <script src="startfeed.js"></script>
 <script src="admin-upload.js?v=1"></script>
 <script src="admin-startpage.js?v=3"></script>
-<script type="module" src="admin.js?v=4"></script>
+<script type="module" src="admin.js?v=5"></script>
 </body>
 </html>
