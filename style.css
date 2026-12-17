@@ -554,7 +554,7 @@ header.nav::before{background:linear-gradient(rgba(12,13,20,.85) 45%,rgba(12,13,
 .win-btn:hover,.winhero .win-btn:hover{border-color:var(--hl);color:var(--link)}
 .win-btn:hover .win-btn-ico{color:var(--link)}
 .winhero .win-btn::after{display:none}
-.winhero .winmark{box-shadow:0 18px 40px -12px rgba(47,107,255,.55)}
+.winhero .winmark{box-shadow:none;border-radius:0}
 .play-badge img{box-shadow:0 0 0 1px rgba(255,255,255,.22)}
 .field input,.field textarea,.field select{background:var(--field);border-color:var(--line);color:var(--text)}
 .field input:focus,.field textarea:focus,.field select:focus{background:rgba(255,255,255,.11);border-color:var(--hl)}
@@ -564,7 +564,7 @@ code,.note{background:var(--field)}
 /* hero */
 .eyebrow{background:var(--tone,var(--blue));border:1px solid transparent;color:var(--on,#fff)}
 .hero h1 b{background:none;color:var(--red)}
-.hero .logo{box-shadow:0 18px 40px -14px rgba(47,107,255,.6)}
+.hero .logo{box-shadow:none;border-radius:0}
 .phone{box-shadow:0 0 0 1px rgba(255,255,255,.18),0 40px 80px -30px rgba(0,0,0,.95)}
 .phone-glow{display:block;opacity:.8}
 .hero-toast{background:rgba(30,33,48,.72);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 22px 40px -20px rgba(0,0,0,.9)}

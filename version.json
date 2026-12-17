@@ -5,8 +5,8 @@
   "url": "https://rapidplusbrowser.online/download",
   "minVersionCode": 0,
   "desktop": {
-    "version": "1.9.1",
+    "version": "1.9.2",
     "url": "https://rapidplusbrowser.online/download-windows",
-    "notes": "A new logo and a colourful new look. New extensions now arrive from our website without an app update. Fixed an error while downloading with a password protected proxy turned on."
+    "notes": "A new logo and a calmer, simpler look. New extensions now arrive from our website without an app update. Fixed an error while downloading with a password protected proxy turned on."
   }
 }

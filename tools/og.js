@@ -165,7 +165,7 @@ body.block{color:#fff;background:#0e0c13}
 .deco.blobs{background:radial-gradient(circle 150px at 30% 30%,currentColor 98%,transparent),radial-gradient(circle 90px at 74% 70%,currentColor 98%,transparent),radial-gradient(circle 46px at 70% 24%,currentColor 96%,transparent);opacity:${tone === 'light' ? .16 : .13}}
 .text{position:absolute;${side === 'right' ? 'left:68px' : 'right:48px'};top:56px;bottom:46px;width:500px;display:flex;flex-direction:column}
 .brand{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:800;letter-spacing:-.5px}
-.brand img{width:52px;height:52px;border-radius:22%;object-fit:contain;background:#fff;padding:${tone === 'light' ? 0 : 3}px}
+.brand img{width:52px;height:52px;object-fit:contain}
 .brand b{color:#2f6bff}
 .deep .brand b{color:#fff}
 .copy{margin:auto 0}

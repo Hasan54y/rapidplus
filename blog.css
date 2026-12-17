@@ -638,7 +638,7 @@ body.noscroll{overflow:hidden}
 .hx:hover{text-decoration:none;transform:translateY(-3px);box-shadow:0 34px 60px -24px rgba(0,0,0,.7)}
 .hx-txt{display:flex;flex-direction:column;gap:9px;min-width:0}
 .hx-brand{display:flex;align-items:center;gap:10px}
-.hx-brand img{width:40px;height:40px;border-radius:11px;background:#000;box-shadow:0 6px 16px -6px rgba(0,0,0,.6)}
+.hx-brand img{width:40px;height:40px}
 .hx-brand b{font-size:17px;letter-spacing:-.2px}
 .hx strong{font-size:clamp(21px,2.4vw,28px);line-height:1.15;letter-spacing:-.6px}
 .hx-p{font-size:15px;line-height:1.5;color:rgba(255,255,255,.82);max-width:520px}
