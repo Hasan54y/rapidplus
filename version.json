@@ -5,8 +5,8 @@
   "url": "https://rapidplusbrowser.online/download",
   "minVersionCode": 0,
   "desktop": {
-    "version": "1.7.3",
+    "version": "1.8.0",
     "url": "https://rapidplusbrowser.online/download-windows",
-    "notes": "The timer on the toolbar no longer covers the button next to it."
+    "notes": "Each profile now has its own timer. The app now sends an anonymous usage count, which you can switch off in Settings."
   }
 }
