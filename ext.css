@@ -3,12 +3,12 @@
 .xico svg{width:26px;height:26px;fill:currentColor}
 
 /* head */
-.xheadbox{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:30px;align-items:center;margin-top:16px;padding:44px;border-radius:36px;border:1px solid var(--line);box-shadow:var(--shadow);background:radial-gradient(90% 120% at 100% 0,rgba(255,107,0,.2),transparent 60%),var(--card);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%)}
+.xheadbox{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:30px;align-items:center;margin-top:16px;padding:44px;border-radius:36px;border:1px solid var(--line);box-shadow:var(--shadow);background:radial-gradient(90% 120% at 100% 0,rgba(47,107,255,.2),transparent 60%),var(--card);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%)}
 .xheadbox h1{font-size:clamp(32px,4.8vw,52px);letter-spacing:-1.6px;line-height:1.08;margin:12px 0 10px}
 .xheadbox p{color:var(--muted);font-size:17px;margin:0 0 22px;max-width:520px}
 .xheadtext{min-width:0}
 .xsearch{display:flex;align-items:center;gap:10px;max-width:520px;height:56px;padding:0 20px;border-radius:999px;background:var(--field);border:1px solid var(--line)}
-.xsearch:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,107,0,.2)}
+.xsearch:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,107,255,.2)}
 .xsearch input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:16px;color:var(--text)}
 .xsearch .i{color:var(--muted)}
 .xmosaic{display:grid;grid-template-columns:repeat(4,60px);gap:16px;justify-content:center;padding-bottom:18px}

@@ -318,7 +318,7 @@ function renderTrend(B_) {
   $("trendSeg").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.m === S.trend));
   const series = downloads
     ? [{ key: "android", color: "var(--c6)", name: "Play Store" }, { key: "windows", color: "var(--c4)", name: "Windows" }]
-    : [{ key: "views", color: "rgba(255,107,0,.78)", name: "Page views" }];
+    : [{ key: "views", color: "rgba(47,107,255,.78)", name: "Page views" }];
   const line = downloads ? null : { key: "visits", color: "var(--c2)", name: "Visits" };
   // narrow screens get a narrower drawing so the labels stay readable
   const narrow = window.innerWidth < 700;
@@ -387,7 +387,7 @@ function renderDetail(path) {
       <div><span>Landings</span><b>${nf(entries.length)}</b></div><div><span>Bounce</span><b>${pct(bounces, entries.length)}</b></div>
       <div><span>Time</span><b>${fmtDur(time)}</b></div><div><span>Scroll</span><b>${eng.length ? Math.round(avg(eng.map(e => e.scroll || 0))) + "%" : "–"}</b></div>
     </div>
-    <div class="chart">${chartSvg(pts, [{ key: "views", color: "rgba(255,107,0,.78)", name: "views" }], { width: narrow ? 380 : 1000, height: 190 })}</div>
+    <div class="chart">${chartSvg(pts, [{ key: "views", color: "rgba(47,107,255,.78)", name: "views" }], { width: narrow ? 380 : 1000, height: 190 })}</div>
     <div class="cols c3" style="margin:14px 0 0">
       <div><h4>Came from</h4><div id="dPrev"></div></div><div><h4>Went next</h4><div id="dNext"></div></div><div><h4>Countries</h4><div id="dGeo"></div></div>
     </div>`;

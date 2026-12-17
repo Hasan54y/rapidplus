@@ -26,6 +26,12 @@ function supported(btn, platform) {
   return (btn.dataset.platforms || "").split(",").includes(platform);
 }
 
+// Extensions published after the apps were built need app 1.9 or newer.
+function takesNew(version) {
+  const [major = 0, minor = 0] = String(version || "").split(/[.-]/).map(Number);
+  return major > 1 || (major === 1 && minor >= 9);
+}
+
 function refresh() {
   document.body.classList.toggle("in-app", !!app);
   for (const b of adds) {
@@ -40,6 +46,10 @@ function refresh() {
       b.disabled = true;
       b.classList.remove("primary");
       b.textContent = "Not on " + (app.platform === "android" ? "Android" : "Windows");
+    } else if (b.dataset.remote && !takesNew(app.version)) {
+      b.disabled = true;
+      b.classList.remove("primary");
+      b.textContent = "Update Rapid+ first";
     } else if ((app.installed || []).includes(id)) {
       b.dataset.mode = "remove";
       b.classList.remove("primary");

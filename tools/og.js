@@ -5,6 +5,7 @@
 const fs = require('fs'), path = require('path');
 const puppeteer = require('./thumbs/node_modules/puppeteer-core');
 const { SCENES, CSS: SCENE_CSS, badge, chip } = require('./og-scenes');
+const shareCard = require('./share-card');
 
 const root = path.join(__dirname, '..'), outDir = path.join(root, 'assets', 'og'), SITE = 'https://rapidplusbrowser.online';
 const EDGE = process.env.EDGE_PATH || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
@@ -43,7 +44,7 @@ add('multiple-profiles', 'multiple-profiles.html', 'Profiles', 'Multiple profile
 add('proxy-browser', 'proxy-browser.html', 'Proxy', 'A browser with a built-in <b>proxy</b>', 'Your own SOCKS5 or HTTP proxy, on in one tap.', phone('privacy'));
 add('user-agent-switcher', 'user-agent-switcher.html', 'User agent', 'Choose what browser sites see', 'A user-agent switcher for Android and Windows.', phone('privacy'));
 add('pricing', 'pricing.html', 'Pricing', 'Free. No catches.', 'No subscription, no trial and no account.', { type: 'big', text: '$0' });
-add('faq', 'faq.html', 'Help', 'Frequently asked questions', 'Short answers about privacy, proxies, profiles and more.', icon('question', '#ff6b00'));
+add('faq', 'faq.html', 'Help', 'Frequently asked questions', 'Short answers about privacy, proxies, profiles and more.', icon('question', '#2f6bff'));
 add('manual', 'manual.html', 'Help', 'User manual', 'How every part of Rapid+ works, step by step.', icon('book', '#1e88e5'));
 add('support', 'support.html', 'Help', 'Help centre', 'Guides, answers and ways to reach us.', icon('headset', '#8e24aa'));
 add('windows-releases', 'windows-releases.html', 'Windows', 'Release notes', 'What changed in each version of Rapid+ for Windows.', icon('spark', '#ef8a00'));
@@ -61,7 +62,7 @@ const ext = [...store.matchAll(/<article class="xcard"([^>]*)>([\s\S]*?)<\/artic
   name: body.match(/<h3><a [^>]*>([\s\S]*?)<\/a>/)[1],
   short: body.match(/<p class="xshort">([\s\S]*?)<\/p>/)[1],
   platforms: attrs.match(/data-platforms="([^"]+)"/)[1].split(',').map(p => p === 'windows' ? 'Windows' : 'Android'),
-  colour: body.match(/color-mix\(in srgb,(#[0-9a-f]{6})/i)[1],
+  colour: body.match(/background:(#[0-9a-f]{6})/i)[1],
   svg: body.match(/<span class="xico"[^>]*>(<svg[\s\S]*?<\/svg>)<\/span>/)[1]
 }));
 const pick = ['ad-blocker', 'reader-view', 'night-light', 'translate', 'timer', 'video-and-audio', 'read-aloud', 'save-as-pdf', 'images'];
@@ -80,7 +81,7 @@ const CAT_SUB = {
 add('blog-home', null, 'Rapid+ Blog', 'News and guides that keep you safe', 'Security, scams, privacy, AI and phones.', newest(posts));
 for (const c of CATS) add('blog-cat-' + c.slug, null, 'Rapid+ Blog', esc(c.name), CAT_SUB[c.slug] || '', newest(posts.filter(p => p.cs === c.slug)));
 add('blog-about', null, 'Rapid+ Blog', 'About the blog', 'Who writes it and how facts are checked.', icon('info', '#1e88e5'));
-add('blog-contact', null, 'Rapid+ Blog', 'Contact us', 'Questions, corrections and story tips.', icon('mail', '#ff6b00'));
+add('blog-contact', null, 'Rapid+ Blog', 'Contact us', 'Questions, corrections and story tips.', icon('mail', '#2f6bff'));
 add('blog-advertise', null, 'Rapid+ Blog', 'Advertise with us', 'Reach readers who care about privacy and safety.', icon('megaphone', '#8e24aa'));
 add('blog-rss', null, 'Rapid+ Blog', 'RSS feed', 'Follow new articles in your news reader.', icon('rss', '#ef8a00'));
 add('blog-search', null, 'Rapid+ Blog', 'Search the blog', 'Find any article by title or text.', icon('search', '#00897b'));
@@ -91,16 +92,9 @@ const urlOf = p => {
 };
 
 // ---------------------------------------------------------------- the picture
-// Every page has its own colour. Extensions use the colour of their icon in the store.
-const COLOUR = {
-  home: '#ff6b00', download: '#2563eb', 'download-android': '#16a34a', 'download-windows': '#0284c7', features: '#7c3aed',
-  'multiple-profiles': '#db2777', 'proxy-browser': '#0d9488', 'user-agent-switcher': '#4f46e5', pricing: '#059669', faq: '#ea580c',
-  manual: '#1d4ed8', support: '#9333ea', 'windows-releases': '#d97706', privacy: '#15803d', terms: '#475569', 'delete-account': '#dc2626',
-  login: '#0891b2', account: '#0f766e', '404': '#e11d48', extensions: '#6d28d9',
-  'blog-home': '#c2410c', 'blog-about': '#0369a1', 'blog-contact': '#c2185b', 'blog-advertise': '#7e22ce', 'blog-rss': '#f08c00', 'blog-search': '#00838f',
-  'blog-cat-tech-news': '#2563eb', 'blog-cat-ai': '#8b5cf6', 'blog-cat-hacks-breaches': '#e11d48', 'blog-cat-scams-safety': '#d97706',
-  'blog-cat-privacy-vpn': '#059669', 'blog-cat-phones-gadgets': '#0284c7', 'blog-cat-how-to': '#ff6b00'
-};
+// Pages take the logo's three colours in turn. Extensions use the colour of their icon in the store.
+const LOGO = ['#2f6bff', '#f0384a', '#ffb612'];
+const colourOf = (p, i) => (p.visual.type === 'scene' && p.visual.colour) || (p.name === 'home' || p.name === 'blog-home' ? LOGO[0] : LOGO[i % 3]);
 const versions = (() => {
   const s = read('windows-releases.html');
   const now = (s.match(/Current version (\d+\.\d+\.\d+)/) || [])[1];
@@ -120,7 +114,7 @@ const SHOTS = {
   'download-android': () => `<div class="beside">${chips(['Android', 'Profiles', 'Proxy', 'Passwords'], 'v')}${device('home', 'one')}</div>`,
   'download-windows': () => `<div class="stackv"><div class="solo">${laptop()}</div>${chips(['Windows 10', 'Windows 11', '64-bit'])}</div>`,
   features: () => `<div class="two">${device('menu')}${device('extensions')}</div>`,
-  'multiple-profiles': () => `<div class="beside">${device('profiles', 'one')}<div class="people">${who('P', 'Personal', '#ff6b00')}${who('W', 'Work', '#2563eb')}${who('S', 'Shopping', '#16a34a')}</div></div>`,
+  'multiple-profiles': () => `<div class="beside">${device('profiles', 'one')}<div class="people">${who('P', 'Personal', '#2f6bff')}${who('W', 'Work', '#f0384a')}${who('S', 'Shopping', '#f7a80a')}</div></div>`,
   'proxy-browser': () => `<div class="beside">${device('privacy', 'one')}<div class="route"><span class="node">You</span><i></i><span class="node on">Proxy</span><i></i><span class="node">Website</span>${chips(['SOCKS5', 'HTTP'])}</div></div>`,
   'user-agent-switcher': () => `<div class="beside">${chips(['Chrome PC', 'Firefox PC', 'Safari Mac', 'iPhone', 'Default'], 'v')}${device('privacy', 'one')}</div>`
 };
@@ -128,9 +122,10 @@ const SHOTS = {
 function art(p) {
   const v = p.visual;
   if (SHOTS[p.name]) return SHOTS[p.name]();
-  if (v.type === 'scene') return `<div class="scene">${SCENES[v.scene]({ versions })}</div>${badge(v.svg, 'left:-6px;top:30px')}`;
+  if (v.type === 'scene' && SCENES[v.scene]) return `<div class="scene">${SCENES[v.scene]({ versions })}</div>${badge(v.svg, 'left:-6px;top:30px')}`;
+  if (v.type === 'scene') return badge(v.svg, 'left:170px;top:150px');
   if (SCENES[p.name]) return `<div class="scene">${SCENES[p.name]({ versions })}</div>`;
-  if (v.type === 'mosaic') return `<div class="mosaic">${v.items.map(e => `<div class="tile" style="--t:${e.colour}">${e.svg}</div>`).join('')}</div>`;
+  if (v.type === 'mosaic') return `<div class="mosaic">${v.items.map(e => `<div class="tile" style="--t:${e.colour}${e.colour === LOGO[2] ? ';color:#10121c' : ''}">${e.svg}</div>`).join('')}</div>`;
   // three article pictures, shown whole
   if (v.type === 'collage') return `<div class="news">${v.images.map(f => `<img src="${data(f)}">`).join('')}</div>`;
   throw new Error('no picture for ' + p.name);
@@ -148,8 +143,9 @@ const look = (p, i) => {
 const accent = t => /<b>/.test(t) || !/ /.test(t) ? t : t.replace(/(\S+)$/, '<b>$1</b>');
 
 const html = (p, logo, i) => {
-  const c = p.visual.colour || COLOUR[p.name] || '#ff6b00';
-  const { tone, side, pattern } = look(p, i);
+  const c = colourOf(p, i);
+  // White writing is hard to read on yellow, so yellow pages take the light look.
+  const { tone, side, pattern } = c === LOGO[2] ? { ...look(p, i), tone: 'light' } : look(p, i);
   const platforms = p.visual.platforms ? `<div class="plat">${p.visual.platforms.map(x => `<span>${x}</span>`).join('')}</div>` : '';
   return `<!doctype html><html><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=block">
@@ -170,7 +166,7 @@ body.block{color:#fff;background:#0e0c13}
 .text{position:absolute;${side === 'right' ? 'left:68px' : 'right:48px'};top:56px;bottom:46px;width:500px;display:flex;flex-direction:column}
 .brand{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:800;letter-spacing:-.5px}
 .brand img{width:52px;height:52px;border-radius:22%;object-fit:contain;background:#fff;padding:${tone === 'light' ? 0 : 3}px}
-.brand b{color:#ff6b00}
+.brand b{color:#2f6bff}
 .deep .brand b{color:#fff}
 .copy{margin:auto 0}
 .eyebrow{display:inline-block;padding:9px 18px;border-radius:99px;font-size:18px;font-weight:800;letter-spacing:1px;text-transform:uppercase;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34)}
@@ -265,6 +261,16 @@ function setTags(p) {
   const page = await browser.newPage();
   await page.setViewport({ width: 1200, height: 630 });
   for (const p of todo) {
+    // the home page has its own light picture
+    if (p.name === 'home') {
+      await page.setContent(shareCard(logo), { waitUntil: 'load', timeout: 60000 });
+      await page.evaluate(() => Promise.all(['500', '700', '800'].map(w => document.fonts.load(w + ' 20px "Plus Jakarta Sans"'))));
+      await page.evaluate(() => document.fonts.ready);
+      await page.screenshot({ path: path.join(outDir, 'home.jpg'), type: 'jpeg', quality: 92 });
+      await page.screenshot({ path: path.join(root, 'assets', 'og-image.png') });
+      setTags(p);
+      continue;
+    }
     await page.setContent(html(p, logo, pages.indexOf(p)), { waitUntil: 'load', timeout: 60000 });
     // the web font has to be there before the text is measured
     await page.evaluate(() => Promise.all(['500', '700', '800'].map(w => document.fonts.load(w + ' 20px "Plus Jakarta Sans"'))));

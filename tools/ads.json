@@ -75,9 +75,9 @@
       ],
       "theme": {
         "bg1": "#0f0c12",
-        "bg2": "#3d1f0c",
-        "accent": "#ff6b00",
-        "ink": "#1c0c00"
+        "bg2": "#102a5c",
+        "accent": "#2f6bff",
+        "ink": "#06102a"
       }
     }
   },
