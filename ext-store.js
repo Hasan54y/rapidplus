@@ -127,6 +127,7 @@ function applyFilter() {
     if (ok) shown++;
   });
   document.querySelectorAll(".xsection").forEach(s => { s.hidden = !s.querySelector(".xcard:not([hidden])"); });
+  document.body.classList.toggle("xfiltering", !!text || filter !== "all");
   const spot = document.querySelector(".xspot");
   if (spot) spot.hidden = !!text || filter !== "all";
   const empty = document.getElementById("xEmpty");
@@ -138,6 +139,24 @@ chips.forEach(c => c.addEventListener("click", () => {
   chips.forEach(x => x.setAttribute("aria-pressed", String(x === c)));
   applyFilter();
 }));
+
+// ---- rows slide sideways, with arrows on a computer
+document.querySelectorAll(".xsection").forEach(sec => {
+  const head = sec.querySelector(".xsec-head"), row = sec.querySelector(".xgrid");
+  if (!head || !row) return;
+  const nav = document.createElement("div");
+  nav.className = "xnav";
+  [[-1, "Scroll back", "M15.4 7.4L14 6l-6 6 6 6 1.4-1.4L10.8 12z"], [1, "Scroll forward", "M8.6 16.6L13.2 12 8.6 7.4 10 6l6 6-6 6z"]].forEach(([dir, label, d]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "xarrow";
+    b.setAttribute("aria-label", label);
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
+    b.addEventListener("click", () => row.scrollBy({ left: dir * row.clientWidth * 0.8, behavior: "smooth" }));
+    nav.append(b);
+  });
+  head.append(nav);
+});
 
 // ---- sorting inside each section
 const ratings = {};
@@ -172,6 +191,7 @@ function paintStars(el, s) {
   const stars = el.querySelector(".stars"), on = el.querySelector(".stars-on"), count = el.querySelector("small");
   if (!stars || !on || !count) return;
   on.style.width = (s.n ? s.avg / 5 * 100 : 0) + "%";
+  el.classList.toggle("rated", s.n > 0);
   const people = s.n + (s.n === 1 ? " rating" : " ratings");
   stars.setAttribute("aria-label", s.n ? s.avg.toFixed(1) + " out of 5 stars" : "No ratings yet");
   stars.title = s.n ? s.avg.toFixed(1) + " out of 5" : "";

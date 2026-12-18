@@ -15,6 +15,8 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const logos = require('./ext-logos');
+const R = require('./ext-render');
 
 const root = path.join(__dirname, '..');
 const srcDir = path.join(root, 'extensions', 'src');
@@ -85,20 +87,36 @@ function publishList(items) {
 // ---------------------------------------------------------------- the store page
 const START = '<!-- published:start -->', END = '<!-- published:end -->';
 const grab = (s, re, what) => { const m = s.match(re); if (!m) fail('Could not find ' + what + ' to copy.'); return m[0]; };
-// Dark writing on the logo's yellow, white on everything else.
-const icon = x => `<span class="xico" style="background:${x.color}${x.color.toLowerCase() === '#ffb612' ? ';color:#10121c' : ''}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[x.icon]}"/></svg></span>`;
+// Each extension has a logo file, assets/ext/<page name>.svg (see tools/ext-logos.js), and a colour taken from it.
+const logo = (x, size, lazy) => `<img class="xlogo" src="/assets/ext/${slugOf(x.name)}.svg" alt="" width="${size}" height="${size}"${lazy ? ' loading="lazy"' : ''}>`;
+const tint = x => logos.coloursFor(slugOf(x.name), x.color)[0];
+function writeLogos(items) {
+  const marks = logos.loadMarks();
+  fs.mkdirSync(path.join(root, 'assets', 'ext'), { recursive: true });
+  for (const x of items) {
+    const slug = slugOf(x.name);
+    if (!marks[slug]) marks[slug] = `<path d="${ICONS[x.icon]}"/>`;
+    const [c1, c2] = logos.coloursFor(slug, x.color);
+    write('assets/ext/' + slug + '.svg', logos.logoFor(slug, marks[slug], c1, c2));
+  }
+  logos.saveMarks(marks);
+}
 const data = x => `data-ext="${x.id}" data-name="${esc(x.name)}" data-platforms="${x.platforms.join(',')}" data-remote="1"`;
+
+// Every card on the store page, read back as plain data.
+function allCards() {
+  const unesc = t => t.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  return [...read('extensions/index.html').matchAll(/<article class="xcard"[^>]*data-kind="(\w+)"[^>]*data-platforms="([^"]*)"[^>]*data-name="([^"]*)"/g)]
+    .map(m => ({ kind: m[1], platforms: m[2].split(','), name: unesc(m[3]), slug: slugOf(unesc(m[3])) }));
+}
 
 function cards(items) {
   const kept = read('extensions/index.html').replace(new RegExp(START + '[\\s\\S]*?' + END), '');
   const stars = grab(kept, /<span class="stars" role="img"[\s\S]*?<\/span><\/span>/, 'the stars');
-  const plat = Object.fromEntries(Object.entries(PLATFORMS).map(([id, label]) => [id, grab(kept, new RegExp('<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="[^"]+"/></svg>' + label + '</span>'), label)]));
-  const html = items.map((x, i) =>
-    `<article class="xcard" data-group="trending" data-kind="${x.kind}" data-platforms="${x.platforms.join(',')}" data-text="${esc((x.name + ' ' + x.short + ' ' + x.kind).toLowerCase())}" data-id="${x.id}" data-name="${esc(x.name)}" data-order="${-items.length + i}" style="--x:${x.color}">` +
-    `<div class="xtop">${icon(x)}<div class="xtitle"><h3><a href="/extensions/${slugOf(x.name)}">${esc(x.name)}</a></h3><span class="xkind">${x.kind === 'tool' ? 'Tool' : 'Switch'}</span></div></div>` +
-    `<p class="xshort">${esc(x.short)}</p><div class="xstars" data-rate-summary="${x.id}">${stars}<small>No ratings yet</small></div>` +
-    `<div class="xplat">${x.platforms.map(p => plat[p]).join('')}</div><div class="xfoot"><button type="button" class="btn primary xadd" ${data(x)} data-label="Add to Rapid+">Add to Rapid+</button>` +
-    `<a class="btn xdet" href="/extensions/${slugOf(x.name)}" aria-label="${esc(x.name)} details">Details</a></div></article>`).join('');
+  const html = items.map((x, i) => R.tile({
+    group: 'trending', kind: x.kind, platforms: x.platforms, text: (x.name + ' ' + x.short + ' ' + x.kind).toLowerCase(), id: x.id,
+    name: x.name, order: -items.length + i, color: tint(x), slug: slugOf(x.name), short: x.short, stars
+  })).join('');
   const grid = '<h2>Handy extensions</h2></div><div class="xgrid">';
   if (!kept.includes(grid)) fail('Could not find the card grid on the store page.');
   write('extensions/index.html', kept.replace(grid, grid + (items.length ? START + html + END : '')));
@@ -121,23 +139,21 @@ function page(x) {
   for (const k of ['property="og:image"', 'name="twitter:image"']) put(new RegExp(`<meta ${k} content="[^"]*">`), `<meta ${k} content="${og}">`);
   put(/<meta property="og:image:alt" content="[^"]*">/, `<meta property="og:image:alt" content="${esc(x.name)} | Rapid+ Browser">`);
   put(/"position":3,"name":"[^"]*","item":"[^"]*"/, `"position":3,"name":${JSON.stringify(x.name)},"item":"${url}"`);
-  put(/<span>\/<\/span><span>Night light<\/span>/, `<span>/</span><span>${esc(x.name)}</span>`);
   const stars = grab(s, /<span class="stars" role="img"[\s\S]*?<\/span><\/span>/, 'the stars');
   const plats = x.platforms.map(p => grab(s, new RegExp('<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="[^"]+"/></svg>' + PLATFORMS[p] + '</span>'), p)).join('');
+  const rate = grab(s, /<section class="xsec xrate-box"[^>]*>([\s\S]*?)<\/section>/, 'the rating box').replace(/^<section[^>]*>|<\/section>$/g, '');
   const where = x.platforms.map(p => PLATFORMS[p]).join(' and ');
-  put(/<div class="xhero"[\s\S]*?(?=<div class="xdetail">)/,
-    `<div class="xhero" style="--x:${x.color}">${icon(x)}<div class="xhero-text"><h1>${esc(x.name)}</h1><p>${esc(x.short)}</p><div class="xstars" data-rate-summary="${x.id}">${stars}<small>No ratings yet</small></div>` +
-    `<div class="xplat">${plats}</div></div><div class="xhero-act"><button type="button" class="btn primary xadd" ${data(x)}>Add to Rapid+ Browser</button>` +
-    `<small>${x.kind === 'tool' ? 'Free. Opens from the Extensions panel.' : 'Free. Stays off until you turn it on.'}</small></div></div>\n`);
-  put(/<div class="xdetail"><div class="xpanel">[\s\S]*?(?=<div class="xside">)/,
-    `<div class="xdetail"><div class="xpanel"><h2>What it does</h2><p>${esc(x.about)}</p>` +
-    (x.points.length ? `<ul>${x.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : '') +
-    `<h2>How to use it</h2><p>${x.kind === 'tool' ? 'Add it, open a page, then tap it in the Extensions panel.' : 'Add it, then switch it on from the Extensions panel.'}</p>` +
-    `<h2>Works on</h2><p>${where}. You can remove it at any time and add it again. It needs ${SINCE}.</p></div>`);
-  put(/data-ext="nightLight" hidden/, `data-ext="${x.id}" hidden`);
-  s = s.split('data-rate-summary="nightLight"').join(`data-rate-summary="${x.id}"`);
-  put(/<div><dt>Type<\/dt><dd>[^<]*<\/dd><\/div>/, `<div><dt>Type</dt><dd>${x.kind === 'tool' ? 'Tool' : 'Switch'}</dd></div>`);
-  put(/<div><dt>Works on<\/dt><dd>[^<]*<\/dd><\/div>/, `<div><dt>Works on</dt><dd>${where}</dd></div>`);
+  const all = allCards();
+  const html = R.detail({
+    slug, id: x.id, name: x.name, color: tint(x), short: x.short, kind: x.kind, typeText: x.kind === 'tool' ? 'Tool' : 'Switch', where, stars, plats,
+    addButton: `<button type="button" class="btn primary xadd" ${data(x)}>Add to Rapid+ Browser</button>`,
+    note: x.kind === 'tool' ? 'Free. Opens from the Extensions panel.' : 'Free. Stays off until you turn it on.',
+    about: `<p>${esc(x.about)}</p>` + (x.points.length ? `<ul>${x.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''),
+    howto: `<p>${x.kind === 'tool' ? 'Add it, open a page, then tap it in the Extensions panel.' : 'Add it, then switch it on from the Extensions panel.'}</p>`,
+    privacy: '', requires: `<p>${where}. You can remove it at any time and add it again. It needs ${SINCE}.</p>`,
+    rate: rate.replace(/data-rate-summary="\w+"/g, `data-rate-summary="${x.id}"`), similar: R.similar(all, slug, x.kind)
+  });
+  put(/<main class="xstore">[\s\S]*<\/main>/, '<main class="xstore">' + html + '</main>');
   write(file, s);
   return file;
 }
@@ -162,6 +178,7 @@ for (const f of fs.readdirSync(path.join(root, 'extensions', 'pkg'))) {
   if (!listed.has(f.replace(/\.rpx$/, '')) && JSON.parse(fs.readFileSync(p, 'utf8')).remote) fs.unlinkSync(p);
 }
 publishList(items);
+writeLogos(items);
 for (const x of items) write('extensions/pkg/' + x.id + '.rpx', JSON.stringify({ id: x.id, name: x.name, kind: x.kind, version: 1, platforms: x.platforms, remote: true }) + '\n');
 cards(items);
 items.forEach(page);

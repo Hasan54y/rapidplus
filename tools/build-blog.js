@@ -16,7 +16,7 @@ const CATS = [
   ["Phones & Gadgets", 'phones-gadgets', "Android and iPhone tips, phone deals, updates and gadget news, explained in plain words."],
   ["How-To", 'how-to', "Step by step guides to get more out of your browser, phone and apps."]
 ];
-const CAT_COLOR = { 'tech-news': '#2563eb', ai: '#8b5cf6', 'hacks-breaches': '#e11d48', 'scams-safety': '#d97706', 'privacy-vpn': '#059669', 'phones-gadgets': '#0284c7', 'how-to': '#2f6bff' };
+const CAT_COLOR = { 'tech-news': '#ff7a45', ai: '#d36bd6', 'hacks-breaches': '#f0384a', 'scams-safety': '#ffb612', 'privacy-vpn': '#46c28e', 'phones-gadgets': '#f4829a', 'how-to': '#4aa3df' };
 const CAT_ICON = { 'tech-news': '<path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/>', ai: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/>', 'hacks-breaches': '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/><path d="M12 8v5M12 16v.5"/>', 'scams-safety': '<path d="M12 3L2.5 20h19L12 3z"/><path d="M12 10v5M12 17.5v.5"/>', 'privacy-vpn': '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', 'phones-gadgets': '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>', 'how-to': '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>' };
 // old category addresses keep working: each one redirects to its new home
 const LEGACY = { cybersecurity: 'hacks-breaches', 'privacy-data': 'privacy-vpn', 'browsers-ai': 'ai', 'web-technology': 'tech-news', 'online-safety': 'scams-safety', 'speed-productivity': 'how-to', 'phones-apps': 'phones-gadgets', security: 'hacks-breaches', privacy: 'privacy-vpn', productivity: 'how-to', performance: 'how-to', 'how-the-web-works': 'tech-news' };
@@ -72,7 +72,7 @@ ${PUSH_ON ? `<button type="button" class="bicon bnotify" id="bnotify" aria-label
     <p class="bmenu-h">Topics</p>
     <ul class="bm-list">
       <li><a href="/blog/"><span class="bm-dot" style="--cc:var(--text)"></span>All articles<i>${posts.length}</i></a></li>
-      ${usedCats.map(([l, s]) => `<li><a href="/blog/category/${s}"${current === s ? ' aria-current="page"' : ''}><span class="bm-dot" style="--cc:${CAT_COLOR[s] || '#2f6bff'}"></span>${l}<i>${count(s)}</i></a></li>`).join('')}
+      ${usedCats.map(([l, s]) => `<li><a href="/blog/category/${s}"${current === s ? ' aria-current="page"' : ''}><span class="bm-dot" style="--cc:${CAT_COLOR[s] || '#ff7a45'}"></span>${l}<i>${count(s)}</i></a></li>`).join('')}
     </ul>
     <p class="bmenu-h">Rapid+ Blog</p>
     <div class="bm-links"><a href="/blog/about">About</a><a href="/blog/contact">Contact</a><a href="/blog/advertise">Advertise</a><a href="/blog/rss">RSS feed</a></div>
@@ -217,10 +217,10 @@ const top = posts[0];
 // Magazine home: a hero, then one section per category, each in its own layout.
 const HOME_ORDER = ['hacks-breaches', 'phones-gadgets', 'tech-news', 'scams-safety', 'privacy-vpn', 'ai', 'how-to'];
 const img = (p, eager) => `<img src="/assets/blog/${p.slug}.jpg" width="1200" height="630" alt="${eager ? p.alt : ''}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
-const catChip = p => `<a class="chip" href="/blog/category/${p.cs}" style="--cc:${CAT_COLOR[p.cs] || '#2f6bff'}">${esc(p.cat)}</a>`;
+const catChip = p => `<a class="chip" href="/blog/category/${p.cs}" style="--cc:${CAT_COLOR[p.cs] || '#ff7a45'}">${esc(p.cat)}</a>`;
 const card = (p, cls = '') => `<article class="hcard ${cls}" data-slug="${p.slug}"><a class="hthumb" href="/blog/${p.slug}" tabindex="-1" aria-hidden="true">${img(p)}</a><div class="htxt">${catChip(p)}<h3><a href="/blog/${p.slug}">${esc(p.title)}</a></h3>${cls.includes('big') ? `<p>${esc(p.desc)}</p>` : ''}${meta(p)}</div></article>`;
 const row = (p, n) => `<article class="hrow" data-slug="${p.slug}">${n ? `<span class="hnum">${n}</span>` : ''}<a class="hthumb" href="/blog/${p.slug}" tabindex="-1" aria-hidden="true">${img(p)}</a><div class="htxt"><h3><a href="/blog/${p.slug}">${esc(p.title)}</a></h3>${meta(p)}</div></article>`;
-const over = p => `<article class="hovc" data-slug="${p.slug}"><a href="/blog/${p.slug}">${img(p)}<span class="hovc-txt"><span class="chip" style="--cc:${CAT_COLOR[p.cs] || '#2f6bff'}">${esc(p.cat)}</span><span class="hovc-h">${esc(p.title)}</span></span></a></article>`;
+const over = p => `<article class="hovc" data-slug="${p.slug}"><a href="/blog/${p.slug}">${img(p)}<span class="hovc-txt"><span class="chip" style="--cc:${CAT_COLOR[p.cs] || '#ff7a45'}">${esc(p.cat)}</span><span class="hovc-h">${esc(p.title)}</span></span></a></article>`;
 const LAYOUTS = {
   grid: ps => `<div class="lay-grid">${ps.slice(0, 3).map(p => card(p)).join('')}</div>`,
   lead: ps => `<div class="lay-lead">${card(ps[0], 'big')}<div class="lay-side">${ps.slice(1, 5).map(p => row(p)).join('')}</div></div>`,
@@ -232,7 +232,7 @@ const LAYOUT_FOR = ['lead', 'grid', 'overlay', 'rail', 'numbered', 'grid', 'lead
 function homeHero() {
   const [a, ...rest] = posts;
   return `<section class="hhero"><div class="wrap"><div class="hhero-in">
-  <a class="hhero-main" href="/blog/${a.slug}" data-slug="${a.slug}">${img(a, true)}<span class="hhero-txt"><span class="chip" style="--cc:${CAT_COLOR[a.cs] || '#2f6bff'}">${esc(a.cat)}</span><span class="hhero-h">${esc(a.title)}</span><span class="hhero-p">${esc(a.desc)}</span></span></a>
+  <a class="hhero-main" href="/blog/${a.slug}" data-slug="${a.slug}">${img(a, true)}<span class="hhero-txt"><span class="chip" style="--cc:${CAT_COLOR[a.cs] || '#ff7a45'}">${esc(a.cat)}</span><span class="hhero-h">${esc(a.title)}</span><span class="hhero-p">${esc(a.desc)}</span></span></a>
   <div class="hhero-side"><h2 class="hlabel">Top stories</h2>${rest.slice(0, 4).map(p => row(p)).join('')}</div>
 </div></div></section>`;
 }
@@ -244,7 +244,7 @@ function homeSections() {
     let lay = LAYOUT_FOR[i % LAYOUT_FOR.length];
     if (lay === 'rail' && ps.length < 5) lay = 'grid';
     if (lay === 'numbered' && ps.length < 4) lay = 'grid';
-    return `<section class="hsec" style="--cc:${CAT_COLOR[s] || '#2f6bff'}" aria-labelledby="h-${s}"><div class="wrap">
+    return `<section class="hsec" style="--cc:${CAT_COLOR[s] || '#ff7a45'}" aria-labelledby="h-${s}"><div class="wrap">
   <div class="hsec-h"><div><h2 id="h-${s}"><a href="/blog/category/${s}">${esc(name)}</a></h2><p>${esc(blurb)}</p></div><a class="hsec-all" href="/blog/category/${s}">See all ${all.length}${CHEV}</a></div>
   ${LAYOUTS[lay](ps)}
 </div></section>`;

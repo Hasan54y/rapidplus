@@ -74,10 +74,10 @@
         "/assets/ads/rapidplus-home.webp"
       ],
       "theme": {
-        "bg1": "#0f0c12",
-        "bg2": "#102a5c",
-        "accent": "#2f6bff",
-        "ink": "#06102a"
+        "bg1": "#140d0b",
+        "bg2": "#6a1d17",
+        "accent": "#ff8a3c",
+        "ink": "#1f0c06"
       }
     }
   },

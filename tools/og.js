@@ -62,9 +62,10 @@ const ext = [...store.matchAll(/<article class="xcard"([^>]*)>([\s\S]*?)<\/artic
   name: body.match(/<h3><a [^>]*>([\s\S]*?)<\/a>/)[1],
   short: body.match(/<p class="xshort">([\s\S]*?)<\/p>/)[1],
   platforms: attrs.match(/data-platforms="([^"]+)"/)[1].split(',').map(p => p === 'windows' ? 'Windows' : 'Android'),
-  colour: body.match(/background:(#[0-9a-f]{6})/i)[1],
-  svg: body.match(/<span class="xico"[^>]*>(<svg[\s\S]*?<\/svg>)<\/span>/)[1]
+  colour: attrs.match(/--x:(#[0-9a-f]{6})/i)[1]
 }));
+// each extension's own logo from the store (assets/ext)
+for (const e of ext) e.svg = `<img src="data:image/svg+xml;base64,${fs.readFileSync(path.join(root, 'assets', 'ext', e.slug + '.svg')).toString('base64')}" alt="">`;
 const pick = ['ad-blocker', 'reader-view', 'night-light', 'translate', 'timer', 'video-and-audio', 'read-aloud', 'save-as-pdf', 'images'];
 add('extensions', 'extensions/index.html', 'Extensions', 'Make Rapid+ your own', 'Free extensions that stay off until you turn them on.', { type: 'mosaic', items: pick.map(s => ext.find(e => e.slug === s)).filter(Boolean) });
 for (const e of ext) add('ext-' + e.slug, `extensions/${e.slug}.html`, 'Free extension', e.name, e.short, { type: 'scene', scene: e.slug, svg: e.svg, colour: e.colour, platforms: e.platforms });
@@ -81,7 +82,7 @@ const CAT_SUB = {
 add('blog-home', null, 'Rapid+ Blog', 'News and guides that keep you safe', 'Security, scams, privacy, AI and phones.', newest(posts));
 for (const c of CATS) add('blog-cat-' + c.slug, null, 'Rapid+ Blog', esc(c.name), CAT_SUB[c.slug] || '', newest(posts.filter(p => p.cs === c.slug)));
 add('blog-about', null, 'Rapid+ Blog', 'About the blog', 'Who writes it and how facts are checked.', icon('info', '#1e88e5'));
-add('blog-contact', null, 'Rapid+ Blog', 'Contact us', 'Questions, corrections and story tips.', icon('mail', '#2f6bff'));
+add('blog-contact', null, 'Rapid+ Blog', 'Contact us', 'Questions, corrections and story tips.', icon('mail', '#e4472f'));
 add('blog-advertise', null, 'Rapid+ Blog', 'Advertise with us', 'Reach readers who care about privacy and safety.', icon('megaphone', '#8e24aa'));
 add('blog-rss', null, 'Rapid+ Blog', 'RSS feed', 'Follow new articles in your news reader.', icon('rss', '#ef8a00'));
 add('blog-search', null, 'Rapid+ Blog', 'Search the blog', 'Find any article by title or text.', icon('search', '#00897b'));
@@ -93,8 +94,8 @@ const urlOf = p => {
 
 // ---------------------------------------------------------------- the picture
 // Pages take the logo's three colours in turn. Extensions use the colour of their icon in the store.
-const LOGO = ['#2f6bff', '#f0384a', '#ffb612'];
-const colourOf = (p, i) => (p.visual.type === 'scene' && p.visual.colour) || (p.name === 'home' || p.name === 'blog-home' ? LOGO[0] : LOGO[i % 3]);
+const LOGO = ['#e4472f', '#d6336c', '#f08a1c', '#c2410c'];
+const colourOf = (p, i) => (p.name === 'home' || p.name === 'blog-home' ? LOGO[0] : LOGO[i % LOGO.length]);
 const versions = (() => {
   const s = read('windows-releases.html');
   const now = (s.match(/Current version (\d+\.\d+\.\d+)/) || [])[1];
@@ -166,7 +167,7 @@ body.block{color:#fff;background:#0e0c13}
 .text{position:absolute;${side === 'right' ? 'left:68px' : 'right:48px'};top:56px;bottom:46px;width:500px;display:flex;flex-direction:column}
 .brand{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:800;letter-spacing:-.5px}
 .brand img{width:52px;height:52px;object-fit:contain}
-.brand b{color:#2f6bff}
+.brand b{color:#ff5a3c}
 .deep .brand b{color:#fff}
 .copy{margin:auto 0}
 .eyebrow{display:inline-block;padding:9px 18px;border-radius:99px;font-size:18px;font-weight:800;letter-spacing:1px;text-transform:uppercase;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34)}
@@ -220,6 +221,9 @@ p.sub{margin-top:20px;font-size:26px;line-height:1.45;font-weight:500;text-wrap:
 .mosaic{display:grid;grid-template-columns:repeat(3,128px);gap:28px}
 .tile{display:grid;place-items:center;width:128px;height:128px;border-radius:34%;color:#fff;background:linear-gradient(135deg,color-mix(in srgb,var(--t) 76%,#fff),var(--t));box-shadow:0 0 0 3px rgba(255,255,255,.85),0 30px 50px -22px rgba(0,0,0,.8)}
 .tile svg{width:50%;height:50%}
+.tile{background:none!important;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 30px 50px -22px rgba(0,0,0,.8)}
+.tile img,.badge img{display:block;width:100%;height:100%;border-radius:inherit}
+.badge{background:none!important}
 .mosaic .tile:nth-child(3n+2){transform:translateY(28px)}
 .news{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:524px}
 .news img{width:100%;aspect-ratio:1200/630;object-fit:contain;border-radius:16px;background:#19171e;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 30px 50px -24px rgba(0,0,0,.8)}
