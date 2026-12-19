@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Govee Flaw Exposed 37.6M Devices: What to Check | Rapid+ Blog</title>
+<meta name="description" content="A hard-coded key in the Govee Home app exposed 37.6 million smart devices, a researcher says. What Govee fixed and the settings owners should check.">
+<meta name="theme-color" content="#0c0d14">
+<link rel="canonical" href="https://rapidplusbrowser.online/blog/govee-smart-home-flaw-37-million-devices">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Rapid+ Blog">
+<meta property="og:title" content="Govee Flaw Exposed 37.6M Devices: What to Check | Rapid+ Blog"><meta property="og:description" content="A hard-coded key in the Govee Home app exposed 37.6 million smart devices, a researcher says. What Govee fixed and the settings owners should check.">
+<meta property="og:url" content="https://rapidplusbrowser.online/blog/govee-smart-home-flaw-37-million-devices"><meta property="og:image" content="https://rapidplusbrowser.online/assets/blog/govee-smart-home-flaw-37-million-devices.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The words Govee smart home flaw, 37.6M devices exposed in large type, and a yellow key with a tag reading GoveeHome."><meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-19"><meta property="article:section" content="Phones &amp; Gadgets">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Govee Flaw Exposed 37.6M Devices: What to Check | Rapid+ Blog"><meta name="twitter:description" content="A hard-coded key in the Govee Home app exposed 37.6 million smart devices, a researcher says. What Govee fixed and the settings owners should check."><meta name="twitter:image" content="https://rapidplusbrowser.online/assets/blog/govee-smart-home-flaw-37-million-devices.jpg">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Govee Flaw Left 37.6 Million Smart Devices Open to Takeover: What Owners Should Check","description":"A hard-coded key in the Govee Home app exposed 37.6 million smart devices, a researcher says. What Govee fixed and the settings owners should check.","image":"https://rapidplusbrowser.online/assets/blog/govee-smart-home-flaw-37-million-devices.jpg","datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Organization","name":"Rapid+ Team","url":"https://rapidplusbrowser.online/","logo":{"@type":"ImageObject","url":"https://rapidplusbrowser.online/assets/logo.png"}},"publisher":{"@type":"Organization","name":"HM Dev Studio","url":"https://rapidplusbrowser.online/","logo":{"@type":"ImageObject","url":"https://rapidplusbrowser.online/assets/logo.png"}},"mainEntityOfPage":{"0":"h","1":"t","2":"t","3":"p","4":"s","5":":","6":"/","7":"/","8":"r","9":"a","10":"p","11":"i","12":"d","13":"p","14":"l","15":"u","16":"s","17":"b","18":"r","19":"o","20":"w","21":"s","22":"e","23":"r","24":".","25":"o","26":"n","27":"l","28":"i","29":"n","30":"e","31":"/","32":"b","33":"l","34":"o","35":"g","36":"/","37":"b","38":"i","39":"n","40":"a","41":"n","42":"c","43":"e","44":"-","45":"h","46":"a","47":"c","48":"k","@id":"https://rapidplusbrowser.online/blog/govee-smart-home-flaw-37-million-devices"},"wordCount":1898,"articleSection":"Phones & Gadgets"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rapidplusbrowser.online/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://rapidplusbrowser.online/blog/"},{"@type":"ListItem","position":3,"name":"Govee Flaw Left 37.6 Million Smart Devices Open to Takeover: What Owners Should Check","item":"https://rapidplusbrowser.online/blog/govee-smart-home-flaw-37-million-devices"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Was my Govee account hacked?","acceptedAnswer":{"@type":"Answer","text":"Govee says it found no evidence that the vulnerabilities were exploited or that customer data was accessed without authorization. The researcher's figures describe what could have been reached. Checking your device sharing list is the quickest way to spot anything unusual."}},{"@type":"Question","name":"Do I need to do anything for the fix to work?","acceptedAnswer":{"@type":"Answer","text":"The main fix was made on Govee's servers on November 5, according to VulnCheck, so forged tokens stopped working without any action from users. Updating the app and firmware is still recommended because Govee says it added further safeguards."}},{"@type":"Question","name":"Which Govee products were affected?","acceptedAnswer":{"@type":"Answer","text":"The researcher says 629 product types were reachable, including lights, smart plugs, heaters, kettles, ice makers and water timers, according to Techaeris. The flaw was in the account system, not in one product."}},{"@type":"Question","name":"Is it safe to keep using Govee lights?","acceptedAnswer":{"@type":"Answer","text":"Govee says the critical issues are resolved. Lights are low risk compared with appliances that heat or run water. For those, the reports suggest not leaving them online and unattended and thinking about whether they need cloud control at all."}},{"@type":"Question","name":"Should I get a refund or replacement?","acceptedAnswer":{"@type":"Answer","text":"None of the reports we read mention any refund, recall or replacement program from Govee, so we cannot say one exists. Check Govee's official site or support channels for any update."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="alternate" type="application/rss+xml" title="Rapid+ Blog" href="/blog/feed.xml">
+<link rel="stylesheet" href="/style.css?v=4766ac76">
+<link rel="stylesheet" href="/blog.css?v=ebc8700d">
+</head>
+<body>
+<header class="bnav" id="bnav"><div class="wrap">
+  <a class="bbrand" href="/blog/"><img src="/assets/logo.png" alt=""><span>Rapid<b>+</b> Blog</span></a>
+  <nav class="bnav-cats" aria-label="Categories"><a href="/blog/category/tech-news">Tech News</a><a href="/blog/category/ai">AI</a><a href="/blog/category/hacks-breaches">Hacks & Breaches</a><a href="/blog/category/scams-safety">Scams & Safety</a><a href="/blog/category/privacy-vpn">Privacy & VPN</a><a href="/blog/category/phones-gadgets">Phones & Gadgets</a><a href="/blog/category/how-to">How-To</a></nav>
+  <div class="bnav-r">
+<button type="button" class="bicon bnotify" id="bnotify" aria-label="Get an alert for new articles" title="Get an alert for new articles" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
+    <button type="button" class="bicon" id="bsearch" aria-label="Search articles" title="Search (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>
+    <a class="btn primary sm bnav-dl" href="/download">Download</a>
+    <button type="button" class="bicon bburger" id="bburger" aria-label="Menu" aria-expanded="false" aria-controls="bmenu"><svg class="ib-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ib-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+</div>
+<nav class="bmenu" id="bmenu" aria-label="Menu">
+  <div class="bmenu-in">
+    <form class="bm-search" action="/blog/search" method="get" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input type="search" name="q" placeholder="Search articles" aria-label="Search articles" autocomplete="off"></form>
+    <p class="bmenu-h">Topics</p>
+    <ul class="bm-list">
+      <li><a href="/blog/"><span class="bm-dot" style="--cc:var(--text)"></span>All articles<i>148</i></a></li>
+      <li><a href="/blog/category/tech-news"><span class="bm-dot" style="--cc:#ff7a45"></span>Tech News<i>23</i></a></li><li><a href="/blog/category/ai"><span class="bm-dot" style="--cc:#d36bd6"></span>AI<i>16</i></a></li><li><a href="/blog/category/hacks-breaches"><span class="bm-dot" style="--cc:#f0384a"></span>Hacks & Breaches<i>36</i></a></li><li><a href="/blog/category/scams-safety"><span class="bm-dot" style="--cc:#ffb612"></span>Scams & Safety<i>20</i></a></li><li><a href="/blog/category/privacy-vpn"><span class="bm-dot" style="--cc:#46c28e"></span>Privacy & VPN<i>19</i></a></li><li><a href="/blog/category/phones-gadgets"><span class="bm-dot" style="--cc:#f4829a"></span>Phones & Gadgets<i>16</i></a></li><li><a href="/blog/category/how-to"><span class="bm-dot" style="--cc:#4aa3df"></span>How-To<i>18</i></a></li>
+    </ul>
+    <p class="bmenu-h">Rapid+ Blog</p>
+    <div class="bm-links"><a href="/blog/about">About</a><a href="/blog/contact">Contact</a><a href="/blog/advertise">Advertise</a><a href="/blog/rss">RSS feed</a></div>
+    <a class="bm-dl" href="/download"><img src="/assets/logo.png" width="26" height="26" alt="">Download Rapid+ Browser</a>
+    <div class="bm-foot"><a href="https://www.facebook.com/rapidplusbrowser" target="_blank" rel="noopener">Facebook</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+  </div>
+</nav></header>
+<main>
+<article>
+<header class="post-head">
+  <div class="crumbs"><a href="/blog/">Rapid+ Blog</a> / <a href="/blog/category/phones-gadgets">Phones &amp; Gadgets</a></div>
+  <a class="chip" href="/blog/category/phones-gadgets">Phones &amp; Gadgets</a>
+  <h1>Govee Flaw Left 37.6 Million Smart Devices Open to Takeover: What Owners Should Check</h1>
+  <p class="dek">A key hidden in the Govee Home app let a researcher control lights, kettles and water timers. Govee says it is fixed. Check your sharing list now.</p>
+  <div class="byline"><img src="/assets/logo.png" alt=""><div><span><b>Rapid+ Team</b> · 19 Dec 2026 · 9 min read</span></div></div>
+</header>
+<figure class="post-hero"><img src="/assets/blog/govee-smart-home-flaw-37-million-devices.jpg" width="1200" height="630" alt="The words Govee smart home flaw, 37.6M devices exposed in large type, and a yellow key with a tag reading GoveeHome." fetchpriority="high"></figure>
+<div class="post-layout">
+  <nav class="post-toc" aria-label="On this page"><h4>On this page</h4><a href="#short-version">The short version</a><a href="#what-happened">What the researcher found</a><a href="#what-was-exposed">What an attacker could have seen or done</a><a href="#verge-tests">The tests on reporters' homes</a><a href="#govee-response">What Govee says it fixed, and when</a><a href="#what-to-do">What Govee owners should do now</a><a href="#bigger-picture">Why this matters beyond Govee</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+  <div class="prose">
+<div class="note"><b>Written on 19 December 2026.</b> This report is based on coverage by Android Authority, Malwarebytes, Digital Trends and Techaeris, which draw on the researcher's disclosure, The Verge's tests and Govee's own statements, plus the VulnCheck advisory for CVE-2026-127225. Govee's public advisory list did not load when we checked, so we could not read its advisories directly. The device and account totals come from the researcher and have not been independently audited.</div>
+
+<p class="lede">If you have Govee lights strung around the house this month, this one is worth five minutes. A security researcher found that a single key shipped inside the Govee Home app let him take control of Govee devices that were not his: light strips, kettles, smart plugs, heaters and garden water timers. He puts the number of reachable devices at roughly 37.6 million. Govee says the main hole was closed in November and that it has found no sign anyone abused it. Here is what happened, what is fixed, and what to check in your own app.</p>
+
+<h2 id="short-version">The short version</h2>
+<ul>
+<li>Independent researcher Sammy Azdoufal found that the Govee Home app used its own name, "GoveeHome," as the secret key for signing login tokens. Anyone who knew it could forge a session for another account.</li>
+<li>He estimates about 37.6 million devices and roughly 14.7 million account email addresses were reachable, according to Android Authority and Techaeris. These are counts of what could have been reached, not of what was taken.</li>
+<li>In tests set up with The Verge, he flashed "I See You" on a reporter's backyard lights, turned on an empty kettle and opened a garden water timer, all without the owners getting a notification.</li>
+<li>Govee says it fixed the root cause on the server side, found "no evidence that these vulnerabilities have been exploited," and paid a $26,900 bug bounty, per Techaeris.</li>
+<li>Reports differ on whether every fix is finished. Digital Trends says some hardening runs to the end of Q1 2027.</li>
+<li>Owners should update the app, check each device's sharing list and remove anything unfamiliar.</li>
+</ul>
+
+<h2 id="what-happened">What the researcher found</h2>
+<p>When you sign in to Govee Home, Govee's servers hand the app a token that proves who you are. That token is signed with a secret. According to Android Authority and the VulnCheck advisory, the secret was embedded in the Android app itself rather than kept on Govee's servers, and the value was simply the app's name. Malwarebytes put it bluntly in its headline: "A not-so-secret key exposed every Govee smart device on the planet."</p>
+<p>VulnCheck, which assigned the flaw CVE-2026-127225 and a critical CVSS score of 9.3, says an attacker who extracted that secret could forge tokens "for any account ID." Account IDs were small sequential numbers, so working through them was easy. Techaeris adds that Govee's API did not check whether the person asking actually owned the device being controlled.</p>
+<p>A second flaw, CVE-2026-127226, sat in the password reset flow. Reset codes were four digits, which means 10,000 possible combinations, and Android Authority reports there was no limit on wrong guesses. That opened another route to taking over accounts.</p>
+<p>Azdoufal is not new to this. Android Authority and Digital Trends note he previously stumbled into control of thousands of DJI robot vacuums while trying to drive his own with a PS5 controller.</p>
+
+<!--adx--><aside class="adx adx-inline" aria-label="Advertisement"><div class="adx-top"><span>Ad</span><a href="/blog/advertise">Advertise here</a></div><a class="hx hx-inline" href="https://play.google.com/store/apps/details?id=com.hmdevstudio.memento&amp;referrer=utm_source%3Drapidplusbrowser.online%26utm_medium%3Dblog-ad%26utm_campaign%3Darticle-mid" target="_blank" rel="noopener" data-ad="memento-article-mid" style="--b1:#03140a;--b2:#0a3a1c;--ac:#1fe05a;--ink:#04130a">
+  <span class="hx-fx" aria-hidden="true"><i class="hx-b1"></i><i class="hx-b2"></i><i class="hx-beam"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i></span>
+  <span class="hx-txt">
+    <span class="hx-brand"><img src="/assets/ads/memento-logo.png" width="40" height="40" alt=""><b>Memento</b></span>
+    <strong>More than a notepad. Your paperwork, remembered.</strong>
+    <span class="hx-p">Snap a receipt, warranty or ID. Memento fills in the details, finds it in seconds and reminds you before it is due.</span>
+    <span class="hx-chips"><i>Scan any document</i><i>Find it in seconds</i><i>Due-date reminders</i></span>
+    <span class="hx-cta"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M5 3.5v17l14-8.5L5 3.5z"/></svg>Get it on Google Play</span>
+  </span>
+  <span class="hx-art" aria-hidden="true"><span class="hx-glow"></span><span class="hx-ph hx-ph1"><img src="/assets/ads/memento-home.webp" width="360" height="780" alt="" loading="lazy"></span><span class="hx-toast hx-t1"><span class="hx-ti"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Receipt saved</b><small>Details filled in</small></span></span><span class="hx-toast hx-t2"><span class="hx-ti"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Warranty</b><small>22 months left</small></span></span><span class="hx-toast hx-t3"><span class="hx-ti"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><span><b>Reminder</b><small>Bill due on Friday</small></span></span><span class="hx-ring"></span></span>
+</a></aside><!--/adx-->
+<h2 id="what-was-exposed">What an attacker could have seen or done</h2>
+<p>The researcher's figures, as reported by Techaeris, give a sense of scale. They describe what was reachable through the flaw, not what anyone downloaded.</p>
+<div class="tablewrap"><table class="cmp" style="min-width:0">
+<thead><tr><th>Item</th><th>Researcher's count</th></tr></thead>
+<tbody>
+<tr><td>Devices that could be controlled</td><td>37,614,802</td></tr>
+<tr><td>Accounts</td><td>14,785,821</td></tr>
+<tr><td>Account email addresses exposed by an export (as of October 3)</td><td>14,717,230</td></tr>
+<tr><td>Accounts with readable home latitude and longitude</td><td>399,025</td></tr>
+<tr><td>Product types covered</td><td>629</td></tr>
+<tr><td>Smart plugs / heaters / kettles</td><td>1,550,115 / 282,680 / 82,550</td></tr>
+</tbody></table></div>
+<p>Outlets round these numbers differently. Some say 37 million devices, others 37.6 million, and some report 14.8 million accounts while others cite 14.7 million emails. Both pairs describe the same findings.</p>
+<p>The home coordinates came from automations. Malwarebytes says Azdoufal estimated one writer's address "nearly to the meter" using the location data Govee stores to run sunrise and sunset schedules. Android Authority and Digital Trends report that the exposed records included more than 1,500 US government email addresses and devices at SpaceX facilities in Texas.</p>
+
+<h2 id="verge-tests">The tests on reporters' homes</h2>
+<p>The Verge arranged a demonstration with two of its staff, and the details are what make this story stick. According to Android Authority and Malwarebytes, Azdoufal quietly shared the reporters' devices to his own account. He then spelled out "I See You" on one reporter's backyard lights and switched off her outdoor lighting. He turned on a Govee kettle that had no water in it. At another writer's home he opened a garden hose through a Govee Smart Water Timer.</p>
+<p>The Verge's Sean Hollister wrote, as quoted by Android Authority: "We never got any email or push notification that our devices were shared." That silent sharing is the part every owner should think about, because it is also what you can check today.</p>
+<p>The kettle test raised obvious safety questions. Techaeris reports that in 18 remote dry boil cycles on a Smart Kettle Pro (model H717A), 8 did not trip the kettle's own protection, and a 90 second cutoff ended those runs. Malwarebytes says the kettle's safety feature stopped it boiling dry in the reporter's test. Govee could not reproduce the pattern, per Techaeris, but says it has added firmware safeguards for that model.</p>
+
+<h2 id="govee-response">What Govee says it fixed, and when</h2>
+<p>In a statement reported by Android Authority, Govee said: "We take these findings seriously." It said the issues were resolved through stronger account authentication, better password reset verification and additional hardening, and that it found no evidence of unauthorized access to customer data. Malwarebytes reports Govee called the hard-coded key an "oversight in our development process."</p>
+<p>The timeline below comes from Techaeris and VulnCheck.</p>
+<ul>
+<li><b>October 3:</b> Azdoufal first contacts Govee.</li>
+<li><b>November 2:</b> He sends a full report.</li>
+<li><b>November 5:</b> Govee deploys a server side fix, and forged tokens are rejected from then on, VulnCheck says.</li>
+<li><b>November 11:</b> Ten critical findings resolved.</li>
+<li><b>November 16:</b> Password reset limits in place and the $26,900 bounty accepted.</li>
+<li><b>November 19:</b> Cloud limits on repeated power on commands; the kettle's dry boil lockout extended from 30 seconds to one hour.</li>
+<li><b>December 17:</b> Public disclosure.</li>
+</ul>
+<p>There is one open question. Techaeris says Govee's tracker lists all 37 findings as resolved as of December 14, while Govee told 9to5Mac, as cited by Techaeris and Digital Trends, that remaining fixes would run to the end of Q1 2027. The safest reading is that the critical holes are closed and some secondary hardening is still underway.</p>
+
+<p>Smart home gear collects more about you than most people expect. Our look at <a href="/blog/smart-tv-tracking-opt-out">whether smart TV tracking opt-outs work</a> covers another device that sits in the living room and reports back.</p>
+
+<h2 id="what-to-do">What Govee owners should do now</h2>
+<p>The server fix does not require anything from you to take effect, but a few checks will catch anything left over and make your account harder to hijack next time. These steps come from Malwarebytes, Techaeris and Digital Trends.</p>
+<ol>
+<li><b>Update the Govee Home app</b> and install any firmware updates it offers for your lights and appliances. VulnCheck lists Android app versions through 7.6.21 as affected.</li>
+<li><b>Check each device's sharing list.</b> Since the attack worked by silently sharing devices to another account, remove any person or account you do not recognize.</li>
+<li><b>Delete scenes and automations you did not create</b>, and unlink voice assistants you no longer use.</li>
+<li><b>Change your Govee password to a unique one</b>, and turn on two-factor sign-in if your account offers it. A password manager, such as the one built into Rapid+ Browser or any other you trust, makes unique passwords easy to keep.</li>
+<li><b>Think about location.</b> If your schedules still work without precise location, Malwarebytes suggests turning it off in smart home apps.</li>
+<li><b>Be careful with appliances that heat or pour water.</b> Do not leave a Smart Kettle Pro empty, plugged in and online while you are away, Techaeris advises, and consider whether kettles, heaters and hose timers need cloud control at all.</li>
+<li><b>Separate your smart gear.</b> Putting devices on a guest Wi-Fi network, if your router supports one, limits what a compromised gadget can reach.</li>
+</ol>
+<p>Also expect opportunists. A story about 14 million exposed emails is a natural hook for fake "Govee security alert" messages. Govee has not said it is emailing customers about this, so treat any message that asks you to sign in through a link with suspicion and open the app directly instead. If you want to see whether your address has turned up in other leaks, our guide on <a href="/blog/check-if-your-email-or-password-was-leaked">how to check if your email or password was leaked</a> walks through it.</p>
+
+<h2 id="bigger-picture">Why this matters beyond Govee</h2>
+<p>Holiday lights, plugs and kettles are cheap, popular gifts, and most people never open the app settings again after setup. This case shows how one design shortcut in the cloud can reach tens of millions of homes at once, no matter how careful each owner is. The good news is that the researcher reported it privately, Govee fixed the core problem within days of the full report, and the details were published only after that. The lesson for everyone else is to treat the sharing screen and the update button in every smart home app as regular chores, not one time setup steps.</p>
+
+<!--adx--><aside class="adx adx-banner" aria-label="Advertisement"><div class="adx-top"><span>Ad</span><a href="/blog/advertise">Advertise here</a></div><a class="hx hx-banner hx-hasvid" href="https://play.google.com/store/apps/details?id=com.rapidplus.browser&amp;referrer=utm_source%3Drapidplusbrowser.online%26utm_medium%3Dblog-ad%26utm_campaign%3Darticle-end" target="_blank" rel="noopener" data-ad="rapidplus-article-end" style="--b1:#140d0b;--b2:#6a1d17;--ac:#ff8a3c;--ink:#1f0c06">
+  <span class="hx-fx" aria-hidden="true"><i class="hx-b1"></i><i class="hx-b2"></i><i class="hx-beam"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i></span>
+  <span class="hx-txt">
+    <span class="hx-brand"><img src="/assets/logo.png" width="40" height="40" alt=""><b>Rapid+ Browser</b></span>
+    <strong>One browser, many logins.</strong>
+    <span class="hx-p">Keep work, personal and shopping accounts apart with separate profiles. Add your own proxy, block ads and turn on built-in extensions. Free.</span>
+    <span class="hx-chips"><i>Separate profiles</i><i>Your own proxy</i><i>Built-in extensions</i></span>
+    <span class="hx-cta"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M5 3.5v17l14-8.5L5 3.5z"/></svg>Get it on Google Play</span>
+  </span>
+  <span class="hx-art" aria-hidden="true"><span class="hx-glow"></span><span class="hx-ph hx-ph1"><video muted loop playsinline preload="none" poster="/assets/ads/rapidplus-poster.webp" data-src="/assets/ads/rapidplus-promo.mp4" width="432" height="936"></video></span><span class="hx-ph hx-ph2"><img src="/assets/ads/rapidplus-home.webp" width="360" height="780" alt="" loading="lazy"></span><span class="hx-ring"></span></span>
+</a></aside><!--/adx-->
+<h2 id="faq">Frequently asked questions</h2>
+<details><summary>Was my Govee account hacked?</summary><p>Govee says it found no evidence that the vulnerabilities were exploited or that customer data was accessed without authorization. The researcher's figures describe what could have been reached. Checking your device sharing list is the quickest way to spot anything unusual.</p></details>
+<details><summary>Do I need to do anything for the fix to work?</summary><p>The main fix was made on Govee's servers on November 5, according to VulnCheck, so forged tokens stopped working without any action from users. Updating the app and firmware is still recommended because Govee says it added further safeguards.</p></details>
+<details><summary>Which Govee products were affected?</summary><p>The researcher says 629 product types were reachable, including lights, smart plugs, heaters, kettles, ice makers and water timers, according to Techaeris. The flaw was in the account system, not in one product.</p></details>
+<details><summary>Is it safe to keep using Govee lights?</summary><p>Govee says the critical issues are resolved. Lights are low risk compared with appliances that heat or run water. For those, the reports suggest not leaving them online and unattended and thinking about whether they need cloud control at all.</p></details>
+<details><summary>Should I get a refund or replacement?</summary><p>None of the reports we read mention any refund, recall or replacement program from Govee, so we cannot say one exists. Check Govee's official site or support channels for any update.</p></details>
+
+<h2 id="sources">Sources</h2>
+<ol class="sources">
+<li><a href="https://www.androidauthority.com/govee-smart-home-security-vulnerabilities-3747777/" target="_blank" rel="noopener">Android Authority: Critical Govee vulnerabilities left roughly 37.6 million devices open to remote hijacking (December 17, 2026)</a></li>
+<li><a href="https://www.malwarebytes.com/blog/bugs/2026/12/a-not-so-secret-key-exposed-every-govee-smart-device-on-the-planet" target="_blank" rel="noopener">Malwarebytes: A not-so-secret key exposed every Govee smart device on the planet (December 18, 2026)</a></li>
+<li><a href="https://www.digitaltrends.com/home/govees-security-flaw-exposed-location-of-thousands-of-homes-and-is-yet-to-be-patched/" target="_blank" rel="noopener">Digital Trends: A Govee security bug exposed 399,000 home coordinates, and the company's fix isn't finished yet (December 17, 2026)</a></li>
+<li><a href="https://techaeris.com/2026/12/18/govee-security-flaw/" target="_blank" rel="noopener">Techaeris: Govee Security Flaw Gave One Researcher Control of 37.6 Million Devices (December 18, 2026)</a></li>
+<li><a href="https://www.vulncheck.com/advisories/govee-home-android-app-through-7.6.21-hard-coded-jwt-secret-account-takeover" target="_blank" rel="noopener">VulnCheck: Govee Home Android app through 7.6.21 hard-coded JWT secret account takeover, CVE-2026-127225 (December 17, 2026)</a></li>
+</ol>
+<div class="post-end"><img src="/assets/logo.png" alt=""><p><b>Written by the Rapid+ Team</b>. We build Rapid+ Browser for Android and Windows. Spotted a mistake or have a question? Email us at <a href="mailto:admin@rapidplusbrowser.online">admin@rapidplusbrowser.online</a>.</p></div>
+
+  </div>
+</div>
+</article>
+<section class="alt"><div class="wrap">
+  <h2 class="title">Keep reading</h2>
+  <div class="postgrid"><a class="postcard" href="/blog/venmo-zelle-cash-app-holiday-payment-safety"><div class="thumb"><img src="/assets/blog/venmo-zelle-cash-app-holiday-payment-safety.jpg" width="1200" height="630" alt="Venmo, Zelle and Cash App logos, the words Like sending cash and a payment card to a stranger with a red NO UNDO label." loading="lazy"></div><div class="txt"><span class="chip">How-To</span><h3>Venmo, Zelle and Cash App: How to Pay Safely This Holiday and What Is Covered</h3><p>Payment apps move money instantly and refunds are hard to get. What Venmo, Zelle and Cash App actually cover, the settings to use, and what to do if you paid a scammer.</p><div class="postmeta"><span>19 Dec 2026</span><span class="dot">·</span><span>8 min read</span></div></div></a><a class="postcard" href="/blog/windows-11-december-update-0x800f081f-reinstall-fix"><div class="thumb"><img src="/assets/blog/windows-11-december-update-0x800f081f-reinstall-fix.jpg" width="1200" height="630" alt="Windows logo, the words Stuck at 99% and a Windows Update card with a red progress bar at 99% and Error 0x800f081f." loading="lazy"></div><div class="txt"><span class="chip">Tech News</span><h3>Windows 11 December Update Stuck at 99%: Microsoft's Fix for Error 0x800f081f</h3><p>Some PCs that took October's preview update can't install December's security fixes. Microsoft says many will repair themselves, and the rest can use Reinstall now without losing files.</p><div class="postmeta"><span>19 Dec 2026</span><span class="dot">·</span><span>8 min read</span></div></div></a><a class="postcard" href="/blog/android-phone-security-updates-how-to-check"><div class="thumb"><img src="/assets/blog/android-phone-security-updates-how-to-check.jpg" width="1200" height="630" alt="Android logo, the words Check your patch date and a settings card showing Security update ended and Play system update still on." loading="lazy"></div><div class="txt"><span class="chip">Phones &amp;amp; Gadgets</span><h3>Is Your Android Phone Still Getting Security Updates? How to Check</h3><p>Samsung just dropped the Galaxy A04, A04e and M04 from its update list. Here is how to find your patch date, Pixel support dates, and what to do if your phone is out of support.</p><div class="postmeta"><span>18 Dec 2026</span><span class="dot">·</span><span>8 min read</span></div></div></a></div>
+</div></section>
+</main>
+<footer class="bfoot"><div class="wrap">
+  <div class="bfoot-top">
+    <div><a class="bbrand" href="/blog/"><img src="/assets/logo.png" alt=""><span>Rapid<b>+</b> Blog</span></a><p>Researched guides on privacy, browsers and the web, from the team behind Rapid+ Browser.</p></div>
+    <div class="bfoot-links"><a href="/blog/">All articles</a><a href="/blog/about">About</a><a href="/blog/contact">Contact</a><a href="/blog/advertise">Advertise</a><a href="/blog/rss">RSS feed</a><a href="/">Rapid+ Browser</a><a href="/download-android">Download for Android</a><a href="/download-windows">Download for Windows</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/privacy#analytics" data-privacy-choice>Privacy choices</a><a href="https://www.facebook.com/rapidplusbrowser" target="_blank" rel="noopener">Facebook</a><a href="mailto:admin@rapidplusbrowser.online">admin@rapidplusbrowser.online</a></div>
+  </div>
+  <div class="copy">© 2026 HM Dev Studio · Rapid+ Blog</div>
+</div></footer>
+<div class="dlbar"><img src="/assets/logo.png" alt=""><div><b>Rapid+ Browser</b>Free, always</div><a class="btn primary" href="/download">Get app</a></div>
+<script>
+if(/\.html$/.test(location.pathname)){var cp=location.pathname.replace(/index\.html$/,'').replace(/\.html$/,'')||'/';history.replaceState(null,'',cp+location.search+location.hash)}
+</script>
+<script src="/firebase-config.js?v=13587a92"></script>
+<script type="module" src="/analytics.js?v=8c282a68"></script>
+<script type="module" src="/blog.js?v=0d83bd12"></script>
+<script type="module" src="/push.js?v=37ae4576"></script>
+</body></html>
