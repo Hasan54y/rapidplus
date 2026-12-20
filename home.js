@@ -12,17 +12,16 @@
   const arc = (r, from, len, c) => `<g><circle cx="200" cy="200" r="${r}" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" pathLength="360" stroke-dasharray="${len} ${360 - len}" stroke-dashoffset="${-from}"/><circle cx="200" cy="200" r="${r}" fill="none" stroke="rgba(255,255,255,.07)"/></g>`;
   $$('.hx .ring').forEach(svg => { svg.innerHTML = arc(138, 0, 110, '#f0384a') + arc(164, 130, 90, '#2f6bff') + arc(192, 250, 75, '#ffb612'); });
 
-  const blades = [0, 1, 2].map(i => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 512 512'); s.setAttribute('class', 'blade'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = blade(i, 'hx-piece' + i); $('#blades').appendChild(s); return s; });
+  const blades = !$('#blades') ? [] : [0, 1, 2].map(i => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 512 512'); s.setAttribute('class', 'blade'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = blade(i, 'hx-piece' + i); $('#blades').appendChild(s); return s; });
   // where each blade's middle sits inside the whole mark, as a fraction of its size
   const MID = blades.map((s, i) => { const b = $('path', s).getBBox(), a = i * Math.PI * 2 / 3, x = b.x + b.width / 2 - 256, y = b.y + b.height / 2 - 256; return [(x * Math.cos(a) - y * Math.sin(a)) * 1.29 / 512, (x * Math.sin(a) + y * Math.cos(a)) * 1.29 / 512]; });
   const cols = $$('.hx .col');
 
   function hero(p) {
     const w = $('#hx-hero .pin').clientWidth, h = $('#hx-hero .pin').clientHeight, narrow = innerWidth <= 900;
-    const inner = 'inner' in $('#hx-hero').dataset;
     const split = smooth(span(p, .1, .32)), join = smooth(span(p, .68, .86)), apart = split * (1 - join);
-    const size = inner ? (narrow ? Math.min(w * .46, h * .2) : Math.min(w * .2, h * .27)) : narrow ? Math.min(w * .66, h * .3) : Math.min(w * .26, h * .4);
-    const cx = w / 2, cy = lerp(h * (inner ? (narrow ? .24 : .26) : narrow ? .31 : .34), h * .38, join);
+    const size = narrow ? Math.min(w * .66, h * .3) : Math.min(w * .26, h * .4);
+    const cx = w / 2, cy = lerp(h * (narrow ? .31 : .34), h * .38, join);
     blades.forEach((b, i) => {
       const small = narrow ? Math.min(w * .42, h * .18) : Math.min(w * .2, h * .3);
       const tx = narrow ? w * .15 : w * [.19, .5, .81][i], ty = narrow ? 92 + (h - 100) / 3 * (i + .5) : h * .27;
@@ -95,12 +94,13 @@
     }
   };
 
+  Object.assign(ART, window.HXART);
   // one clock drives everything that is on screen
-  const eased = new Map(), tall = $$('.hx .tall, .hx .short'), top = $('.hx'), end = $('#end');
+  const eased = new Map(), tall = $$('.hx .tall'), top = $('.hx'), end = $('#end');
   function frame(t) {
     for (const sec of tall) {
       const r = sec.getBoundingClientRect(); if (r.bottom < -100 || r.top > innerHeight + 100) continue;
-      const goal = sec.classList.contains('short') ? 0 : clamp(-r.top / Math.max(1, r.height - innerHeight)), was = eased.has(sec) ? eased.get(sec) : goal, p = was + (goal - was) * .12;
+      const goal = clamp(-r.top / Math.max(1, r.height - innerHeight)), was = eased.has(sec) ? eased.get(sec) : goal, p = was + (goal - was) * .12;
       eased.set(sec, p);
       if (sec.id === 'hx-hero') hero(p);
       else { ART[sec.dataset.art](sec, p, t); $('.meter b', sec).style.transform = `scaleX(${p})`; }

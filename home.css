@@ -47,7 +47,7 @@ body.hx-home header.nav{position:fixed;left:0;right:0;top:0}
 .hx .num{font-size:13px;font-weight:600;letter-spacing:.3em;color:var(--acc2)}
 .hx .chapter h2{font-size:clamp(34px,min(5.4vw,10vh),80px);margin:20px 0 22px}
 .hx .chapter h2 em{font-style:normal;color:var(--acc2)}
-.hx .hx-lead{font-size:clamp(15px,1.5vw,19px);line-height:1.65;color:var(--mute);max-width:430px}
+.hx .hx-lead{text-wrap:pretty;font-size:clamp(15px,1.5vw,19px);line-height:1.65;color:var(--mute);max-width:430px}
 .hx .meter{margin-top:30px;height:2px;width:240px;background:var(--hair);position:relative}.hx .meter b{position:absolute;inset:0;background:var(--acc);box-shadow:0 0 14px var(--acc);transform-origin:left;transform:scaleX(0)}
 .hx .state{margin-top:14px;font-size:14px;font-weight:600;min-height:20px;color:var(--mute)}.hx .state.good{color:var(--acc2)}
 .hx .art{position:relative;height:min(560px,68svh);display:grid;place-items:center}

@@ -20,8 +20,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="/home.css?v=49c39867">
-<link rel="stylesheet" href="/page.css?v=70302497">
+<link rel="stylesheet" href="/home.css?v=50412e64">
+<link rel="stylesheet" href="/page.css?v=42deb244"><link rel="stylesheet" href="/scenes.css?v=caab626a">
 </head>
 <body class="hx-home ph">
 <header class="nav" id="nav"><div class="wrap">
@@ -31,21 +31,13 @@
 </div></header>
 <main>
 <div class="hx">
-<section class="tall" id="hx-hero" data-inner><div class="pin">
-  <div class="pool" style="--c:var(--yellow)"></div><div class="pool" style="--c:var(--blue)"></div><div class="pool" style="--c:var(--red)"></div>
-  <svg id="rings" class="ring" viewBox="0 0 400 400" aria-hidden="true"></svg>
-  <div id="blades"></div>
-  <div class="hx-c" id="hx-h1"><span class="hx-eyebrow">User-agent switcher</span><h1 class="display long">User agent switcher for your Android browser</h1><p class="ph-sub">Choose how websites see your browser: Chrome, Firefox or Safari on a computer, or an iPhone. Change it in two taps, and remember it per profile.</p><div class="hx-cta"><a class="hx-btn" href="/download">Download free</a><a class="hx-btn ghost" href="#" data-go>See how</a></div></div>
-<div class="col" style="--c:#ff6a5c"><u></u><h3>Computer</h3><p>Ask for the desktop web.</p><ul><li>Chrome on a PC</li><li>Firefox on a PC</li><li>Safari on a Mac</li></ul></div>
-<div class="col" style="--c:#5a9bff"><u></u><h3>iPhone</h3><p>Look like an iPhone.</p><ul><li>iPhone 6</li><li>iPhone 13</li><li>iPhone 17</li></ul></div>
-<div class="col" style="--c:#ffc22e"><u></u><h3>Yours</h3><p>Or stay as you are.</p><ul><li>Default</li><li>Custom string</li><li>Remembered per profile</li></ul></div>
-  <div class="hx-c" id="hx-h3"><h2 class="display">Appear the way<br>you need to.</h2><p>Change it in two taps and change it back any time.</p></div>
-  <div class="cue"></div>
-</div></section>
-
-<section class="tall chapter" id="private" data-art="pass"><div class="pin"><div class="hx-wrap">
-  <div><span class="num">PRIVATE</span><h2 class="display">They ask.<br><em>You decide.</em></h2><p class="hx-lead">Choose what websites learn about you: your address, your time zone, the device you appear to use.</p><div class="meter"><b></b></div><div class="state"></div><a class="hx-link" href="/proxy-browser">How the proxy browser works</a></div>
-  <div class="art" aria-hidden="true"><div class="hx-card pass"></div></div>
+<section class="open" id="hx-open">
+  <div class="scene" data-scene="morph" aria-hidden="true"></div>
+  <div class="open-text"><span class="hx-eyebrow">User-agent switcher</span><h1 class="display long">User agent switcher for your Android browser</h1><p class="ph-sub">Choose how websites see your browser: Chrome, Firefox or Safari on a computer, or an iPhone. Change it in two taps, and remember it per profile.</p><div class="hx-cta"><a class="hx-btn" href="/download">Download free</a><a class="hx-btn ghost" href="#how" data-go>See how</a></div></div>
+</section>
+<section id="how" class="tall chapter yellow" data-art="agents"><div class="pin"><div class="hx-wrap">
+  <div><span class="num">TWO TAPS</span><h2 class="display">Pick one.<br><em>Reload.</em></h2><p class="hx-lead">Choose a browser or device from the list. Rapid+ remembers it for that profile.</p><div class="meter"><b></b></div><div class="state"></div></div>
+  <div class="art" aria-hidden="true"><div class="agents"></div></div>
 </div></div></section>
 </div>
 
@@ -103,5 +95,5 @@ if(/.html$/.test(location.pathname)){var cp=location.pathname.replace(/index.htm
 </script>
 <script src="firebase-config.js"></script>
 <script type="module" src="analytics.js"></script>
-<script src="/home.js?v=1ee1e642" defer></script>
+<script src="/scenes.js?v=a67cb3bd" defer></script><script src="/home.js?v=c7450e2f" defer></script>
 </body></html>

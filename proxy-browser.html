@@ -20,8 +20,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="/home.css?v=49c39867">
-<link rel="stylesheet" href="/page.css?v=70302497">
+<link rel="stylesheet" href="/home.css?v=50412e64">
+<link rel="stylesheet" href="/page.css?v=42deb244"><link rel="stylesheet" href="/scenes.css?v=caab626a">
 </head>
 <body class="hx-home ph">
 <header class="nav" id="nav"><div class="wrap">
@@ -31,21 +31,13 @@
 </div></header>
 <main>
 <div class="hx">
-<section class="tall" id="hx-hero" data-inner><div class="pin">
-  <div class="pool" style="--c:var(--yellow)"></div><div class="pool" style="--c:var(--blue)"></div><div class="pool" style="--c:var(--red)"></div>
-  <svg id="rings" class="ring" viewBox="0 0 400 400" aria-hidden="true"></svg>
-  <div id="blades"></div>
-  <div class="hx-c" id="hx-h1"><span class="hx-eyebrow">Proxy &amp; VPN mode</span><h1 class="display long">Android browser with a built-in SOCKS5 and HTTP proxy</h1><p class="ph-sub">Add your own proxy once, then switch it on from the menu whenever you need it. No extra app, no system VPN, no root.</p><div class="hx-cta"><a class="hx-btn" href="/download">Download free</a><a class="hx-btn ghost" href="#" data-go>See how</a></div></div>
-<div class="col" style="--c:#ff6a5c"><u></u><h3>Add it</h3><p>Your own proxy, entered once.</p><ul><li>SOCKS5 and HTTP</li><li>Several saved proxies</li><li>Stored on your device</li><li>No extra app</li></ul></div>
-<div class="col" style="--c:#5a9bff"><u></u><h3>Switch it</h3><p>On when you need it.</p><ul><li>One-tap VPN mode</li><li>Off just as fast</li><li>No system VPN</li><li>No root</li></ul></div>
-<div class="col" style="--c:#ffc22e"><u></u><h3>Split it</h3><p>One for each profile.</p><ul><li>A proxy per profile</li><li>One for work</li><li>Another for shopping</li><li>None for personal</li></ul></div>
-  <div class="hx-c" id="hx-h3"><h2 class="display">Your proxy.<br>Your route.</h2><p>Rapid+ does not sell proxies. You add your own.</p></div>
-  <div class="cue"></div>
-</div></section>
-
-<section class="tall chapter" id="private" data-art="pass"><div class="pin"><div class="hx-wrap">
-  <div><span class="num">PRIVATE</span><h2 class="display">They ask.<br><em>You decide.</em></h2><p class="hx-lead">Choose what websites learn about you: your address, your time zone, the device you appear to use.</p><div class="meter"><b></b></div><div class="state"></div></div>
-  <div class="art" aria-hidden="true"><div class="hx-card pass"></div></div>
+<section class="open" id="hx-open">
+  <div class="scene" data-scene="route" aria-hidden="true"></div>
+  <div class="open-text"><span class="hx-eyebrow">Proxy &amp; VPN mode</span><h1 class="display long">Android browser with a built-in SOCKS5 and HTTP proxy</h1><p class="ph-sub">Add your own proxy once, then switch it on from the menu whenever you need it. No extra app, no system VPN, no root.</p><div class="hx-cta"><a class="hx-btn" href="/download">Download free</a><a class="hx-btn ghost" href="#how" data-go>See how</a></div></div>
+</section>
+<section id="how" class="tall chapter" data-art="setup"><div class="pin"><div class="hx-wrap">
+  <div><span class="num">SET IT UP</span><h2 class="display">Type it in.<br><em>Turn it on.</em></h2><p class="hx-lead">Choose SOCKS5 or HTTP, enter your proxy&#39;s host and port, save, then enable VPN mode.</p><p class="hx-example">Example names and addresses.</p><div class="meter"><b></b></div><div class="state"></div></div>
+  <div class="art" aria-hidden="true"><div class="hx-card setup"></div></div>
 </div></div></section>
 </div>
 
@@ -88,5 +80,5 @@ if(/.html$/.test(location.pathname)){var cp=location.pathname.replace(/index.htm
 </script>
 <script src="firebase-config.js"></script>
 <script type="module" src="analytics.js"></script>
-<script src="/home.js?v=1ee1e642" defer></script>
+<script src="/scenes.js?v=a67cb3bd" defer></script><script src="/home.js?v=c7450e2f" defer></script>
 </body></html>

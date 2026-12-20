@@ -1,14 +1,12 @@
 /* Inner pages: they open the way the home page does, then carry the same weight down the page. */
-.ph .hx #hx-hero{height:360vh}
-.ph .hx #hx-hero.short{height:auto}
-.ph .hx #hx-hero.short .pin{position:relative;top:auto;height:max(620px,86vh);height:max(620px,86svh)}
-.ph .hx #hx-h1{top:44%}
-.ph .hx #hx-h1 .hx-eyebrow{animation:hx-rise 1s .55s both;margin-bottom:14px}
-.ph .hx #hx-h1 h1{font-size:min(6.6vw,10.5vh);max-width:1100px;margin:0 auto}
-.ph .hx #hx-h1 h1.long{font-size:min(4.8vw,8.6vh)}
-.ph .hx #hx-h1 .ph-sub{margin:16px auto 0;max-width:640px;color:var(--mute);font-size:clamp(15px,1.5vw,18px);font-weight:400;line-height:1.55}
-.ph .hx #hx-h1 .hx-cta{margin-top:24px}
-.ph .hx #end{padding-top:90px}
+.ph .hx .open{min-height:max(640px,92vh);min-height:max(640px,92svh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:96px 22px 40px;text-align:center;overflow:hidden}
+.ph .hx .open-text{position:relative;animation:hx-rise 1s .25s both}
+.ph .hx .open-text .hx-eyebrow{display:block;margin-bottom:10px}
+.ph .hx .open-text h1{font-size:min(5vw,7.6vh);max-width:1100px;margin:0 auto}
+.ph .hx .open-text h1.long{font-size:min(4vw,6.6vh)}
+.ph .hx .open-text .ph-sub{margin:14px auto 0;max-width:640px;color:var(--mute);font-size:clamp(15px,1.4vw,17px);font-weight:400;line-height:1.55}
+.ph .hx .open-text .hx-cta{margin-top:20px}
+.ph .hx .hx-lead{text-wrap:pretty}
 
 /* everything under the opening */
 .ph main > section{padding:76px 0}
@@ -26,13 +24,12 @@
 .ph .doc,.ph .legal{margin-top:10px}
 
 @media (max-width:900px){
-  .ph .hx #hx-h1{top:39%}
-  .ph .hx #hx-h1 h1{font-size:10.4vw}
-  .ph .hx #hx-h1 h1.long{font-size:8.2vw}
-  .ph .hx #hx-h1 .ph-sub{font-size:14px;margin-top:12px}
-  .ph .hx #hx-h1 .hx-cta{margin-top:18px}
-  .ph .hx #hx-h1 .hx-btn{height:48px;padding:0 22px}
-  .ph .hx #hx-hero.short .pin{height:max(580px,78svh)}
+  .ph .hx .open{min-height:max(620px,86svh);gap:14px;padding:86px 20px 30px}
+  .ph .hx .open-text h1{font-size:8.8vw}
+  .ph .hx .open-text h1.long{font-size:7.4vw}
+  .ph .hx .open-text .ph-sub{font-size:14px;margin-top:10px}
+  .ph .hx .open-text .hx-cta{margin-top:16px}
+  .ph .hx .open-text .hx-btn{height:48px;padding:0 22px}
   .ph main > section{padding:52px 0}
 }
-@media (max-width:900px) and (max-height:700px){.ph .hx #hx-h1 .ph-sub{display:none}}
+@media (max-width:900px) and (max-height:700px){.ph .hx .open-text .ph-sub{display:none}}

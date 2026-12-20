@@ -20,8 +20,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="/home.css?v=49c39867">
-<link rel="stylesheet" href="/page.css?v=70302497">
+<link rel="stylesheet" href="/home.css?v=50412e64">
+<link rel="stylesheet" href="/page.css?v=42deb244"><link rel="stylesheet" href="/scenes.css?v=caab626a">
 </head>
 <body class="hx-home ph">
 <header class="nav" id="nav"><div class="wrap">
@@ -31,21 +31,13 @@
 </div></header>
 <main>
 <div class="hx">
-<section class="tall" id="hx-hero" data-inner><div class="pin">
-  <div class="pool" style="--c:var(--yellow)"></div><div class="pool" style="--c:var(--blue)"></div><div class="pool" style="--c:var(--red)"></div>
-  <svg id="rings" class="ring" viewBox="0 0 400 400" aria-hidden="true"></svg>
-  <div id="blades"></div>
-  <div class="hx-c" id="hx-h1"><span class="hx-eyebrow">Multiple profiles</span><h1 class="display long">Multiple browser profiles on Android</h1><p class="ph-sub">Keep work, personal and shopping completely separate. Each profile has its own tabs, logins, history, bookmarks and settings, and you can switch between them in one tap.</p><div class="hx-cta"><a class="hx-btn" href="/download">Download free</a><a class="hx-btn ghost" href="#" data-go>See how</a></div></div>
-<div class="col" style="--c:#5a9bff"><u></u><h3>Work</h3><p>Stays at work.</p><ul><li>Its own logins</li><li>Its own history</li><li>Its own bookmarks</li><li>Its own settings</li></ul></div>
-<div class="col" style="--c:#ff6a5c"><u></u><h3>Personal</h3><p>Stays yours.</p><ul><li>Its own passwords</li><li>Colour or photo avatar</li><li>Lock the profile</li><li>Delete it cleanly</li></ul></div>
-<div class="col" style="--c:#ffc22e"><u></u><h3>Shopping</h3><p>Stays apart.</p><ul><li>Its own cookies</li><li>Its own proxy</li><li>Its own user agent</li><li>Switch in one tap</li></ul></div>
-  <div class="hx-c" id="hx-h3"><h2 class="display">One app.<br>Every side of you.</h2><p>Keep each part of your life in its own profile.</p></div>
-  <div class="cue"></div>
-</div></section>
-
-<section class="tall chapter blue" data-art="fan"><div class="pin"><div class="hx-wrap">
-  <div><span class="num">SEPARATE</span><h2 class="display">Three lives.<br><em>Zero mix-ups.</em></h2><p class="hx-lead">Work, personal and shopping each get their own logins, history, cookies and settings. One tap between them.</p><div class="meter"><b></b></div><div class="state"></div></div>
-  <div class="art" aria-hidden="true"><div class="fan"></div></div>
+<section class="open" id="hx-open">
+  <div class="scene" data-scene="branch" aria-hidden="true"></div>
+  <div class="open-text"><span class="hx-eyebrow">Multiple profiles</span><h1 class="display long">Multiple browser profiles on Android</h1><p class="ph-sub">Keep work, personal and shopping completely separate. Each profile has its own tabs, logins, history, bookmarks and settings, and you can switch between them in one tap.</p><div class="hx-cta"><a class="hx-btn" href="/download">Download free</a><a class="hx-btn ghost" href="#how" data-go>See how</a></div></div>
+</section>
+<section id="how" class="tall chapter blue" data-art="switcher"><div class="pin"><div class="hx-wrap">
+  <div><span class="num">ONE TAP</span><h2 class="display">Switch.<br><em>Don&#39;t sign out.</em></h2><p class="hx-lead">Every profile keeps its own tabs, logins, history, bookmarks and settings.</p><p class="hx-example">Example names and addresses.</p><div class="meter"><b></b></div><div class="state"></div></div>
+  <div class="art" aria-hidden="true"><div class="hx-card switcher"></div></div>
 </div></div></section>
 </div>
 
@@ -98,5 +90,5 @@ if(/.html$/.test(location.pathname)){var cp=location.pathname.replace(/index.htm
 </script>
 <script src="firebase-config.js"></script>
 <script type="module" src="analytics.js"></script>
-<script src="/home.js?v=1ee1e642" defer></script>
+<script src="/scenes.js?v=a67cb3bd" defer></script><script src="/home.js?v=c7450e2f" defer></script>
 </body></html>

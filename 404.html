@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="/home.css?v=49c39867">
-<link rel="stylesheet" href="/page.css?v=70302497">
+<link rel="stylesheet" href="/home.css?v=50412e64">
+<link rel="stylesheet" href="/page.css?v=42deb244"><link rel="stylesheet" href="/scenes.css?v=caab626a">
 </head>
 <body class="hx-home ph no-dlbar">
 <header class="nav" id="nav"><div class="wrap">
@@ -32,13 +32,10 @@
 </div></header>
 <main>
 <div class="hx">
-<section class="short" id="hx-hero" data-inner><div class="pin">
-  <div class="pool" style="--c:var(--yellow)"></div><div class="pool" style="--c:var(--blue)"></div><div class="pool" style="--c:var(--red)"></div>
-  <svg id="rings" class="ring" viewBox="0 0 400 400" aria-hidden="true"></svg>
-  <div id="blades"></div>
-  <div class="hx-c" id="hx-h1"><span class="hx-eyebrow">404</span><h1 class="display">Page not found</h1><p class="ph-sub">The page you’re looking for doesn’t exist or has moved.</p><div class="hx-cta"><a class="hx-btn" href="/">Back to home</a></div></div>
-
-</div></section>
+<section class="open" id="hx-open">
+  <div class="scene" data-scene="search" aria-hidden="true"></div>
+  <div class="open-text"><span class="hx-eyebrow">404</span><h1 class="display">Page not found</h1><p class="ph-sub">The page you’re looking for doesn’t exist or has moved.</p><div class="hx-cta"><a class="hx-btn" href="/">Back to home</a></div></div>
+</section>
 </div>
 </main>
 <footer><div class="wrap">
@@ -63,5 +60,5 @@ if(/.html$/.test(location.pathname)){var cp=location.pathname.replace(/index.htm
 </script>
 <script src="firebase-config.js"></script>
 <script type="module" src="analytics.js"></script>
-<script src="/home.js?v=1ee1e642" defer></script>
+<script src="/scenes.js?v=a67cb3bd" defer></script><script src="/home.js?v=c7450e2f" defer></script>
 </body></html>
