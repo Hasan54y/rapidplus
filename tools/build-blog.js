@@ -71,12 +71,12 @@ ${PUSH_ON ? `<button type="button" class="bicon bnotify" id="bnotify" aria-label
     <form class="bm-search" action="/blog/search" method="get" role="search">${I_SEARCH}<input type="search" name="q" placeholder="Search articles" aria-label="Search articles" autocomplete="off"></form>
     <p class="bmenu-h">Topics</p>
     <ul class="bm-list">
-      <li><a href="/blog/"><span class="bm-dot" style="--cc:var(--text)"></span>All articles<i>${posts.length}</i></a></li>
-      ${usedCats.map(([l, s]) => `<li><a href="/blog/category/${s}"${current === s ? ' aria-current="page"' : ''}><span class="bm-dot" style="--cc:${CAT_COLOR[s] || '#ff7a45'}"></span>${l}<i>${count(s)}</i></a></li>`).join('')}
+      <li><a href="/blog/" style="--cc:#fff"><span class="bm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></span>All articles<i>${posts.length}</i></a></li>
+      ${usedCats.map(([l, s]) => `<li><a href="/blog/category/${s}"${current === s ? ' aria-current="page"' : ''} style="--cc:${CAT_COLOR[s] || '#ff7a45'}"><span class="bm-ico"><svg viewBox="0 0 24 24" aria-hidden="true">${CAT_ICON[s] || ''}</svg></span>${l}<i>${count(s)}</i></a></li>`).join('')}
     </ul>
     <p class="bmenu-h">Rapid+ Blog</p>
     <div class="bm-links"><a href="/blog/about">About</a><a href="/blog/contact">Contact</a><a href="/blog/advertise">Advertise</a><a href="/blog/rss">RSS feed</a></div>
-    <a class="bm-dl" href="/download"><img src="/assets/logo.png" width="26" height="26" alt="">Download Rapid+ Browser</a>
+    <div class="bm-gets"><a class="m-get and" href="/download-android"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2 18.5C2.3 13.2 6.7 9 12 9s9.7 4.2 10 9.5zM7.5 13.3a1.2 1.2 0 1 0 0 2.4a1.2 1.2 0 1 0 0-2.4zm9 0a1.2 1.2 0 1 0 0 2.4a1.2 1.2 0 1 0 0-2.4z"/><path d="M6.4 6l2.4 4.2M17.6 6l-2.4 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg><span><small>Get it for</small>Android</span></a><a class="m-get win" href="/download-windows"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8.4v8.4H3zM12.6 3H21v8.4h-8.4zM3 12.6h8.4V21H3zM12.6 12.6H21V21h-8.4z"/></svg><span><small>Get it for</small>Windows</span></a></div>
     <div class="bm-foot"><a href="https://www.facebook.com/rapidplusbrowser" target="_blank" rel="noopener">Facebook</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
   </div>
 </nav></header>`;
@@ -148,11 +148,11 @@ const list = items => `<div class="plist" id="list">${items.map((p, i) => item(p
 const side = current => `<aside class="side" aria-label="Sidebar">
   <div class="side-ad">${adUnit('sidebar', current ? usedCats.findIndex(c => c[1] === current) + 1 : 0, 'side')}</div>
   <form class="side-search" action="/blog/search" method="get" role="search"><input type="search" name="q" placeholder="Search articles…" aria-label="Search articles" autocomplete="off"><button type="submit" aria-label="Search">${I_SEARCH}</button></form>
-  <section class="side-card"><h3>Categories</h3><ul class="side-cats">${usedCats.map(([l, s]) => `<li><a href="/blog/category/${s}"${current === s ? ' class="on"' : ''}>${l}<i>${count(s)}</i></a></li>`).join('')}</ul></section>
+  <section class="side-card"><h3>Categories</h3><ul class="side-cats">${usedCats.map(([l, s]) => `<li><a href="/blog/category/${s}"${current === s ? ' class="on"' : ''} style="--cc:${CAT_COLOR[s] || '#ff7a45'}">${l}<i>${count(s)}</i></a></li>`).join('')}</ul></section>
   <section class="side-card" id="popular"><h3>Popular articles</h3><ol class="side-pop">${posts.slice(0, 5).map(p => `<li data-slug="${p.slug}"><a href="/blog/${p.slug}">${esc(p.title)}</a><span class="sv"></span></li>`).join('')}</ol></section>
   <div data-subscribe="sidebar"></div>
 </aside>`;
-const chipsNav = current => `<nav class="cats cats-m" aria-label="Categories"><a href="/blog/"${current ? '' : ' class="on"'}>All<i>${posts.length}</i></a>${usedCats.map(([l, s]) => `<a href="/blog/category/${s}"${current === s ? ' class="on"' : ''}>${l}<i>${count(s)}</i></a>`).join('')}</nav>`;
+const chipsNav = current => `<nav class="cats cats-m" aria-label="Categories"><a href="/blog/"${current ? '' : ' class="on"'}>All<i>${posts.length}</i></a>${usedCats.map(([l, s]) => `<a href="/blog/category/${s}"${current === s ? ' class="on"' : ''} style="--cc:${CAT_COLOR[s] || '#ff7a45'}">${l}<i>${count(s)}</i></a>`).join('')}</nav>`;
 const crumbLd = (...items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + url })) });
 const publisher = { '@type': 'Organization', name: 'HM Dev Studio', url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/assets/logo.png' } };
 
@@ -245,7 +245,7 @@ function homeSections() {
     if (lay === 'rail' && ps.length < 5) lay = 'grid';
     if (lay === 'numbered' && ps.length < 4) lay = 'grid';
     return `<section class="hsec" style="--cc:${CAT_COLOR[s] || '#ff7a45'}" aria-labelledby="h-${s}"><div class="wrap">
-  <div class="hsec-h"><div><h2 id="h-${s}"><a href="/blog/category/${s}">${esc(name)}</a></h2><p>${esc(blurb)}</p></div><a class="hsec-all" href="/blog/category/${s}">See all ${all.length}${CHEV}</a></div>
+  <div class="hsec-h"><span class="hsec-ico"><svg viewBox="0 0 24 24" aria-hidden="true">${CAT_ICON[s] || ''}</svg></span><div><h2 id="h-${s}"><a href="/blog/category/${s}">${esc(name)}</a></h2><p>${esc(blurb)}</p></div><a class="hsec-all" href="/blog/category/${s}">See all ${all.length}${CHEV}</a></div>
   ${LAYOUTS[lay](ps)}
 </div></section>`;
   }).map((h, i) => i === 2 ? h + '\n' + adSlot('home-mid', 0, 'banner') : h).join('\n');
@@ -255,8 +255,12 @@ write(path.join(dir, 'index.html'), shell({
   desc: 'Rapid Plus Blog from the team behind Rapid+ Browser: researched guides on browser privacy, security news, VPNs, fingerprinting, passkeys and how the web works.',
   canonical: '/blog/', ...ogFor('blog-home', 'Rapid+ Blog'), bodyClass: 'hub',
   ld: [{ '@context': 'https://schema.org', '@type': 'Blog', name: 'Rapid+ Blog', alternateName: ['Rapid Plus Blog', 'RapidPlus Blog'], description: 'Researched guides on browser privacy, security and how the web works, from the team behind Rapid+ Browser.', inLanguage: 'en', url: SITE + '/blog/', publisher, blogPost: posts.map(p => ({ '@type': 'BlogPosting', headline: p.title, url: `${SITE}/blog/${p.slug}` })) }, crumbLd(['Home', '/'], ['Blog', '/blog/'])],
-  body: `<section class="blogtop slim"><div class="wrap">
-  <h1 class="sr-only">Rapid+ Blog: latest articles</h1>
+  body: `<section class="mast"><div class="wrap">
+  <p class="mast-k"><i></i>${posts.filter(p => p.ms > posts[0].ms - 7 * 864e5).length} new this week</p>
+  <h1 class="mast-h">The Rapid+ <span>Blog</span></h1>
+  <p class="mast-s">Scams, breaches, phones and privacy, explained in plain words.</p>
+</div></section>
+<section class="blogtop slim"><div class="wrap">
   ${chipsNav(null)}
 </div></section>
 ${homeHero()}
@@ -279,7 +283,7 @@ for (const [name, s, blurb] of usedCats) {
     title: `${name} Articles | Rapid+ Blog`, desc: `${blurb} ${ps.length} ${ps.length === 1 ? 'article' : 'articles'} from the Rapid+ Blog.`,
     canonical: `/blog/category/${s}`, ...ogFor('blog-cat-' + s, name), current: s,
     ld: [crumbLd(['Home', '/'], ['Blog', '/blog/'], [name, `/blog/category/${s}`])],
-    body: `<section class="blogtop"><div class="wrap">
+    body: `<section class="blogtop cat" style="--cc:${CAT_COLOR[s] || '#ff7a45'}"><div class="wrap">
   <div class="crumbs"><a href="/blog/">Rapid+ Blog</a> / ${esc(name)}</div>
   <h1>${esc(name)}</h1>
   <p>${esc(blurb)} <span class="muted-count">${ps.length} ${ps.length === 1 ? 'article' : 'articles'}.</span></p>
@@ -476,12 +480,13 @@ function homeFresh(h) {
   const DOT = '<span class="live-dot" aria-hidden="true"></span>';
   // release notes: split the version.json notes into sentences, one item each
   const items = notes => String(notes || '').split(/(?<=\.)\s+(?=[A-Z])/).filter(Boolean).slice(0, 5);
-  const rel = (badge, name, ver, notes, href) => `<div class="rel"><div class="rel-h"><span class="rel-badge">${badge}</span><div><b>${name} ${esc(ver)}</b><span>Latest version</span></div><a href="${href}">Get it<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><ul>${items(notes).map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`;
-  const AND_I = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>';
-  const WIN_I = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3.5" width="20" height="13" rx="1.6"/><path d="M8.5 20.5h7M12 16.5v4"/></svg>';
+  const AND_I = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2 18.5C2.3 13.2 6.7 9 12 9s9.7 4.2 10 9.5zM7.5 13.3a1.2 1.2 0 1 0 0 2.4a1.2 1.2 0 1 0 0-2.4zm9 0a1.2 1.2 0 1 0 0 2.4a1.2 1.2 0 1 0 0-2.4z"/><path d="M6.4 6l2.4 4.2M17.6 6l-2.4 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>';
+  const WIN_I = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8.4v8.4H3zM12.6 3H21v8.4h-8.4zM3 12.6h8.4V21H3zM12.6 12.6H21V21h-8.4z"/></svg>';
+  const DOWN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v13M6 12l6 6 6-6"/></svg>';
+  const rel = (kind, icon, name, ver, notes, href) => `<div class="rel ${kind}"><span class="rel-mark">${icon}</span><div class="rel-top"><span class="rel-pi">${icon}</span><div><b>${name}</b><span class="tag">Latest version</span></div></div><div class="rel-ver">${esc(ver)}</div><ul>${items(notes).map(x => `<li>${esc(x)}</li>`).join('')}</ul><a class="getbtn ${kind}" href="${href}"><span class="gi">${icon}</span><span class="gt"><small>Get Rapid+ for</small><b>${name}</b></span><span class="ga">${DOWN}</span></a></div>`;
   const whats = `<!--whatsnew--><section id="whats-new"><div class="wrap">
   <div class="center"><div class="eyebrow">Get Rapid+</div><h2 class="title">One browser, two apps</h2><p class="sub">The latest versions and what changed in them.</p></div>
-  <div class="rels">${rel(AND_I, 'Android', and, v.notes, '/download-android')}${rel(WIN_I, 'Windows', win, (v.desktop || {}).notes, (v.desktop || {}).url || '/download-windows')}</div>
+  <div class="rels">${rel('and', AND_I, 'Android', and, v.notes, '/download-android')}${rel('win', WIN_I, 'Windows', win, (v.desktop || {}).notes, (v.desktop || {}).url || '/download-windows')}</div>
   <div class="center"><a class="more" href="windows-releases">Windows release history <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
 </div></section><!--/whatsnew-->`;
   const card = p => `<a class="hpost" href="/blog/${p.slug}"><span class="hpost-img"><img src="/assets/blog/${p.slug}.jpg" width="1200" height="630" alt="" loading="lazy">${fresh(p) ? '<span class="hpost-new">NEW</span>' : ''}</span><span class="hpost-txt"><span class="hpost-meta"><b>${esc(p.cat)}</b>${esc(p.date)}</span><span class="hpost-t">${esc(p.title)}</span></span></a>`;
