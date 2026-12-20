@@ -253,16 +253,39 @@ function contents() {
   mark();
 }
 
+// On paper only: a masthead with the blog's logo, a watermark of the logo's three parts, and where to find us
+function printExtras() {
+  const url = (document.querySelector('link[rel="canonical"]') || {}).href || location.origin + location.pathname;
+  const logo = document.querySelector(".bbrand .blg");
+  const part = c => el("img", { src: `/assets/part-${c}.svg`, alt: "" });
+  article.prepend(el("div", { class: "pr-head" }, logo ? logo.cloneNode(true) : el("b", { text: "Rapid+ Blog" }),
+    el("div", { class: "pr-site" }, el("b", { text: "rapidplusbrowser.online/blog" }), el("span", { text: "Privacy, security and the web, from the team behind Rapid+ Browser" }))));
+  article.append(el("div", { class: "pr-foot" },
+    el("div", { class: "pr-parts" }, ["yellow", "blue", "red"].map(part)),
+    el("div", {}, el("b", { text: "Read this article online" }), el("p", { class: "pr-url", text: url }),
+      el("p", { text: "Rapid+ Browser is free for Android and Windows: rapidplusbrowser.online" }),
+      el("p", { text: "© 2026 HM Dev Studio · admin@rapidplusbrowser.online" }))));
+  document.body.append(el("div", { class: "pr-mark", "aria-hidden": "true" }, ["yellow", "blue", "red"].map(part)));
+  // answers folded on screen must be open on paper, and pictures further down must be loaded
+  let folded = [];
+  addEventListener("beforeprint", () => {
+    folded = [...article.querySelectorAll(".prose details:not(.toc-m):not([open])")]; folded.forEach(d => { d.open = true; });
+    article.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = "eager"; });
+  });
+  addEventListener("afterprint", () => folded.forEach(d => { d.open = false; }));
+}
+
 // ---- page wiring
 async function initPost() {
   const byline = article.querySelector(".byline");
-  const viewsEl = el("span", { class: "views", hidden: true }), dotEl = el("span", { text: " · ", hidden: true });
+  const viewsEl = el("span", { class: "views", hidden: true }), dotEl = el("span", { class: "views-dot", text: " · ", hidden: true });
   const metaSpan = byline && byline.querySelector("div > span");
   if (metaSpan) metaSpan.append(dotEl, viewsEl);
   const topA = actionBar(true);
   if (byline) byline.after(topA.bar);
 
   contents();
+  printExtras();
 
   const end = article.querySelector(".post-end");
   const botA = actionBar(false);
