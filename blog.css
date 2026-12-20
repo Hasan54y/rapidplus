@@ -1026,3 +1026,22 @@ a.bicon{text-decoration:none}
 /* small phones: the vote and share row wraps instead of pushing the article sideways */
 .eng-actions{min-width:0}
 @media(max-width:400px){.eng-actions .actions{flex-wrap:wrap;justify-content:center;row-gap:8px}.eng-actions .actions .sep{display:none}}
+/* ---------- the logo's three parts: the author as a team of three, and one part beside each section number */
+.crew{display:flex;flex:none}
+.crew>i{display:block;width:38px;height:38px;border-radius:50%;border:3px solid #000;margin-left:-12px;background:#121218 url(/assets/part-yellow.svg) center/56% no-repeat}
+.crew>i:first-child{margin-left:0}
+.crew>i:nth-child(2){background-image:url(/assets/part-blue.svg)}
+.crew>i:nth-child(3){background-image:url(/assets/part-red.svg)}
+.post-end .crew>i{border-color:var(--bg2)}
+.prose>h2:not(#faq,#sources){position:relative;padding-left:56px;--part:url(/assets/part-red.svg);--tone:#ff6a5c}
+.prose>h2:nth-of-type(3n+2):not(#faq,#sources){--part:url(/assets/part-blue.svg);--tone:#5a9bff}
+.prose>h2:nth-of-type(3n+3):not(#faq,#sources){--part:url(/assets/part-yellow.svg);--tone:#ffd84d}
+.prose>h2:not(#faq,#sources)::before{color:var(--tone)}
+.prose>h2:not(#faq,#sources)::after{content:"";position:absolute;left:0;top:0;width:40px;height:40px;background:var(--part) center/contain no-repeat}
+@media(max-width:620px){
+  .crew>i{width:34px;height:34px}
+  .prose>h2:not(#faq,#sources){padding-left:44px}
+  .prose>h2:not(#faq,#sources)::after{width:31px;height:31px;top:1px}
+}
+
+.prose details.toc-m{padding:0;margin:0 0 24px}

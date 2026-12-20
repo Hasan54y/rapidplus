@@ -431,6 +431,9 @@ const files = [...fs.readdirSync(dir).filter(f => f.endsWith('.html') && !['inde
 for (const f of files) {
   let s = read(f); const crlf = s.includes('\r\n'); s = s.split('\r\n').join('\n'); const before = s;
   s = unversion(s);
+  // the author is shown by the logo's three parts, side by side like a team, with the date on its own line
+  const CREW = '<i class="crew" aria-hidden="true"><i></i><i></i><i></i></i>';
+  s = s.replace('<div class="byline"><img src="/assets/logo.png" alt="">', () => '<div class="byline">' + CREW).replace(/(<div class="byline">[\s\S]{0,160}?<b>Rapid\+ Team<\/b>) · /, '$1<br>').replace('<div class="post-end"><img src="/assets/logo.png" alt="">', () => '<div class="post-end">' + CREW);
   s = s.replace('family=Geist:wght@300;400;500;600;700;800&display=swap', 'family=Geist:wght@300;400;500;600;700;800;900&display=swap'); // the logo is set in 900
   s = s.replace(/<header class="bnav"[\s\S]*?<\/header>/, () => header(null));
   s = s.replace(/<footer class="bfoot">[\s\S]*?<\/footer>/, () => footer);
