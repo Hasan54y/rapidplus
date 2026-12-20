@@ -98,7 +98,7 @@ if(/\\.html$/.test(location.pathname)){var cp=location.pathname.replace(/index\\
 <script type="module" src="/analytics.js"></script>
 <script type="module" src="/blog.js"></script>${PUSH_ON ? `
 <script type="module" src="/push.js"></script>` : ''}`;
-const OG_DEFAULT = '/assets/blog/og-default.jpg', OG_DEFAULT_ALT = 'Rapid+ Blog: tech news, privacy and online safety, with the seven topics of the blog';
+const OG_DEFAULT = '/assets/blog/og-default.jpg', OG_DEFAULT_ALT = 'Rapid+ Blog: clear stories, real sources';
 const RSS_LINK = '<link rel="alternate" type="application/rss+xml" title="Rapid+ Blog" href="/blog/feed.xml">';
 
 // every list page has its own preview picture, drawn by tools/og.js
