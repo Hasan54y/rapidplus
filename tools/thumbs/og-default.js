@@ -1,13 +1,8 @@
 // The share picture of the blog home and category pages: node tools/thumbs/og-default.js
 // Same environment variables as card.js.
 const path = require('path');
-const { BLOG_LOGO, D } = require('./card.js');
-// one glossy piece of the logo: deep colour, a light on its upper side and a thin bright rim
-const blade = (id, [light, dark, deep], x, y, size, turn, blur = 0, opacity = 1) => `<svg viewBox="202.8 79.8 320.9 320.9" style="position:absolute;left:${x}px;top:${y}px;width:${size}px;height:${size}px;transform:rotate(${turn}deg);overflow:visible;opacity:${opacity};filter:${blur ? `blur(${blur}px) ` : ''}drop-shadow(0 34px 46px rgba(0,0,0,.75)) drop-shadow(0 0 60px ${dark}55)">
-<defs><linearGradient id="g${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${light}"/><stop offset=".52" stop-color="${dark}"/><stop offset="1" stop-color="${deep}"/></linearGradient>
-<radialGradient id="s${id}" cx=".34" cy=".24" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-<linearGradient id="r${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-<path d="${D}" fill="url(#g${id})"/><path d="${D}" fill="url(#s${id})"/><path d="${D}" fill="none" stroke="url(#r${id})" stroke-width="2"/></svg>`;
+const { BLOG_LOGO } = require('./card.js');
+const blade = require('../og-blade.js');
 const RED = ['#ff8a7a', '#f0384a', '#6d0715'], BLUE = ['#7fb4ff', '#2f6bff', '#071b63'], YELLOW = ['#ffe680', '#ffb612', '#6e3f00'];
 const ring = (size, a) => `<div style="position:absolute;left:${600 - size / 2}px;top:${296 - size / 2}px;width:${size}px;height:${size}px;border-radius:50%;border:1px solid rgba(255,255,255,${a})"></div>`;
 const html = `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@500;700;800;900&display=swap"><style>html,body{margin:0;background:#000;color:#fff}</style>
