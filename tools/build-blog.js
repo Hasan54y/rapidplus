@@ -103,7 +103,7 @@ const RSS_LINK = '<link rel="alternate" type="application/rss+xml" title="Rapid+
 
 // every list page has its own preview picture, drawn by tools/og.js
 const ogFor = (name, title) => fs.existsSync(path.join(root, 'assets', 'og', name + '.jpg'))
-  ? { ogImage: `/assets/og/${name}.jpg?v=2`, ogAlt: esc(title + ' | Rapid+') }
+  ? { ogImage: `/assets/og/${name}.jpg?v=3`, ogAlt: esc(title + ' | Rapid+') }
   : { ogImage: OG_DEFAULT, ogAlt: OG_DEFAULT_ALT };
 
 const shell = ({ title, desc, canonical, robots, ogImage, ogAlt, ld, current, body, bodyClass }) => `<!doctype html>
