@@ -40,6 +40,7 @@ if (words < 900) problems.push('article is only ' + words + ' words; aim for 1,3
 if (!/<h2 id="sources">/.test(body)) problems.push('missing <h2 id="sources"> section');
 if (!/<ol class="sources">[\s\S]*<a href="https?:/.test(body)) problems.push('the sources list needs real links');
 if (!/<h2 id="faq">/.test(body)) problems.push('missing <h2 id="faq"> section');
+if (/<!--\/?adx/.test(body)) problems.push('remove the ad markers (<!--adx-->): the build places ads itself');
 if ((body.match(/<details><summary>/g) || []).length < 3) problems.push('FAQ needs at least 3 questions as <details><summary>..</summary><p>..</p></details>');
 if ((body.match(/<h2 id="/g) || []).length < 5) problems.push('use at least 5 <h2 id=".."> sections');
 if (/\b(lorem|TODO|TBD|XXX)\b/i.test(visible)) problems.push('placeholder text found');
@@ -66,10 +67,11 @@ fs.mkdirSync(path.dirname(heroOut), { recursive: true });
   // related cards from the three newest other articles
   const meta = f => {
     const h = fs.readFileSync(path.join(blogDir, f), 'utf8'), slug = f.replace(/\.html$/, '');
-    const m = re => { const x = h.match(re); return x ? x[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() : ''; };
+    const m = re => { const x = h.match(re); return x ? plain(x[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()) : ''; };
+    const plain = t => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
     const by = m(/<div class="byline">[\s\S]*?<span>([\s\S]*?)<\/span>/);
     const d = h.match(/<meta property="article:published_time" content="([^"]+)"/);
-    return { slug, title: m(/<h1[^>]*>([\s\S]*?)<\/h1>/), dek: m(/<p class="dek">([\s\S]*?)<\/p>/), cat: m(/<header class="post-head">[\s\S]*?<a class="chip"[^>]*>([^<]+)</), alt: (h.match(/<figure class="post-hero">[\s\S]*?alt="([^"]*)"/) || [, ''])[1], mins: (by.match(/(\d+) min read/) || [, '8'])[1], date: d ? d[1] : '1970-01-01', human: (by.match(/\d{1,2} \w{3} \d{4}/) || [''])[0] };
+    return { slug, title: m(/<h1[^>]*>([\s\S]*?)<\/h1>/), dek: m(/<p class="dek">([\s\S]*?)<\/p>/), cat: m(/<header class="post-head">[\s\S]*?<a class="chip"[^>]*>([^<]+)</), alt: plain((h.match(/<figure class="post-hero">[\s\S]*?alt="([^"]*)"/) || [, ''])[1]), mins: (by.match(/(\d+) min read/) || [, '8'])[1], date: d ? d[1] : '1970-01-01', human: (by.match(/\d{1,2} \w{3} \d{4}/) || [''])[0] };
   };
   const others = fs.readdirSync(blogDir).filter(f => f.endsWith('.html') && !['index.html', 'about.html', 'contact.html', 'search.html', 'rss.html', 'advertise.html', spec.slug + '.html'].includes(f)).map(meta).filter(p => p.title).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
   const cards = others.map(p => `<a class="postcard" href="/blog/${p.slug}"><div class="thumb"><img src="/assets/blog/${p.slug}.jpg" width="1200" height="630" alt="${esc(p.alt)}" loading="lazy"></div><div class="txt"><span class="chip">${esc(p.cat)}</span><h3>${esc(p.title)}</h3><p>${esc(p.dek)}</p><div class="postmeta"><span>${esc(p.human)}</span><span class="dot">·</span><span>${p.mins} min read</span></div></div></a>`).join('');

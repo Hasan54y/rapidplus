@@ -443,7 +443,10 @@ for (const f of files) {
     s = s.replace(/<div class="crumbs"><a href="\/blog\/">Rapid\+ Blog<\/a> \/ (?:<a[^>]*>)?([^<]+)(?:<\/a>)?<\/div>/, (m, c) => `<div class="crumbs"><a href="/blog/">Rapid+ Blog</a> / <a href="/blog/category/${p.cs}">${c}</a></div>`);
   }
   if (p) {
-    s = s.replace(/<!--adx-->[\s\S]*?<!--\/adx-->\n?/g, '');
+    // only whole ad blocks come out. A stray marker once made this cut four sections out of an article.
+    s = s.replace(/<!--adx--><aside\b(?:(?!<!--\/?adx-->)[\s\S])*?<\/aside><!--\/adx-->\n?/g, '').replace(/<!--\/?adx-->\n?/g, '');
+    // "Keep reading" cards written by older versions of new-post.js showed "&amp;" to readers
+    s = s.replace(/<section class="alt">[\s\S]*?<\/section>/, x => x.replace(/&amp;(amp|lt|gt|quot|#39);/g, '&$1;'));
     const n = posts.indexOf(p), prose = s.indexOf('<div class="prose">');
     if (prose > 0) {
       const h2s = [...s.slice(prose).matchAll(/<h2 id="/g)].map(m => prose + m.index);
