@@ -255,12 +255,8 @@ write(path.join(dir, 'index.html'), shell({
   desc: 'Rapid Plus Blog from the team behind Rapid+ Browser: researched guides on browser privacy, security news, VPNs, fingerprinting, passkeys and how the web works.',
   canonical: '/blog/', ...ogFor('blog-home', 'Rapid+ Blog'), bodyClass: 'hub',
   ld: [{ '@context': 'https://schema.org', '@type': 'Blog', name: 'Rapid+ Blog', alternateName: ['Rapid Plus Blog', 'RapidPlus Blog'], description: 'Researched guides on browser privacy, security and how the web works, from the team behind Rapid+ Browser.', inLanguage: 'en', url: SITE + '/blog/', publisher, blogPost: posts.map(p => ({ '@type': 'BlogPosting', headline: p.title, url: `${SITE}/blog/${p.slug}` })) }, crumbLd(['Home', '/'], ['Blog', '/blog/'])],
-  body: `<section class="mast"><div class="wrap">
-  <p class="mast-k"><i></i>${posts.filter(p => p.ms > posts[0].ms - 7 * 864e5).length} new this week</p>
-  <h1 class="mast-h">The Rapid+ <span>Blog</span></h1>
-  <p class="mast-s">Scams, breaches, phones and privacy, explained in plain words.</p>
-</div></section>
-<section class="blogtop slim"><div class="wrap">
+  body: `<section class="blogtop slim"><div class="wrap">
+  <h1 class="sr-only">Rapid+ Blog: latest articles</h1>
   ${chipsNav(null)}
 </div></section>
 ${homeHero()}
