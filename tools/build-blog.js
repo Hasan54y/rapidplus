@@ -83,12 +83,16 @@ ${PUSH_ON ? `<button type="button" class="bicon bnotify" id="bnotify" aria-label
   </div>
 </nav></header>`;
 
-const footer = `<footer class="bfoot"><div class="wrap">
-  <div class="bfoot-top">
-    <div>${BRAND}<p>Researched guides on privacy, browsers and the web, from the team behind Rapid+ Browser.</p></div>
-    <div class="bfoot-links"><a href="/blog/">All articles</a><a href="/blog/about">About</a><a href="/blog/contact">Contact</a><a href="/blog/advertise">Advertise</a><a href="/blog/rss">RSS feed</a><a href="/">Rapid+ Browser</a><a href="/download-android">Download for Android</a><a href="/download-windows">Download for Windows</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/privacy#analytics" data-privacy-choice>Privacy choices</a><a href="https://www.facebook.com/rapidplusbrowser" target="_blank" rel="noopener">Facebook</a><a href="mailto:admin@rapidplusbrowser.online">admin@rapidplusbrowser.online</a></div>
-  </div>
-  <div class="copy">© 2026 HM Dev Studio · Rapid+ Blog</div>
+const footer = `<footer class="bfoot">
+<div class="bf-art" aria-hidden="true"><i class="bf-ring"></i><i class="bf-ring two"></i><i class="bf-p r"></i><i class="bf-p b"></i><i class="bf-p y"></i><i class="bf-p y two"></i></div>
+<div class="wrap">
+  ${BRAND}
+  <i class="bf-hair" aria-hidden="true"></i>
+  <p class="bf-line">Clear stories. Real sources.</p>
+  <nav class="bf-topics" aria-label="Topics">${usedCats.map(([l, s]) => `<a href="/blog/category/${s}">${l}</a>`).join('')}<a href="/blog/">All articles</a></nav>
+  <nav class="bf-more" aria-label="More"><a href="/blog/about">About</a><a href="/blog/contact">Contact</a><a href="/blog/advertise">Advertise</a><a href="/">Rapid+ Browser</a><a href="/download-android">Download for Android</a><a href="/download-windows">Download for Windows</a></nav>
+  <nav class="bf-more" aria-label="Legal"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/privacy#analytics" data-privacy-choice>Privacy choices</a><a href="mailto:admin@rapidplusbrowser.online">Email us</a></nav>
+  <div class="bf-end"><div class="bf-soc"><a href="https://www.facebook.com/rapidplusbrowser" target="_blank" rel="noopener">Facebook</a><a href="https://www.facebook.com/share/g/1FB6wQ3y61/" target="_blank" rel="noopener">Community</a><a href="/blog/rss">RSS feed</a></div><p>© 2026 HM Dev Studio</p></div>
 </div></footer>`;
 const DLBAR = '<div class="dlbar"><img src="/assets/logo.png" alt=""><div><b>Rapid+ Browser</b>Free, always</div><a class="btn primary" href="/download">Get app</a></div>';
 const SCRIPTS = `<script>
