@@ -56,8 +56,10 @@ const usedCats = CATS.filter(c => posts.some(p => p.cs === c[1]));
 const count = c => posts.filter(p => p.cs === c).length;
 
 // ---------- shared chrome
+// the blog's logo: the site logo is the "o" in "Blog"
+const BRAND = '<a class="bbrand" href="/blog/" aria-label="Rapid+ Blog"><span class="blg" aria-hidden="true"><span class="blg-k"><i>R</i><i>A</i><i>P</i><i>I</i><i>D</i><b>+</b></span><span class="blg-w">Bl<img src="/assets/logo.png" alt="">g</span></span></a>';
 const header = current => `<header class="bnav" id="bnav"><div class="wrap">
-  <a class="bbrand" href="/blog/"><img src="/assets/logo.png" alt=""><span>Rapid<b>+</b> Blog</span></a>
+  ${BRAND}
   <nav class="bnav-cats" aria-label="Categories">${usedCats.map(([l, s]) => `<a href="/blog/category/${s}"${current === s ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
   <div class="bnav-r">
 ${PUSH_ON ? `<button type="button" class="bicon bnotify" id="bnotify" aria-label="Get an alert for new articles" title="Get an alert for new articles" hidden>${I_BELL}</button>` : ''}
@@ -83,7 +85,7 @@ ${PUSH_ON ? `<button type="button" class="bicon bnotify" id="bnotify" aria-label
 
 const footer = `<footer class="bfoot"><div class="wrap">
   <div class="bfoot-top">
-    <div><a class="bbrand" href="/blog/"><img src="/assets/logo.png" alt=""><span>Rapid<b>+</b> Blog</span></a><p>Researched guides on privacy, browsers and the web, from the team behind Rapid+ Browser.</p></div>
+    <div>${BRAND}<p>Researched guides on privacy, browsers and the web, from the team behind Rapid+ Browser.</p></div>
     <div class="bfoot-links"><a href="/blog/">All articles</a><a href="/blog/about">About</a><a href="/blog/contact">Contact</a><a href="/blog/advertise">Advertise</a><a href="/blog/rss">RSS feed</a><a href="/">Rapid+ Browser</a><a href="/download-android">Download for Android</a><a href="/download-windows">Download for Windows</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/privacy#analytics" data-privacy-choice>Privacy choices</a><a href="https://www.facebook.com/rapidplusbrowser" target="_blank" rel="noopener">Facebook</a><a href="mailto:admin@rapidplusbrowser.online">admin@rapidplusbrowser.online</a></div>
   </div>
   <div class="copy">© 2026 HM Dev Studio · Rapid+ Blog</div>
@@ -123,7 +125,7 @@ const shell = ({ title, desc, canonical, robots, ogImage, ogAlt, ld, current, bo
 ${(ld || []).map(j => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&display=swap">
 ${RSS_LINK}
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/blog.css">
@@ -420,6 +422,7 @@ const files = [...fs.readdirSync(dir).filter(f => f.endsWith('.html') && !['inde
 for (const f of files) {
   let s = read(f); const crlf = s.includes('\r\n'); s = s.split('\r\n').join('\n'); const before = s;
   s = unversion(s);
+  s = s.replace('family=Geist:wght@300;400;500;600;700;800&display=swap', 'family=Geist:wght@300;400;500;600;700;800;900&display=swap'); // the logo is set in 900
   s = s.replace(/<header class="bnav"[\s\S]*?<\/header>/, () => header(null));
   s = s.replace(/<footer class="bfoot">[\s\S]*?<\/footer>/, () => footer);
   if (!s.includes('application/rss+xml')) s = s.replace('<link rel="stylesheet" href="/style.css">', () => RSS_LINK + '\n<link rel="stylesheet" href="/style.css">');

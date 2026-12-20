@@ -109,10 +109,19 @@ table.cmp td:first-child{font-weight:700;width:30%}
 .bnav{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line)}
 .bnav::before{content:"";position:absolute;inset:0;z-index:-1;backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);background:color-mix(in srgb,var(--bg) 82%,transparent)}
 .bnav .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;height:var(--nav-h)}
-.bbrand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:800;font-size:19px;letter-spacing:-.3px}
+.bbrand{display:flex;align-items:center;color:var(--text)}
 .bbrand:hover{text-decoration:none}
-.bbrand img{width:34px;height:34px;object-fit:contain;border-radius:22%}
-.bbrand b{color:var(--accent)}
+/* blog logo: a small spread "RAPID+" over a big "Blog" whose "o" is the site logo (sizes are in em of "Blog") */
+.blg{display:inline-flex;flex-direction:column;line-height:1;font-size:33px;padding-bottom:.1em}
+.blg-k{display:flex;justify-content:space-between;padding:0 .14em;margin-bottom:.08em;font-size:.3em;font-weight:800}
+.blg-k i{font-style:normal}
+.blg-k b{color:#ff5a52;font-weight:800}
+.blg-w{font-weight:900;letter-spacing:-.05em;padding-right:.05em}
+.blg-w img{display:inline-block;width:.811em;height:.811em;margin:0 .03em;vertical-align:-.134em;animation:blg-wheel 2s cubic-bezier(.8,0,.15,1) .25s both;transition:rotate .9s cubic-bezier(.7,0,.2,1)}
+.bbrand:hover .blg-w img{rotate:360deg}
+@keyframes blg-wheel{from{transform:rotate(0)}to{transform:rotate(1440deg)}}
+.bfoot .blg{font-size:42px}
+@media(prefers-reduced-motion:reduce){.blg-w img{animation:none;transition:none}}
 .bnav-r{display:flex;align-items:center;gap:8px;margin-left:auto}
 .btn.sm{padding:9px 18px;font-size:14.5px;border-radius:12px;box-shadow:none}
 
