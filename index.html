@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- the opening: on arrival and on refresh, not when moving around the site -->
+<style>html.opening{background:#100c0b}html.opening body::after{content:"";position:fixed;inset:0;z-index:2147483646;background:#100c0b;animation:opening-off 0s 4s forwards}@keyframes opening-off{to{visibility:hidden}}</style>
+<script>(function(){try{var n=performance.getEntriesByType('navigation')[0],t=n?n.type:'navigate';if(/[?&]opening=1/.test(location.search)||(!navigator.webdriver&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&(t==='reload'||(t==='navigate'&&document.referrer.indexOf(location.origin+'/')!==0))))document.documentElement.classList.add('opening')}catch(e){}})()</script>
+<script src="/opening.js?v=ce25dd95" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rapid+ Browser: Private Android Browser, Proxy & Profiles</title>
 <meta name="description" content="Rapid+ Browser is a free, private browser for Android and Windows with multiple profiles, proxy/VPN mode, a user-agent switcher and a password manager.">
