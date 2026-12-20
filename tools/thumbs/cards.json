@@ -1,4 +1,5 @@
 {
+"deloitte-payroll-data-breach-390000-employees": {"cat":"hacks-breaches","a":"Payroll files","b":"were breached.","note":"SSNs and bank numbers of 389,450 people at risk","show":"L deloitte; I bank; S EXPOSED"},
 "package-you-didnt-order-qr-code-brushing-scam": {"cat":"scams-safety","a":"Free parcel?","b":"Don’t scan.","note":"The QR code inside leads to a fake site","show":"I package; L usps","flip":false},
 "govee-smart-home-flaw-37-million-devices": {"cat":"phones-gadgets","a":"One app key.","b":"Your lights.","note":"Govee says the flaw is fixed. Check your sharing list","show":"I home; L govee; B 37.6M|devices","flip":false},
 "venmo-zelle-cash-app-holiday-payment-safety": {"cat":"how-to","a":"Money sent","b":"is hard to get back.","note":"What Venmo, Zelle and Cash App cover, and what they don’t","show":"L venmo,zelle,cashapp","flip":false},
