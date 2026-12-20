@@ -1,4 +1,5 @@
 {
+"turn-on-two-factor-authentication-google-apple-amazon-facebook": {"cat":"how-to","a":"Password stolen?","b":"Add a 2nd lock.","note":"Step-by-step for Google, Apple, Microsoft, Amazon, Facebook","show":"L google,apple,facebook; I key"},
 "deloitte-payroll-data-breach-390000-employees": {"cat":"hacks-breaches","a":"Payroll files","b":"were breached.","note":"SSNs and bank numbers of 389,450 people at risk","show":"L deloitte; I bank; S EXPOSED"},
 "package-you-didnt-order-qr-code-brushing-scam": {"cat":"scams-safety","a":"Free parcel?","b":"Don’t scan.","note":"The QR code inside leads to a fake site","show":"I package; L usps","flip":false},
 "govee-smart-home-flaw-37-million-devices": {"cat":"phones-gadgets","a":"One app key.","b":"Your lights.","note":"Govee says the flaw is fixed. Check your sharing list","show":"I home; L govee; B 37.6M|devices","flip":false},
