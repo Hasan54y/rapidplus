@@ -45,7 +45,8 @@
   /** Everything cut down to the limits, with no filtering by date or device. */
   function clean(feed) {
     const sections = (feed && Array.isArray(feed.sections) ? feed.sections : []).map(cleanSection).filter(Boolean).slice(0, LIMITS.sections);
-    return { v: 1, sections };
+    // off: the dashboard's switch. The apps then show no Recommended section at all, not even their built-in picks.
+    return feed && feed.off === true ? { v: 1, off: true, sections } : { v: 1, sections };
   }
 
   const inRange = (o, today) => (!o.from || o.from <= today) && (!o.to || today <= o.to);
@@ -54,7 +55,9 @@
   /** The sections to show now, on this device. */
   function live(feed, { platform = 'all', now = new Date() } = {}) {
     const today = localDay(now);
-    return clean(feed).sections
+    const cleaned = clean(feed);
+    if (cleaned.off) return [];
+    return cleaned.sections
       .filter(s => s.on && inRange(s, today) && (s.platform === 'all' || s.platform === platform))
       .map(s => Object.assign({}, s, { items: s.items.filter(i => i.on && inRange(i, today)) }))
       .filter(s => s.items.length);

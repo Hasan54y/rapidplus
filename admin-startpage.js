@@ -75,6 +75,14 @@
   .spe-quick{display:flex;gap:8px}
   .spe .spe-quick input{flex:1;font-size:16px;padding:14px 18px;border-radius:999px}
   .spe-quick .sbtn{padding:0 24px;font-size:15px}
+  .spe-switch{display:flex;align-items:center;gap:12px;cursor:pointer}
+  .spe-switch span{flex:1;min-width:0}.spe-switch b,.spe-switch small{display:block}
+  .spe-switch small{color:var(--muted);font-size:12.5px;font-weight:600}
+  .spe-switch input{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:48px;height:28px;margin:0;border-radius:99px;border:1px solid var(--line);background:var(--field);cursor:pointer;transition:background .2s}
+  .spe-switch input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4);transition:transform .2s}
+  .spe-switch input:checked{background:var(--accent);border-color:var(--accent)}
+  .spe-switch input:checked::after{transform:translateX(20px)}
+  .spe-switch input:disabled{opacity:.45;cursor:default}
   .spe-or{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
   .spe .spe-or select{flex:1;min-width:180px;width:auto;border-radius:999px;font-size:13px;padding:8px 14px}
   .spe-quick-note{margin:8px 0 0;color:var(--c3);font-size:13px;font-weight:700}
@@ -130,6 +138,9 @@
     root.innerHTML = `<div class="spe">
       <div class="spe-grid">
         <div>
+          <div class="panel">
+            <label class="spe-switch"><span><b>Recommended section</b><small id="speOnState">Loading…</small></span><input type="checkbox" role="switch" id="speOn" checked disabled></label>
+          </div>
           <div class="panel">
             <div class="spe-quick">
               <input type="url" id="speQuick" inputmode="url" placeholder="Paste a link here" aria-label="Link to add" autocomplete="off">
@@ -252,6 +263,8 @@
 
     function draw() {
       $("speSections").innerHTML = feed.sections.map(sectionHtml).join("");
+      $("speOn").checked = !feed.off;
+      if (loaded) $("speOnState").textContent = feed.off ? "Off: hidden on every device" : "On: shown on the start page";
       const full = feed.sections.length >= F.LIMITS.sections;
       root.querySelectorAll("[data-add]").forEach(b => { b.disabled = full; });
       const pick = $("speQuickPost");
@@ -270,12 +283,12 @@
         :root{${vars}} *{box-sizing:border-box} body{margin:0;padding:14px;background:var(--bg);color:var(--fg);font-family:system-ui,"Segoe UI",Roboto,sans-serif}
         .box{background:var(--card);border-radius:26px;padding:18px 14px;margin-top:12px} h3{margin:0 0 15px 6px;font-size:15px;font-weight:700}
         .empty{padding:40px 10px;text-align:center;color:var(--muted);font-size:13px}
-        ${F.css}</style><body>${sections.length ? sections.map(s => F.render(s, { box: "box" })).join("") : '<p class="empty">The apps show their built-in picks.</p>'}</body>`;
+        ${F.css}</style><body>${sections.length ? sections.map(s => F.render(s, { box: "box" })).join("") : `<p class="empty">${feed.off ? "The Recommended section is off." : "The apps show their built-in picks."}</p>`}</body>`;
     }
 
     // what is still being typed is previewed with stand-in words, so the layout shows from the first tap
     function previewFeed() {
-      return { v: 1, sections: feed.sections.map(s => ({ ...s, items: s.items.map(i => ({ ...i, title: i.title || "Your title here", url: F.isHttps(i.url) ? i.url : "https://example.com" })) })) };
+      return { v: 1, off: feed.off, sections: feed.sections.map(s => ({ ...s, items: s.items.map(i => ({ ...i, title: i.title || "Your title here", url: F.isHttps(i.url) ? i.url : "https://example.com" })) })) };
     }
 
     function refresh() {
@@ -528,6 +541,22 @@
     $("spePreviewDevice").addEventListener("change", e => { previewDevice = e.target.value; refresh(); });
     $("spePreviewTheme").addEventListener("change", e => { previewDark = e.target.value === "dark"; refresh(); });
 
+    // the switch goes live by itself; anything still being edited stays unpublished
+    $("speOn").addEventListener("change", async e => {
+      const box = e.target, off = !box.checked, live = JSON.parse(savedText);
+      if (off) live.off = true; else delete live.off;
+      box.disabled = true;
+      try {
+        if (!off && !live.sections.length) { await io.remove(); published = false; }
+        else { await io.save(JSON.stringify(live)); published = true; }
+        savedText = JSON.stringify(live);
+        if (off) feed.off = true; else delete feed.off;
+        note(off ? "Switched off. Apps hide it within two hours." : "Switched on. Apps show it within two hours.");
+      } catch (err) { note("Couldn't change it: " + (err.code || err.message), true); }
+      box.disabled = false;
+      draw();
+    });
+
     $("speSave").addEventListener("click", async () => {
       // rows that were added and never filled in are simply dropped
       feed.sections.forEach(s => { if (s.items.length > 1 && s.items.some(i => !isBlank(i))) s.items = s.items.filter(i => !isBlank(i)); });
@@ -549,7 +578,12 @@
       const b = e.currentTarget;
       if (b.dataset.armed !== "1") { b.dataset.armed = "1"; b.textContent = "Click again to take down"; return; }
       b.dataset.armed = ""; b.textContent = "Take down";
-      try { await io.remove(); feed = { v: 1, sections: [] }; savedText = JSON.stringify(feed); published = false; checked = false; draw(); note("Taken down."); }
+      // taking the sections down does not flip the switch: while it is off, that has to stay saved
+      const empty = feed.off ? { v: 1, sections: [], off: true } : { v: 1, sections: [] };
+      try {
+        if (empty.off) await io.save(JSON.stringify(empty)); else await io.remove();
+        feed = empty; savedText = JSON.stringify(feed); published = !!empty.off; checked = false; draw(); note("Taken down.");
+      }
       catch (err) { note("Couldn't take it down: " + (err.code || err.message), true); }
     });
     window.addEventListener("beforeunload", e => { if (loaded && JSON.stringify(feed) !== savedText) { e.preventDefault(); e.returnValue = ""; } });
@@ -563,7 +597,8 @@
           feed = text ? Object.assign({ v: 1, sections: [] }, JSON.parse(text)) : { v: 1, sections: [] };
           feed.sections.forEach(s => { s.id = s.id || uid("s"); s.items = (s.items || []).map(i => Object.assign(blankItem(), i)); });
           savedText = JSON.stringify(feed); published = !!text; loaded = true; note("");
-        } catch (err) { note("Couldn't load: " + (err.code || err.message), true); }
+          $("speOn").disabled = false;
+        } catch (err) { note("Couldn't load: " + (err.code || err.message), true); $("speOnState").textContent = "Couldn't load"; }
         await postsReady;
         draw();
       }
