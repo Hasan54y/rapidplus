@@ -253,8 +253,62 @@ function contents() {
   mark();
 }
 
+// A short fingerprint of the article's words. It travels inside the printed QR code, so the page can
+// tell whether that code was made from the text shown now.
+function textMark() {
+  const parts = [...article.querySelectorAll(".post-head h1, .post-head .dek, .prose > p, .prose > h2, .prose > h3, .prose > ul, .prose > ol, .prose > .tablewrap, .prose > details:not(.toc-m)")];
+  const text = parts.map(n => n.textContent.replace(/\s+/g, " ").trim()).join("|");
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193);
+  return (h >>> 0).toString(16).padStart(8, "0");
+}
+
+// The QR code on paper: round dots, the three corners in the logo's colours, the logo in the middle
+function qrSvg(text) {
+  const q = window.qrcode(0, "Q");
+  q.addData(text); q.make();
+  const n = q.getModuleCount(), hole = Math.floor(n * .22) | 1, from = (n - hole) / 2;
+  const corner = (r, c) => (r < 7 && (c < 7 || c >= n - 7)) || (r >= n - 7 && c < 7);
+  const middle = (r, c) => r >= from && r < from + hole && c >= from && c < from + hole;
+  let dots = "";
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++)
+    if (q.isDark(r, c) && !corner(r, c) && !middle(r, c)) dots += `M${c + .03} ${r + .5}a.47 .47 0 1 0 .94 0a.47 .47 0 1 0-.94 0`;
+  const eye = (x, y, col) => `<rect x="${x + .5}" y="${y + .5}" width="6" height="6" rx="1.8" fill="none" stroke="${col}" stroke-width="1"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3" rx=".9" fill="#111"/>`;
+  return `<svg viewBox="-1 -1 ${n + 2} ${n + 2}" aria-hidden="true"><rect x="-1" y="-1" width="${n + 2}" height="${n + 2}" fill="#fff"/><path d="${dots}" fill="#111"/>${eye(0, 0, "#d7263d")}${eye(n - 7, 0, "#1f55d9")}${eye(0, n - 7, "#a86400")}</svg>`;
+}
+
+function printQr(link) {
+  const byline = article.querySelector(".byline");
+  if (!byline) return;
+  const draw = () => {
+    const code = el("div", { class: "pr-qr-code" });
+    code.innerHTML = qrSvg(link);
+    code.append(el("img", { src: "/assets/logo.png", alt: "" }));
+    byline.append(el("div", { class: "pr-qr" },
+      el("div", {}, el("b", { text: "Verified original" }), el("span", { text: "Scan to open the official post" })), code));
+  };
+  const lib = el("script", { src: "/qrcode.js" });
+  lib.onload = draw;
+  document.head.append(lib);
+}
+
+// Opened from a printed QR code: say that this is the original post, and whether its words have changed
+function verifyPanel(mark) {
+  const asked = new URLSearchParams(location.search).get("p");
+  if (!/^[0-9a-f]{8}$/.test(asked || "")) return;
+  const same = asked === mark;
+  const when = ((document.querySelector('meta[property="article:published_time"]') || {}).content || "").slice(0, 10);
+  const day = when ? new Date(when + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : "";
+  article.before(el("aside", { class: same ? "vfy" : "vfy changed", role: "status" },
+    el("i", { class: "vfy-tick", "aria-hidden": "true" }),
+    el("div", {},
+      el("b", { text: same ? "Verified original post" : "Original post, changed since your copy was printed" }),
+      el("p", { text: `Published by the Rapid+ Team on rapidplusbrowser.online${day ? " on " + day : ""}. ` + (same ? "Your QR code was made from this version of the article." : "The text here differs from when your QR code was made, so rely on this version.") }),
+      el("p", { class: "vfy-note", text: "A QR code can be copied. If something on paper differs from this page, trust this page." }))));
+}
+
 // On paper only: a masthead with the blog's logo, a watermark of the logo's three parts, and where to find us
-function printExtras() {
+function printExtras(mark) {
   const url = (document.querySelector('link[rel="canonical"]') || {}).href || location.origin + location.pathname;
   const logo = document.querySelector(".bbrand .blg");
   const part = c => el("img", { src: `/assets/part-${c}.svg`, alt: "" });
@@ -265,6 +319,7 @@ function printExtras() {
     el("div", {}, el("b", { text: "Read this article online" }), el("p", { class: "pr-url", text: url }),
       el("p", { text: "Rapid+ Browser is free for Android and Windows: rapidplusbrowser.online" }),
       el("p", { text: "© 2026 HM Dev Studio · admin@rapidplusbrowser.online" }))));
+  printQr(`${url}?p=${mark}`);
   document.body.append(el("div", { class: "pr-mark", "aria-hidden": "true" }, ["yellow", "blue", "red"].map(part)));
   // answers folded on screen must be open on paper, and pictures further down must be loaded
   let folded = [];
@@ -285,7 +340,9 @@ async function initPost() {
   if (byline) byline.after(topA.bar);
 
   contents();
-  printExtras();
+  const mark = textMark();
+  printExtras(mark);
+  verifyPanel(mark);
 
   const end = article.querySelector(".post-end");
   const botA = actionBar(false);
