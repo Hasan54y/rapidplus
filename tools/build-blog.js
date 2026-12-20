@@ -63,7 +63,7 @@ const header = current => `<header class="bnav" id="bnav"><div class="wrap">
   <nav class="bnav-cats" aria-label="Categories"><a href="/blog/"${current === 'all' ? ' aria-current="page"' : ''}>All</a>${usedCats.map(([l, s]) => `<a href="/blog/category/${s}"${current === s ? ' aria-current="page"' : ''} style="--cc:${CAT_COLOR[s] || '#ff7a45'}">${l}</a>`).join('')}</nav>
   <div class="bnav-r">
 ${PUSH_ON ? `<button type="button" class="bicon bnotify" id="bnotify" aria-label="Get an alert for new articles" title="Get an alert for new articles" hidden>${I_BELL}</button>` : ''}
-    <button type="button" class="bicon" id="bsearch" aria-label="Search articles" title="Search (press /)">${I_SEARCH}</button>
+    <a class="bicon" id="bsearch" href="/blog/search" aria-label="Search articles" title="Search (press /)">${I_SEARCH}</a>
     <a class="btn primary sm bnav-dl" href="/download">Download</a>
     <button type="button" class="bicon bburger" id="bburger" aria-label="Menu" aria-expanded="false" aria-controls="bmenu">${I_BURGER}</button>
   </div>
@@ -144,9 +144,8 @@ ${SCRIPTS}
 // ---------- listing pieces
 const meta = p => `<div class="postmeta"><span>${esc(p.date)}</span><span class="dot">·</span><span>${p.mins} min read</span></div>`;
 const featured = p => `<a class="feature-post" data-slug="${p.slug}" href="/blog/${p.slug}"><div class="thumb"><img src="/assets/blog/${p.slug}.jpg" width="1200" height="630" alt="${p.alt}" fetchpriority="high"></div><div class="txt"><span class="chip">${esc(p.cat)}</span><h2>${esc(p.title)}</h2><p>${esc(p.desc)}</p>${meta(p)}</div></a>`;
-const item = (p, hidden) => `<div class="pitem" data-slug="${p.slug}"${hidden ? ' hidden data-extra' : ''}><a class="pthumb" href="/blog/${p.slug}" tabindex="-1" aria-hidden="true"><img src="/assets/blog/${p.slug}.jpg" width="1200" height="630" alt="" loading="lazy"></a><div class="ptxt"><a class="chip" href="/blog/category/${p.cs}">${esc(p.cat)}</a><h3><a href="/blog/${p.slug}">${esc(p.title)}</a></h3><p>${esc(p.desc)}</p>${meta(p)}</div></div>`;
-const PAGE = 8;
-const list = items => `<div class="plist" id="list">${items.map((p, i) => item(p, i >= PAGE)).join('')}</div>${items.length > PAGE ? `<div class="more" data-total="${items.length}"><div class="more-bar" aria-hidden="true"><i style="width:${Math.round(PAGE / items.length * 100)}%"></i></div><p class="more-count" data-count>Showing ${PAGE} of ${items.length} articles</p><button type="button" class="loadmore" data-more><span>Load more articles</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>` : ''}`;
+const item = p => `<div class="pitem" data-slug="${p.slug}"><a class="pthumb" href="/blog/${p.slug}" tabindex="-1" aria-hidden="true"><img src="/assets/blog/${p.slug}.jpg" width="1200" height="630" alt="" loading="lazy"></a><div class="ptxt"><a class="chip" href="/blog/category/${p.cs}">${esc(p.cat)}</a><h3><a href="/blog/${p.slug}">${esc(p.title)}</a></h3><p>${esc(p.desc)}</p>${meta(p)}</div></div>`;
+const list = items => `<div class="plist" id="list">${items.map(item).join('')}</div>`;
 const side = current => `<aside class="side" aria-label="Sidebar">
   <div class="side-ad">${adUnit('sidebar', current ? usedCats.findIndex(c => c[1] === current) + 1 : 0, 'side')}</div>
   <form class="side-search" action="/blog/search" method="get" role="search"><input type="search" name="q" placeholder="Search articles…" aria-label="Search articles" autocomplete="off"><button type="submit" aria-label="Search">${I_SEARCH}</button></form>
@@ -227,10 +226,10 @@ const LAYOUTS = {
   grid: ps => `<div class="lay-grid">${ps.slice(0, 3).map(p => card(p)).join('')}</div>`,
   lead: ps => `<div class="lay-lead">${card(ps[0], 'big')}<div class="lay-side">${ps.slice(1, 5).map(p => row(p)).join('')}</div></div>`,
   overlay: ps => `<div class="lay-over">${ps.slice(0, 2).map(over).join('')}</div>${ps.length > 2 ? `<div class="lay-under">${ps.slice(2, 5).map(p => row(p)).join('')}</div>` : ''}`,
-  rail: ps => `<div class="lay-rail">${ps.slice(0, 6).map(p => card(p)).join('')}</div>`,
+  duo: ps => `<div class="lay-duo">${ps.slice(0, 6).map((p, i) => card(p, i < 2 ? 'big' : '')).join('')}</div>`,
   numbered: ps => `<div class="lay-num">${ps.slice(0, 6).map((p, i) => row(p, i + 1)).join('')}</div>`
 };
-const LAYOUT_FOR = ['lead', 'grid', 'overlay', 'rail', 'numbered', 'grid', 'lead'];
+const LAYOUT_FOR = ['lead', 'grid', 'overlay', 'duo', 'numbered', 'grid', 'lead'];
 function homeHero() {
   const [a, ...rest] = posts;
   return `<section class="hhero"><div class="wrap"><div class="hhero-in">
@@ -244,7 +243,7 @@ function homeSections() {
     const all = posts.filter(p => p.cs === s); if (!all.length) return '';
     const fresh = all.filter(p => !shown.has(p.slug)); const ps = fresh.length >= 3 ? fresh : all;
     let lay = LAYOUT_FOR[i % LAYOUT_FOR.length];
-    if (lay === 'rail' && ps.length < 5) lay = 'grid';
+    if (lay === 'duo' && ps.length < 6) lay = 'grid';
     if (lay === 'numbered' && ps.length < 4) lay = 'grid';
     return `<section class="hsec" style="--cc:${CAT_COLOR[s] || '#ff7a45'}" aria-labelledby="h-${s}"><div class="wrap">
   <div class="hsec-h"><span class="hsec-ico"><svg viewBox="0 0 24 24" aria-hidden="true">${CAT_ICON[s] || ''}</svg></span><div><h2 id="h-${s}"><a href="/blog/category/${s}">${esc(name)}</a></h2><p>${esc(blurb)}</p></div><a class="hsec-all" href="/blog/category/${s}">See all ${all.length}${CHEV}</a></div>
@@ -266,8 +265,9 @@ ${adSlot('home-top')}
 ${homeSections()}
 <section class="bloglist"><div class="wrap homegrid">
   <div class="homemain">
-    <h2 class="listh" id="all">All articles</h2>
-    ${list(posts)}
+    <h2 class="listh" id="all">Latest articles</h2>
+    ${list(posts.slice(0, 8))}
+    <a class="searchall" href="/blog/search">Search all ${posts.length} articles${CHEV}</a>
   </div>
   ${side(null)}
 </div></section>`
@@ -305,13 +305,22 @@ for (const [old, now] of Object.entries(LEGACY)) if (!CATS.some(c => c[1] === ol
 write(path.join(dir, 'search.html'), shell({
   title: 'Search | Rapid+ Blog', desc: 'Search every Rapid+ Blog article by title and full text.', canonical: '/blog/search', robots: 'noindex, follow',
   ...ogFor('blog-search', 'Search the blog'),
-  body: `<section class="pagebody searchpage"><div class="wrap wide">
-  <div class="crumbs"><a href="/blog/">Rapid+ Blog</a> / Search</div>
-  <h1>Search</h1>
-  <form class="bigsearch" id="sform" action="/blog/search" method="get" role="search">${I_SEARCH}<input id="sq" type="search" name="q" placeholder="Search titles and full articles…" aria-label="Search articles" autocomplete="off" spellcheck="false"><button class="btn primary" type="submit">Search</button></form>
-  <div class="cats" id="sfilters" aria-label="Filter by category"></div>
-  <p class="sstatus" id="sstatus" role="status"></p>
-  <div class="plist" id="sres"></div>
+  body: `<section class="sx"><div class="wrap">
+  <p class="sx-eyebrow">Search the blog</p>
+  <h1 class="sx-h">Find anything we have written</h1>
+  <form class="sx-bar open" id="sform" action="/blog/search" method="get" role="search">
+    <span class="sx-lens">${I_SEARCH}</span>
+    <input id="sq" type="search" name="q" placeholder="Search articles" aria-label="Search articles" autocomplete="off" spellcheck="false" enterkeyhint="search">
+    <button type="button" class="sx-clear" id="sclear" hidden>Clear</button>
+    <button class="sx-go" type="submit">Search</button>
+  </form>
+  <p class="sx-count">${posts.length} articles in ${usedCats.length} topics</p>
+</div></section>
+<section class="sx-body"><div class="wrap">
+  <div class="bs-cats" id="sfilters" aria-label="Filter by topic" hidden></div>
+  <p class="bs-note" id="sstatus" role="status" hidden></p>
+  <div id="sres"></div>
+  <noscript><p class="bs-note">Search needs JavaScript. You can still <a href="/blog/">browse all topics</a>.</p></noscript>
 </div></section>`
 }));
 

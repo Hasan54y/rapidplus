@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&display=swap">
 <link rel="alternate" type="application/rss+xml" title="Rapid+ Blog" href="/blog/feed.xml">
 <link rel="stylesheet" href="/style.css?v=cc19f212">
-<link rel="stylesheet" href="/blog.css?v=c2754f0f">
+<link rel="stylesheet" href="/blog.css?v=ce782f8e">
 </head>
 <body>
 <header class="bnav" id="bnav"><div class="wrap">
@@ -28,7 +28,7 @@
   <nav class="bnav-cats" aria-label="Categories"><a href="/blog/">All</a><a href="/blog/category/tech-news" style="--cc:#ff7a45">Tech News</a><a href="/blog/category/ai" style="--cc:#d36bd6">AI</a><a href="/blog/category/hacks-breaches" style="--cc:#f0384a">Hacks & Breaches</a><a href="/blog/category/scams-safety" style="--cc:#ffb612">Scams & Safety</a><a href="/blog/category/privacy-vpn" style="--cc:#46c28e">Privacy & VPN</a><a href="/blog/category/phones-gadgets" style="--cc:#f4829a">Phones & Gadgets</a><a href="/blog/category/how-to" style="--cc:#4aa3df">How-To</a></nav>
   <div class="bnav-r">
 <button type="button" class="bicon bnotify" id="bnotify" aria-label="Get an alert for new articles" title="Get an alert for new articles" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
-    <button type="button" class="bicon" id="bsearch" aria-label="Search articles" title="Search (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>
+    <a class="bicon" id="bsearch" href="/blog/search" aria-label="Search articles" title="Search (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></a>
     <a class="btn primary sm bnav-dl" href="/download">Download</a>
     <button type="button" class="bicon bburger" id="bburger" aria-label="Menu" aria-expanded="false" aria-controls="bmenu"><svg class="ib-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ib-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
   </div>
@@ -48,13 +48,22 @@
   </div>
 </nav></header>
 <main>
-<section class="pagebody searchpage"><div class="wrap wide">
-  <div class="crumbs"><a href="/blog/">Rapid+ Blog</a> / Search</div>
-  <h1>Search</h1>
-  <form class="bigsearch" id="sform" action="/blog/search" method="get" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input id="sq" type="search" name="q" placeholder="Search titles and full articles…" aria-label="Search articles" autocomplete="off" spellcheck="false"><button class="btn primary" type="submit">Search</button></form>
-  <div class="cats" id="sfilters" aria-label="Filter by category"></div>
-  <p class="sstatus" id="sstatus" role="status"></p>
-  <div class="plist" id="sres"></div>
+<section class="sx"><div class="wrap">
+  <p class="sx-eyebrow">Search the blog</p>
+  <h1 class="sx-h">Find anything we have written</h1>
+  <form class="sx-bar open" id="sform" action="/blog/search" method="get" role="search">
+    <span class="sx-lens"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span>
+    <input id="sq" type="search" name="q" placeholder="Search articles" aria-label="Search articles" autocomplete="off" spellcheck="false" enterkeyhint="search">
+    <button type="button" class="sx-clear" id="sclear" hidden>Clear</button>
+    <button class="sx-go" type="submit">Search</button>
+  </form>
+  <p class="sx-count">149 articles in 7 topics</p>
+</div></section>
+<section class="sx-body"><div class="wrap">
+  <div class="bs-cats" id="sfilters" aria-label="Filter by topic" hidden></div>
+  <p class="bs-note" id="sstatus" role="status" hidden></p>
+  <div id="sres"></div>
+  <noscript><p class="bs-note">Search needs JavaScript. You can still <a href="/blog/">browse all topics</a>.</p></noscript>
 </div></section>
 </main>
 <footer class="bfoot"><div class="wrap">
@@ -70,6 +79,6 @@ if(/\.html$/.test(location.pathname)){var cp=location.pathname.replace(/index\.h
 </script>
 <script src="/firebase-config.js?v=13587a92"></script>
 <script type="module" src="/analytics.js?v=6586f919"></script>
-<script type="module" src="/blog.js?v=b442d87e"></script>
+<script type="module" src="/blog.js?v=c4f3b893"></script>
 <script type="module" src="/push.js?v=37ae4576"></script>
 </body></html>

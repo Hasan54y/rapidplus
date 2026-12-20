@@ -238,6 +238,21 @@ function actionBar(top) {
   return { bar: el("div", { class: "actions" }, voteSlot, el("span", { class: "sep", "aria-hidden": "true" }), share), voteSlot };
 }
 
+// The "On this page" list: marks the section being read, and on phones folds into a box above the text
+function contents() {
+  const toc = article.querySelector(".post-toc"), prose = article.querySelector(".prose");
+  const links = toc ? [...toc.querySelectorAll('a[href^="#"]')] : [];
+  if (!prose || !links.length) return;
+  const box = el("details", { class: "toc-m" }, el("summary", { text: "On this page" }), el("nav", { "aria-label": "On this page" }, links.map(a => el("a", { href: a.getAttribute("href"), text: a.textContent }))));
+  box.addEventListener("click", e => { if (e.target.closest("a")) box.open = false; });
+  prose.prepend(box);
+  const heads = links.map(a => document.getElementById(a.getAttribute("href").slice(1)));
+  let queued = false;
+  const mark = () => { queued = false; let on = 0; heads.forEach((h, i) => { if (h && h.getBoundingClientRect().top < 180) on = i; }); links.forEach((a, i) => a.classList.toggle("on", i === on)); };
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+  mark();
+}
+
 // ---- page wiring
 async function initPost() {
   const byline = article.querySelector(".byline");
@@ -246,6 +261,8 @@ async function initPost() {
   if (metaSpan) metaSpan.append(dotEl, viewsEl);
   const topA = actionBar(true);
   if (byline) byline.after(topA.bar);
+
+  contents();
 
   const end = article.querySelector(".post-end");
   const botA = actionBar(false);
@@ -269,18 +286,8 @@ async function initPost() {
   return counted;
 }
 
-// Home and category pages: "load more", view counts on the cards, popular articles ordered by real views
+// Home and category pages: view counts on the cards, popular articles ordered by real views
 async function initListing() {
-  const more = document.querySelector("[data-more]");
-  if (more) more.addEventListener("click", () => {
-    const hid = [...document.querySelectorAll("#list [data-extra][hidden]")];
-    hid.slice(0, 8).forEach(e => { e.hidden = false; });
-    const box = more.parentElement, total = +box.dataset.total || 0, left = hid.length - 8;
-    if (left <= 0) { box.remove(); return; }
-    const shown = total - left, bar = box.querySelector(".more-bar i"), cnt = box.querySelector("[data-count]");
-    if (bar && total) bar.style.width = Math.round(shown / total * 100) + "%";
-    if (cnt) cnt.textContent = "Showing " + shown + " of " + total + " articles";
-  });
   const counts = await topCounts();
   const viewsText = v => `${nf(v)} ${v === 1 ? "view" : "views"}`;
   document.querySelectorAll(".feature-post[data-slug], .pitem[data-slug]").forEach(c => {
@@ -298,36 +305,6 @@ async function initListing() {
 // on narrow screens the chosen category tab may be off to the side: bring it into view
 function showTab(box) { const on = box && box.querySelector("a.on"); if (on) box.scrollLeft = on.offsetLeft - box.offsetLeft - 40; }
 showTab(document.querySelector(".cats-m"));
-
-// Search page (/blog/search?q=...): full-text results, category filter
-async function initSearchPage() {
-  const form = document.getElementById("sform"); if (!form) return;
-  const input = document.getElementById("sq"), filters = document.getElementById("sfilters"), status = document.getElementById("sstatus"), res = document.getElementById("sres");
-  const params = new URLSearchParams(location.search);
-  let cat = params.get("cat") || "all", data = null, timer;
-  input.value = params.get("q") || "";
-  async function draw() {
-    data = data || await loadIndex();
-    const q = input.value.trim(), words = q.toLowerCase().split(/\s+/).filter(Boolean), all = search(q, data);
-    const cats = new Map(); all.forEach(p => cats.set(p.cs, { label: p.cat, n: ((cats.get(p.cs) || {}).n || 0) + 1 }));
-    if (cat !== "all" && !cats.has(cat)) cat = "all";
-    const found = cat === "all" ? all : all.filter(p => p.cs === cat);
-    const link = (k, l, n) => el("a", { href: "/blog/search?" + new URLSearchParams({ ...(q ? { q } : {}), ...(k !== "all" ? { cat: k } : {}) }), class: k === cat ? "on" : "", "data-c": k }, l, el("i", { text: String(n) }));
-    filters.replaceChildren(link("all", "All", all.length), ...[...cats].map(([k, v]) => link(k, v.label, v.n)));
-    filters.hidden = cats.size < 2;
-    showTab(filters);
-    status.textContent = !data.length ? "Search isn't available right now." : q ? (found.length ? `${found.length} ${found.length === 1 ? "article" : "articles"} for “${q}”` : `No articles match “${q}”. Try a shorter or different word, or browse a category from the menu.`) : `All ${data.length} articles. Type above to search titles and the full text.`;
-    res.replaceChildren(...found.map(p => el("div", { class: "pitem" },
-      el("a", { class: "pthumb", href: "/blog/" + p.slug, tabindex: "-1", "aria-hidden": "true" }, el("img", { src: `/assets/blog/${p.slug}.jpg`, alt: "", loading: "lazy", width: "1200", height: "630" })),
-      el("div", { class: "ptxt" }, el("a", { class: "chip", href: "/blog/category/" + p.cs, text: p.cat }), el("h3", {}, el("a", { href: "/blog/" + p.slug }, hl(p.title, words))), el("p", {}, q ? snippet(p, words) : p.desc),
-        el("div", { class: "postmeta" }, el("span", { text: p.date }), el("span", { class: "dot", text: "·" }), el("span", { text: p.mins + " min read" }))))));
-  }
-  const sync = () => { const q = input.value.trim(), qs = new URLSearchParams({ ...(q ? { q } : {}), ...(cat !== "all" ? { cat } : {}) }).toString(); history.replaceState(null, "", "/blog/search" + (qs ? "?" + qs : "")); };
-  input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => { sync(); draw(); }, 120); });
-  form.addEventListener("submit", e => { e.preventDefault(); sync(); draw(); });
-  filters.addEventListener("click", e => { const a = e.target.closest("a[data-c]"); if (!a) return; e.preventDefault(); cat = a.dataset.c; sync(); draw(); });
-  draw(); if (!input.value) input.focus();
-}
 
 // ---- newsletter: collects an address into Firestore; emails are sent from the admin's own mail tool
 async function emailId(e) {
@@ -384,75 +361,169 @@ if (hdr) {
 }
 
 // ---- search: titles, summaries and the full text of every article (blog/search.json)
-let indexP, ov, qIn, resUl, hintP, lastFocus, sel = -1, resLinks = [];
+const CAT_COLOR = { "tech-news": "#ff7a45", ai: "#d36bd6", "hacks-breaches": "#f0384a", "scams-safety": "#ffb612", "privacy-vpn": "#46c28e", "phones-gadgets": "#f4829a", "how-to": "#4aa3df" };
+const POPULAR = ["Scam", "Data breach", "iPhone", "Android", "Password", "WhatsApp", "VPN", "AI", "Passkey", "Chrome"];
+const STOP = new Set("a an the is are was be of on in to for and or how what why when do does can i my me your you it this that with from at as about vs".split(" "));
+const ALIAS = { fb: "facebook", insta: "instagram", wa: "whatsapp", yt: "youtube" };
+let indexP, vocab;
 const loadIndex = () => indexP || (indexP = fetch("/blog/search.json").then(r => { if (!r.ok) throw 0; return r.json(); }).catch(() => []));
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const norm = s => String(s).toLowerCase().replace(/wi-fi/g, "wifi").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+const prep = p => p.n || (p.n = { t: ` ${norm(p.title)} `, d: ` ${norm(p.desc)} `, c: ` ${norm(p.cat)} `, x: ` ${norm(p.text)} ` });
+// one or two letters must be a whole word ("ai" is not in "email"), three must start a word, longer ones match anywhere
+const has = (hay, w) => hay.includes(w.length < 3 ? ` ${w} ` : w.length === 3 ? ` ${w}` : w);
+const somewhere = (p, w) => { const n = prep(p); return has(n.t, w) || has(n.d, w) || has(n.c, w) || has(n.x, w); };
+function terms(q) {
+  const all = norm(q).split(" ").filter(Boolean).map(w => ALIAS[w] || w), kept = all.filter(w => !STOP.has(w));
+  return (kept.length ? kept : all).map(w => w.length > 4 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w);
+}
+// how many letters differ (a swapped pair counts once), giving up past `max`
+function dist(a, b, max) {
+  let before, prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i]; let low = i;
+    for (let j = 1; j <= b.length; j++) {
+      let d = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (before && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d = Math.min(d, before[j - 2] + 1);
+      cur[j] = d; low = Math.min(low, d);
+    }
+    if (low > max) return max + 1;
+    before = prev; prev = cur;
+  }
+  return prev[b.length];
+}
+// a misspelled word becomes the closest word the articles really use
+function nearest(w, data) {
+  if (!vocab) { vocab = new Map(); for (const p of data) { const n = prep(p); for (const v of (n.t + n.d + n.x).split(" ")) if (v.length > 2) vocab.set(v, (vocab.get(v) || 0) + 1); } }
+  const max = w.length > 5 ? 2 : 1; let best = "", bd = max + 1, bn = 0;
+  for (const [v, n] of vocab) { if (Math.abs(v.length - w.length) > max) continue; const d = dist(w, v, max); if (d < bd || (d === bd && n > bn)) { best = v; bd = d; bn = n; } }
+  return bd <= max ? best : "";
+}
+// articles with every word first; if none has them all, the closest ones
+function find(q, data) {
+  let words = terms(q), fixed = false;
+  if (!words.length) return { list: data, words: [], fixed: "", partial: false };
+  words = words.map(w => { if (w.length < 4 || data.some(p => somewhere(p, w))) return w; const near = nearest(w, data); if (near) fixed = true; return near || w; });
+  const phrase = norm(q), rows = [];
+  for (const p of data) {
+    const n = prep(p); let hit = 0, score = 0;
+    for (const w of words) {
+      const t = has(n.t, w), d = has(n.d, w), c = has(n.c, w), x = has(n.x, w);
+      if (!(t || d || c || x)) continue;
+      hit++;
+      score += (t ? 24 : 0) + (n.t.includes(` ${w} `) ? 10 : 0) + (c ? 8 : 0) + (d ? 10 : 0) + (x ? Math.min(12, n.x.split(w).length - 1) : 0);
+    }
+    if (!hit) continue;
+    if (words.length > 1) score += n.t.includes(phrase) ? 60 : n.d.includes(phrase) ? 25 : n.x.includes(phrase) ? 18 : 0;
+    rows.push({ p, hit, score });
+  }
+  const full = rows.filter(r => r.hit === words.length), use = full.length ? full : rows;
+  use.sort((a, b) => b.hit - a.hit || b.score - a.score);
+  return { list: use.map(r => r.p), words, fixed: fixed ? words.join(" ") : "", partial: !full.length && use.length > 0 };
+}
+const marker = words => new RegExp("(" + words.map(w => w.length < 3 ? `\\b${reEsc(w)}\\b` : reEsc(w)).join("|") + ")", "i");
 function hl(text, words) {
   if (!words.length) return [text];
-  return text.split(new RegExp("(" + words.map(reEsc).join("|") + ")", "i")).map((part, i) => i % 2 ? el("mark", { text: part }) : part);
+  return text.split(marker(words)).map((part, i) => i % 2 ? el("mark", { text: part }) : part);
 }
 function snippet(p, words) {
-  const low = p.text.toLowerCase(); let at = -1;
-  for (const w of words) { const i = low.indexOf(w); if (i >= 0 && (at < 0 || i < at)) at = i; }
+  const at = words.length ? p.text.search(marker(words)) : -1;
   if (at < 0) return hl(p.desc, words);
   const from = Math.max(0, at - 60), to = Math.min(p.text.length, at + 120);
   return [from ? "… " : "", ...hl(p.text.slice(from, to).trim(), words), to < p.text.length ? " …" : ""];
 }
-function search(q, data) {
-  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
-  return words.length ? data.map(p => {
-    const t = p.title.toLowerCase(), d = p.desc.toLowerCase(), x = p.text.toLowerCase(), c = p.cat.toLowerCase();
-    let score = 0;
-    for (const w of words) {
-      const inT = t.includes(w), inD = d.includes(w), inX = x.includes(w), inC = c.includes(w);
-      if (!(inT || inD || inX || inC)) return null;
-      score += (inT ? 20 : 0) + (inC ? 6 : 0) + (inD ? 8 : 0) + (inX ? Math.min(10, x.split(w).length - 1) : 0);
+
+const resultRow = (p, words) => el("li", {}, el("a", { href: "/blog/" + p.slug, style: `--cc:${CAT_COLOR[p.cs] || "#ff7a45"}` },
+  el("img", { src: `/assets/blog/${p.slug}.jpg`, alt: "", loading: "lazy", width: "200", height: "105" }),
+  el("div", { class: "rt" }, el("span", { class: "rc", text: p.cat }), el("b", {}, hl(p.title, words)), el("p", {}, words.length ? snippet(p, words) : p.desc), el("small", { text: `${p.date} · ${p.mins} min read` }))));
+const panelHead = t => el("h2", { class: "bs-h", text: t });
+const wordChips = list => el("div", { class: "bs-chips" }, list.map(t => el("button", { type: "button", class: "bs-chip", "data-q": t, text: t })));
+
+// Search page (/blog/search?q=...): popular words and topics first, full-text results as you type
+const EXAMPLES = ["WhatsApp scam", "iPhone update", "data breach", "stop spam calls", "passkey", "public Wi-Fi"];
+async function initSearchPage() {
+  const form = document.getElementById("sform"); if (!form) return;
+  const input = document.getElementById("sq"), clearBtn = document.getElementById("sclear"), tabs = document.getElementById("sfilters"), status = document.getElementById("sstatus"), res = document.getElementById("sres");
+  const params = new URLSearchParams(location.search), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let pick = params.get("cat") || "all", typing, sel = -1, links = [];
+  input.value = params.get("q") || "";
+  const remember = () => { const q = input.value.trim(); if (q.length > 1) store.set("rp_q", [q, ...store.get("rp_q", []).filter(x => x.toLowerCase() !== q.toLowerCase())].slice(0, 5)); };
+
+  async function draw() {
+    const q = input.value.trim(), data = await loadIndex();
+    if (q !== input.value.trim()) return; // a newer keystroke is already being handled
+    const qs = new URLSearchParams({ ...(q ? { q } : {}), ...(q && pick !== "all" ? { cat: pick } : {}) }).toString();
+    history.replaceState(null, "", "/blog/search" + (qs ? "?" + qs : ""));
+    clearBtn.hidden = !q; tabs.hidden = true; status.hidden = true;
+    const topics = new Map(); data.forEach(p => topics.set(p.cs, { label: p.cat, n: ((topics.get(p.cs) || {}).n || 0) + 1 }));
+    let parts;
+    if (!data.length) parts = [el("p", { class: "bs-note", text: "Search isn't available right now. Check your connection and reload." })];
+    else if (!q) {
+      const recent = store.get("rp_q", []);
+      parts = [...(recent.length ? [panelHead("Your recent searches"), wordChips(recent)] : []), panelHead("Popular searches"), wordChips(POPULAR),
+        panelHead("Browse topics"), el("div", { class: "bs-topics" }, [...topics].map(([k, v]) => el("a", { href: "/blog/category/" + k, style: `--cc:${CAT_COLOR[k] || "#ff7a45"}` }, el("b", { text: v.label }), el("span", { text: v.n + " articles" })))),
+        panelHead("Latest articles"), el("ul", { class: "bsearch-res" }, data.slice(0, 8).map(p => resultRow(p, [])))];
+    } else {
+      const r = find(q, data), counts = new Map(); r.list.forEach(p => counts.set(p.cs, (counts.get(p.cs) || 0) + 1));
+      if (pick !== "all" && !counts.has(pick)) pick = "all";
+      const found = pick === "all" ? r.list : r.list.filter(p => p.cs === pick);
+      const tab = (k, label, n) => el("button", { type: "button", "data-c": k, class: k === pick ? "on" : "", style: `--cc:${CAT_COLOR[k] || "#fff"}` }, label, el("i", { text: String(n) }));
+      tabs.replaceChildren(tab("all", "All", r.list.length), ...[...counts].map(([k, n]) => tab(k, topics.get(k).label, n)));
+      tabs.hidden = counts.size < 2;
+      const n = `${found.length} ${found.length === 1 ? "article" : "articles"}`;
+      status.hidden = false;
+      status.textContent = !found.length ? `Nothing about “${q}” yet. Try another word, or one of these.` : r.fixed ? `Showing ${n} for “${r.fixed}”` : r.partial ? `No article has all of those words. ${n} come close.` : `${n} for “${q}”`;
+      parts = found.length ? [el("ul", { class: "bsearch-res" }, found.map(p => resultRow(p, r.words)))] : [wordChips(POPULAR)];
     }
-    return { p, score };
-  }).filter(Boolean).sort((a, b) => b.score - a.score).map(r => r.p) : data;
-}
-function paintSel() { resLinks.forEach((a, i) => a.classList.toggle("sel", i === sel)); if (resLinks[sel]) resLinks[sel].scrollIntoView({ block: "nearest" }); }
-async function render() {
-  const q = qIn.value.trim(), data = await loadIndex();
-  if (q !== qIn.value.trim()) return; // a newer keystroke is already being handled
-  const words = q.toLowerCase().split(/\s+/).filter(Boolean), found = search(q, data);
-  resUl.replaceChildren(...found.map(p => el("li", {}, el("a", { href: "/blog/" + p.slug }, el("img", { src: `/assets/blog/${p.slug}.jpg`, alt: "", loading: "lazy", width: "84", height: "44" }),
-    el("div", { class: "rt" }, el("span", { class: "rc", text: p.cat }), el("b", {}, hl(p.title, words)), el("p", {}, q ? snippet(p, words) : p.desc))))));
-  resLinks = [...resUl.querySelectorAll("a")]; sel = resLinks.length && q ? 0 : -1; paintSel();
-  const msg = !data.length ? "Search isn't available right now." : q ? (found.length ? `${found.length} ${found.length === 1 ? "article" : "articles"} found` : `No articles match “${q}”. Try a shorter or different word.`) : `${data.length} articles. Type to search titles and the full text.`;
-  hintP.replaceChildren(msg, q ? el("a", { href: "/blog/search?q=" + encodeURIComponent(q), class: "bsearch-all", text: " Open search page →" }) : "");
-}
-function openSearch() {
-  if (!ov) {
-    qIn = el("input", { type: "search", placeholder: "Search articles…", autocomplete: "off", spellcheck: "false", "aria-label": "Search articles" });
-    const x = el("button", { type: "button", class: "bsearch-x", text: "Esc", "aria-label": "Close search" });
-    resUl = el("ul", { class: "bsearch-res" }); hintP = el("p", { class: "bsearch-hint", role: "status" });
-    ov = el("div", { class: "bsearch-ov", role: "dialog", "aria-modal": "true", "aria-label": "Search the blog", hidden: true },
-      el("div", { class: "bsearch-box" }, el("div", { class: "bsearch-in" }, svg("M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13m9 15.5-4.2-4.2").cloneNode(true), qIn, x), resUl, hintP));
-    ov.querySelector("svg").removeAttribute("class");
-    document.body.append(ov);
-    x.addEventListener("click", closeSearch);
-    ov.addEventListener("mousedown", e => { if (e.target === ov) closeSearch(); });
-    qIn.addEventListener("input", render);
-    qIn.addEventListener("keydown", e => {
-      if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (resLinks.length) { sel = (sel + (e.key === "ArrowDown" ? 1 : -1) + resLinks.length) % resLinks.length; paintSel(); } }
-      else if (e.key === "Enter") {
-        e.preventDefault();
-        const a = resLinks[Math.max(sel, 0)], q = qIn.value.trim();
-        if (a) location.href = a.href; else if (q) location.href = "/blog/search?q=" + encodeURIComponent(q);
-      }
-    });
-    resUl.addEventListener("mousemove", e => { const a = e.target.closest("a"); if (a) { sel = resLinks.indexOf(a); paintSel(); } });
+    res.replaceChildren(...parts);
+    links = [...res.querySelectorAll(".bsearch-res a")]; sel = -1;
   }
-  setMenu(false); lastFocus = document.activeElement;
-  ov.hidden = false; document.body.classList.add("noscroll"); qIn.value = ""; render(); qIn.focus();
+  const paint = () => { links.forEach((a, i) => a.classList.toggle("sel", i === sel)); if (links[sel]) links[sel].scrollIntoView({ block: "nearest" }); };
+  const run = q => { input.value = q; pick = "all"; draw(); scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); };
+
+  input.addEventListener("input", () => { clearTimeout(typing); typing = setTimeout(draw, 90); });
+  input.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (links.length) { sel = e.key === "ArrowDown" ? (sel + 1) % links.length : (sel <= 0 ? links.length : sel) - 1; paint(); } }
+    else if (e.key === "Escape" && input.value) { e.preventDefault(); run(""); }
+  });
+  form.addEventListener("submit", e => {
+    e.preventDefault(); remember();
+    if (sel >= 0 && links[sel]) { location.href = links[sel].href; return; }
+    draw(); if (matchMedia("(hover: none)").matches) input.blur(); // phones: put the keyboard away to show the results
+  });
+  clearBtn.addEventListener("click", () => { run(""); input.focus(); });
+  tabs.addEventListener("click", e => { const t = e.target.closest("[data-c]"); if (t) { pick = t.dataset.c; draw(); } });
+  res.addEventListener("click", e => { const word = e.target.closest("[data-q]"); if (word) { run(word.dataset.q); remember(); } else if (e.target.closest("a")) remember(); });
+  // the header's search button, on this page, brings the bar back and opens it again
+  const again = document.getElementById("bsearch");
+  if (again) again.addEventListener("click", e => { e.preventDefault(); scrollTo({ top: 0 }); form.classList.remove("open"); void form.offsetWidth; form.classList.add("open"); input.focus(); });
+
+  // the empty bar types out things you could look for
+  if (!calm) {
+    let word = 0, letters = 0, back = false;
+    const tick = () => {
+      const t = EXAMPLES[word];
+      letters += back ? -1 : 1;
+      input.placeholder = "Search “" + t.slice(0, letters) + (letters < t.length ? "|" : "”");
+      let wait = back ? 35 : 80;
+      if (!back && letters >= t.length) { back = true; wait = 1600; }
+      else if (back && letters <= 0) { back = false; word = (word + 1) % EXAMPLES.length; wait = 350; }
+      setTimeout(tick, wait);
+    };
+    setTimeout(tick, 1100);
+  }
+  await draw();
+  if (matchMedia("(hover: hover)").matches && !input.value) input.focus({ preventScroll: true });
 }
-function closeSearch() { if (!ov || ov.hidden) return; ov.hidden = true; document.body.classList.remove("noscroll"); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
-const sb = document.getElementById("bsearch");
-if (sb) sb.addEventListener("click", openSearch);
+
+// "/" goes to search from any page
 addEventListener("keydown", e => {
-  if (e.key === "Escape") { closeSearch(); setMenu(false); }
-  else if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "") && !(document.activeElement || {}).isContentEditable) { e.preventDefault(); openSearch(); }
+  if (e.key === "Escape") setMenu(false);
+  else if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "") && !(document.activeElement || {}).isContentEditable) {
+    e.preventDefault();
+    const box = document.getElementById("sq");
+    if (box) box.focus(); else location.href = "/blog/search";
+  }
 });
 
 document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => toast((await copyText(b.dataset.copy)) ? "Copied" : "Couldn't copy. Select it and copy by hand.")));
