@@ -77,7 +77,7 @@ ${PUSH_ON ? `<button type="button" class="bicon bnotify" id="bnotify" aria-label
       ${usedCats.map(([l, s]) => `<li><a href="/blog/category/${s}"${current === s ? ' aria-current="page"' : ''} style="--cc:${CAT_COLOR[s] || '#ff7a45'}"><span class="bm-ico"><svg viewBox="0 0 24 24" aria-hidden="true">${CAT_ICON[s] || ''}</svg></span>${l}<i>${count(s)}</i></a></li>`).join('')}
     </ul>
     <p class="bmenu-h">Rapid+ Blog</p>
-    <div class="bm-links"><a href="/blog/about">About</a><a href="/blog/contact">Contact</a><a href="/blog/advertise">Advertise</a><a href="/blog/rss">RSS feed</a></div>
+    <div class="bm-links"><a href="/blog/about">About</a><a href="/blog/contact">Contact</a><a href="/blog/advertise">Advertise</a></div>
     <div class="bm-gets"><a class="m-get and" href="/download-android"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2 18.5C2.3 13.2 6.7 9 12 9s9.7 4.2 10 9.5zM7.5 13.3a1.2 1.2 0 1 0 0 2.4a1.2 1.2 0 1 0 0-2.4zm9 0a1.2 1.2 0 1 0 0 2.4a1.2 1.2 0 1 0 0-2.4z"/><path d="M6.4 6l2.4 4.2M17.6 6l-2.4 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg><span><small>Get it for</small>Android</span></a><a class="m-get win" href="/download-windows"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8.4v8.4H3zM12.6 3H21v8.4h-8.4zM3 12.6h8.4V21H3zM12.6 12.6H21V21h-8.4z"/></svg><span><small>Get it for</small>Windows</span></a></div>
     <div class="bm-foot"><a href="https://www.facebook.com/rapidplusbrowser" target="_blank" rel="noopener">Facebook</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
   </div>
@@ -493,11 +493,10 @@ function homeFresh(h) {
   const fresh = p => newest && newest.ms - p.ms < 2 * 864e5;
   const DOT = '<span class="live-dot" aria-hidden="true"></span>';
   // release notes: split the version.json notes into sentences, one item each
-  const items = notes => String(notes || '').split(/(?<=\.)\s+(?=[A-Z])/).filter(Boolean).slice(0, 5);
+  const items = notes => String(notes || '').split(/(?<=\.)\s+(?=[A-Z])/).filter(Boolean).slice(0, 3);
   const AND_I = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2 18.5C2.3 13.2 6.7 9 12 9s9.7 4.2 10 9.5zM7.5 13.3a1.2 1.2 0 1 0 0 2.4a1.2 1.2 0 1 0 0-2.4zm9 0a1.2 1.2 0 1 0 0 2.4a1.2 1.2 0 1 0 0-2.4z"/><path d="M6.4 6l2.4 4.2M17.6 6l-2.4 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>';
   const WIN_I = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8.4v8.4H3zM12.6 3H21v8.4h-8.4zM3 12.6h8.4V21H3zM12.6 12.6H21V21h-8.4z"/></svg>';
-  const DOWN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v13M6 12l6 6 6-6"/></svg>';
-  const rel = (kind, icon, name, ver, notes, href) => `<div class="rel ${kind}"><span class="rel-mark">${icon}</span><div class="rel-top"><span class="rel-pi">${icon}</span><div><b>${name}</b><span class="tag">Latest version</span></div></div><div class="rel-ver">${esc(ver)}</div><ul>${items(notes).map(x => `<li>${esc(x)}</li>`).join('')}</ul><a class="getbtn ${kind}" href="${href}"><span class="gi">${icon}</span><span class="gt"><small>Get Rapid+ for</small><b>${name}</b></span><span class="ga">${DOWN}</span></a></div>`;
+  const rel = (kind, icon, name, ver, notes, href) => `<div class="rel ${kind}"><b class="rel-name">${name}</b><span class="rel-meta">Version ${esc(ver)} · Free</span><i class="rel-line"></i><ul>${items(notes).map(x => `<li>${esc(x)}</li>`).join('')}</ul><a class="getbtn ${kind}" href="${href}">${icon}<b>Download for ${name}</b></a></div>`;
   const whats = `<!--whatsnew--><section id="whats-new"><div class="wrap">
   <div class="center"><div class="eyebrow">Get Rapid+</div><h2 class="title">One browser, two apps</h2><p class="sub">The latest versions and what changed in them.</p></div>
   <div class="rels">${rel('and', AND_I, 'Android', and, v.notes, '/download-android')}${rel('win', WIN_I, 'Windows', win, (v.desktop || {}).notes, (v.desktop || {}).url || '/download-windows')}</div>
