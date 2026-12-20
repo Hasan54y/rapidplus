@@ -295,6 +295,10 @@ async function initListing() {
   }
 }
 
+// on narrow screens the chosen category tab may be off to the side: bring it into view
+function showTab(box) { const on = box && box.querySelector("a.on"); if (on) box.scrollLeft = on.offsetLeft - box.offsetLeft - 40; }
+showTab(document.querySelector(".cats-m"));
+
 // Search page (/blog/search?q=...): full-text results, category filter
 async function initSearchPage() {
   const form = document.getElementById("sform"); if (!form) return;
@@ -311,6 +315,7 @@ async function initSearchPage() {
     const link = (k, l, n) => el("a", { href: "/blog/search?" + new URLSearchParams({ ...(q ? { q } : {}), ...(k !== "all" ? { cat: k } : {}) }), class: k === cat ? "on" : "", "data-c": k }, l, el("i", { text: String(n) }));
     filters.replaceChildren(link("all", "All", all.length), ...[...cats].map(([k, v]) => link(k, v.label, v.n)));
     filters.hidden = cats.size < 2;
+    showTab(filters);
     status.textContent = !data.length ? "Search isn't available right now." : q ? (found.length ? `${found.length} ${found.length === 1 ? "article" : "articles"} for “${q}”` : `No articles match “${q}”. Try a shorter or different word, or browse a category from the menu.`) : `All ${data.length} articles. Type above to search titles and the full text.`;
     res.replaceChildren(...found.map(p => el("div", { class: "pitem" },
       el("a", { class: "pthumb", href: "/blog/" + p.slug, tabindex: "-1", "aria-hidden": "true" }, el("img", { src: `/assets/blog/${p.slug}.jpg`, alt: "", loading: "lazy", width: "1200", height: "630" })),

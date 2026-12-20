@@ -138,13 +138,16 @@ table.cmp td:first-child{font-weight:700;width:30%}
 .blogtop{padding:34px 0 6px}
 .blogtop h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1px;line-height:1.1;margin:0 0 8px}
 .blogtop p{color:var(--muted);margin:0 0 20px;font-size:16.5px;max-width:620px}
-.cats{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;margin:0 -2px;scrollbar-width:none;border-bottom:1px solid var(--line)}
+/* category tabs: plain words, a coloured line under the chosen one */
+.cats{display:flex;gap:26px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;border-bottom:1px solid var(--line)}
 .cats::-webkit-scrollbar{display:none}
-.cats a{flex:none;display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:700;font-size:14px;white-space:nowrap;transition:background .15s ease,border-color .15s ease,color .15s ease}
-.cats a i{font-style:normal;font-weight:700;font-size:12px;color:var(--muted);background:var(--bg2);border-radius:999px;padding:1px 8px}
-.cats a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
-.cats a.on{background:var(--heat);border-color:transparent;color:#fff;box-shadow:0 8px 20px -8px rgba(240,56,74,.6)}
-.cats a.on i{background:rgba(255,255,255,.24);color:#fff}
+.cats a{--cc:#fff;position:relative;flex:none;display:inline-flex;align-items:baseline;gap:6px;padding:12px 0 15px;color:var(--muted);font-weight:600;font-size:15.5px;white-space:nowrap;transition:color .15s ease}
+.cats a i{font-style:normal;font-size:12px;opacity:.7}
+.cats-m a i{display:none}
+.cats a:hover,.cats a.on{color:#fff;text-decoration:none}
+.cats a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--cc);transform:scaleX(0);transform-origin:left;transition:transform .25s ease,opacity .25s ease}
+.cats a:hover::after{transform:none;opacity:.45}
+.cats a.on::after{transform:none;opacity:1}
 .bloglist{padding-top:26px}
 .bloglist .feature-post{margin-bottom:0}
 
@@ -229,9 +232,12 @@ table.cmp td:first-child{font-weight:700;width:30%}
 
 /* Header: category links, search icon, burger menu */
 .bnav .wrap{gap:18px}
-.bnav-cats{display:flex;align-items:center;gap:2px;margin-left:10px}
-.bnav-cats a{color:var(--muted);font-weight:600;font-size:14.5px;padding:8px 11px;border-radius:10px;white-space:nowrap}
-.bnav-cats a:hover{background:var(--bg2);color:var(--text);text-decoration:none}
+.bnav-cats{display:flex;align-self:stretch;gap:2px;margin-left:10px}
+.bnav-cats a{--cc:#fff;position:relative;display:flex;align-items:center;color:var(--muted);font-weight:600;font-size:14.5px;padding:0 9px;white-space:nowrap;transition:color .15s ease}
+.bnav-cats a::after{content:"";position:absolute;left:9px;right:9px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--cc);transform:scaleX(0);transform-origin:left;transition:transform .25s ease,opacity .25s ease}
+.bnav-cats a:hover,.bnav-cats a[aria-current]{color:#fff;text-decoration:none}
+.bnav-cats a:hover::after{transform:none;opacity:.45}
+.bnav-cats a[aria-current]::after{transform:none;opacity:1}
 .bicon{width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:12px;background:transparent;color:var(--text);cursor:pointer;padding:0;transition:background .15s ease}
 .bicon:hover{background:var(--bg2)}
 .bicon:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -333,7 +339,6 @@ body.noscroll{overflow:hidden}
 .contact-card .email{font-size:clamp(18px,3.4vw,24px);font-weight:800;letter-spacing:-.4px;overflow-wrap:anywhere}
 
 /* ===== Blog home, category and search pages ===== */
-.bnav-cats a[aria-current]{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
 .homegrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:44px;align-items:start}
 .homemain{min-width:0}
 .homemain .feature-post{margin-bottom:6px}
@@ -402,7 +407,6 @@ body.noscroll{overflow:hidden}
 .bigsearch input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:18px;font-weight:600;color:var(--text);padding:10px 0}
 .bigsearch input::-webkit-search-cancel-button{display:none}
 .bigsearch .btn{padding:12px 22px}
-.searchpage .cats{border-bottom:0;padding-bottom:4px}
 .sstatus{margin:12px 0 0;font-size:15px;color:var(--muted)}
 .searchpage .pagebody p,.searchpage .ptxt p{font-size:15px}
 @media(max-width:480px){.bigsearch .btn{display:none}.bigsearch input{font-size:17px}}
@@ -522,7 +526,7 @@ body.noscroll{overflow:hidden}
 @media(min-width:981px){.blogtop.slim{padding:14px 0 0}}
 /* six longer category names: keep the brand on one line and tighten the nav on mid-size screens */
 .bbrand{white-space:nowrap;flex:none}
-@media(min-width:981px) and (max-width:1240px){.bnav-cats{margin-left:0}.bnav-cats a{font-size:13px;padding:8px 7px}}
+@media(min-width:981px) and (max-width:1240px){.bnav-cats{margin-left:0}.bnav-cats a{font-size:13px;padding:0 7px}.bnav-cats a::after{left:7px;right:7px}}
 @media(min-width:981px) and (max-width:1100px){.bnav-dl{display:none}}
 
 /* article alerts: bell in the header and its small panel */
@@ -753,7 +757,6 @@ body.noscroll{overflow:hidden}
 .v:hover{background:rgba(255,255,255,.09)}
 .sh.x{border-color:rgba(255,255,255,.28)}
 header.bnav{border-bottom:1px solid var(--line)}
-.bnav-cats a:hover{color:var(--link)}
 .bmenu{background:var(--bg)}
 
 /* ad with a screen video: bigger front phone so the captions in the video can be read */
@@ -776,12 +779,8 @@ header.bnav{border-bottom:1px solid var(--line)}
 }
 
 /* ===== premium layer: pure black, loud headlines, each topic in its own colour ===== */
-.bnav .wrap{gap:12px}.bnav-cats a{padding-left:9px;padding-right:9px}
+.bnav .wrap{gap:12px}
 
-.cats{gap:10px;padding-bottom:18px}
-.cats a{--cc:#fff;padding:11px 18px;font-size:14.5px;background:#08080a;border-color:rgba(255,255,255,.11)}
-.cats a:hover{border-color:var(--cc);color:#fff}
-.cats a.on{background:var(--cc);color:#000;box-shadow:none}.cats a.on i{background:rgba(0,0,0,.16);color:#000}
 .blogtop.slim{padding-top:22px}
 
 .hhero-main{position:relative;border-radius:30px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,#0a0a0d,#050506);transition:border-color .35s,box-shadow .35s,transform .45s cubic-bezier(.2,.9,.2,1)}

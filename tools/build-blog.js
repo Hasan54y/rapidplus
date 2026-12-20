@@ -60,7 +60,7 @@ const count = c => posts.filter(p => p.cs === c).length;
 const BRAND = '<a class="bbrand" href="/blog/" aria-label="Rapid+ Blog"><span class="blg" aria-hidden="true"><span class="blg-k"><i>R</i><i>A</i><i>P</i><i>I</i><i>D</i><b>+</b></span><span class="blg-w">Bl<img src="/assets/logo.png" alt="">g</span></span></a>';
 const header = current => `<header class="bnav" id="bnav"><div class="wrap">
   ${BRAND}
-  <nav class="bnav-cats" aria-label="Categories">${usedCats.map(([l, s]) => `<a href="/blog/category/${s}"${current === s ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
+  <nav class="bnav-cats" aria-label="Categories"><a href="/blog/"${current === 'all' ? ' aria-current="page"' : ''}>All</a>${usedCats.map(([l, s]) => `<a href="/blog/category/${s}"${current === s ? ' aria-current="page"' : ''} style="--cc:${CAT_COLOR[s] || '#ff7a45'}">${l}</a>`).join('')}</nav>
   <div class="bnav-r">
 ${PUSH_ON ? `<button type="button" class="bicon bnotify" id="bnotify" aria-label="Get an alert for new articles" title="Get an alert for new articles" hidden>${I_BELL}</button>` : ''}
     <button type="button" class="bicon" id="bsearch" aria-label="Search articles" title="Search (press /)">${I_SEARCH}</button>
@@ -255,7 +255,7 @@ function homeSections() {
 write(path.join(dir, 'index.html'), shell({
   title: 'Rapid+ Blog (Rapid Plus Blog): Browser Privacy and Security',
   desc: 'Rapid Plus Blog from the team behind Rapid+ Browser: researched guides on browser privacy, security news, VPNs, fingerprinting, passkeys and how the web works.',
-  canonical: '/blog/', ...ogFor('blog-home', 'Rapid+ Blog'), bodyClass: 'hub',
+  canonical: '/blog/', ...ogFor('blog-home', 'Rapid+ Blog'), bodyClass: 'hub', current: 'all',
   ld: [{ '@context': 'https://schema.org', '@type': 'Blog', name: 'Rapid+ Blog', alternateName: ['Rapid Plus Blog', 'RapidPlus Blog'], description: 'Researched guides on browser privacy, security and how the web works, from the team behind Rapid+ Browser.', inLanguage: 'en', url: SITE + '/blog/', publisher, blogPost: posts.map(p => ({ '@type': 'BlogPosting', headline: p.title, url: `${SITE}/blog/${p.slug}` })) }, crumbLd(['Home', '/'], ['Blog', '/blog/'])],
   body: `<section class="blogtop slim"><div class="wrap">
   <h1 class="sr-only">Rapid+ Blog: latest articles</h1>
