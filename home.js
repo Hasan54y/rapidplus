@@ -8,7 +8,7 @@
 
   // the mark: whole for the last screen, three separate blades on the first
   const blade = (i, id) => `<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="250" y1="60" x2="440" y2="340"><stop offset="0" stop-color="${COL[i][0]}"/><stop offset="1" stop-color="${COL[i][1]}"/></linearGradient></defs><g><path d="${D}" fill="url(#${id})" transform="translate(256 256) scale(1.29) translate(-256 -256) rotate(${i * 120} 256 256)"/></g>`;
-  $('#end .logo').innerHTML = [0, 1, 2].map(i => blade(i, 'hx-end' + i)).join('');
+  const endLogo = $('#end .logo'); if (endLogo) endLogo.innerHTML = [0, 1, 2].map(i => blade(i, 'hx-end' + i)).join('');
   const arc = (r, from, len, c) => `<g><circle cx="200" cy="200" r="${r}" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" pathLength="360" stroke-dasharray="${len} ${360 - len}" stroke-dashoffset="${-from}"/><circle cx="200" cy="200" r="${r}" fill="none" stroke="rgba(255,255,255,.07)"/></g>`;
   $$('.hx .ring').forEach(svg => { svg.innerHTML = arc(138, 0, 110, '#f0384a') + arc(164, 130, 90, '#2f6bff') + arc(192, 250, 75, '#ffb612'); });
 
@@ -19,9 +19,10 @@
 
   function hero(p) {
     const w = $('#hx-hero .pin').clientWidth, h = $('#hx-hero .pin').clientHeight, narrow = innerWidth <= 900;
+    const inner = 'inner' in $('#hx-hero').dataset;
     const split = smooth(span(p, .1, .32)), join = smooth(span(p, .68, .86)), apart = split * (1 - join);
-    const size = narrow ? Math.min(w * .66, h * .3) : Math.min(w * .26, h * .4);
-    const cx = w / 2, cy = lerp(h * (narrow ? .31 : .34), h * .38, join);
+    const size = inner ? (narrow ? Math.min(w * .46, h * .2) : Math.min(w * .2, h * .27)) : narrow ? Math.min(w * .66, h * .3) : Math.min(w * .26, h * .4);
+    const cx = w / 2, cy = lerp(h * (inner ? (narrow ? .24 : .26) : narrow ? .31 : .34), h * .38, join);
     blades.forEach((b, i) => {
       const small = narrow ? Math.min(w * .42, h * .18) : Math.min(w * .2, h * .3);
       const tx = narrow ? w * .15 : w * [.19, .5, .81][i], ty = narrow ? 92 + (h - 100) / 3 * (i + .5) : h * .27;
@@ -47,20 +48,20 @@
       $('u', c).style.transform = `scaleX(${smooth(span(p, from, from + .14))})`;
       $$('li', c).forEach((li, n) => { const k = smooth(span(p, from + .05 + n * .028, from + .11 + n * .028)); li.style.opacity = k; li.style.transform = `translateX(${(1 - k) * 18}px)`; });
     });
-    const show = (id, o, y) => { const e = $(id); e.style.opacity = o; e.style.translate = `0 ${y}px`; e.style.visibility = o < .03 ? 'hidden' : 'visible'; };
+    const show = (id, o, y) => { const e = $(id); if (!e) return; e.style.opacity = o; e.style.translate = `0 ${y}px`; e.style.visibility = o < .03 ? 'hidden' : 'visible'; };
     const gone = span(p, .06, .16), back = smooth(span(p, .83, .93));
     show('#hx-h1', 1 - gone, -gone * 50);
     show('#hx-h3', back, (1 - back) * 50);
-    $('.hx .cue').style.opacity = 1 - span(p, 0, .05);
+    if ($('.hx .cue')) $('.hx .cue').style.opacity = 1 - span(p, 0, .05);
   }
 
   const ROWS = [['IP ADDRESS', '203.0.113.24', 'Your proxy'], ['TIME ZONE', 'Where you are', 'London'], ['DEVICE', 'Your phone', 'Chrome on a PC'], ['WEBRTC', 'Can reveal IP', 'Hidden'], ['TRACKERS', 'Listening', 'Blocked']];
-  $('.hx .pass').innerHTML = ROWS.map(([k, a, b]) => `<div class="r">${k}<div class="v"><div><span>${a}</span><span class="new">${b}</span></div></div></div>`).join('');
-  $('.hx .fan').innerHTML = [['W', 'Work', '#2f6bff'], ['S', 'Shopping', '#ffb612'], ['P', 'Personal', '#f0384a']].map(([l, n, c]) => `<div class="pane" style="--c:${c}"><div class="dot">${l}</div><b>${n}</b><small>Signed in</small><u></u><u style="width:70%"></u><u style="width:85%"></u><u style="width:55%"></u></div>`).join('');
+  if ($('.hx .pass')) $('.hx .pass').innerHTML = ROWS.map(([k, a, b]) => `<div class="r">${k}<div class="v"><div><span>${a}</span><span class="new">${b}</span></div></div></div>`).join('');
+  if ($('.hx .fan')) $('.hx .fan').innerHTML = [['W', 'Work', '#2f6bff'], ['S', 'Shopping', '#ffb612'], ['P', 'Personal', '#f0384a']].map(([l, n, c]) => `<div class="pane" style="--c:${c}"><div class="dot">${l}</div><b>${n}</b><small>Signed in</small><u></u><u style="width:70%"></u><u style="width:85%"></u><u style="width:55%"></u></div>`).join('');
   const ln = w => `<u style="width:${w}%"></u>`, junk = l => `<div class="junk">${l}</div>`;
-  $('.hx .paper').innerHTML = `<h4>The morning story</h4>${junk('ADVERTISEMENT')}${ln(100) + ln(94) + ln(97)}${junk('POP-UP')}${ln(100) + ln(88) + ln(72)}${junk('SPONSORED')}${ln(96) + ln(100) + ln(84) + ln(92) + ln(60) + ln(100) + ln(90) + ln(78) + ln(96) + ln(66)}<div class="scan"></div>`;
+  if ($('.hx .paper')) $('.hx .paper').innerHTML = `<h4>The morning story</h4>${junk('ADVERTISEMENT')}${ln(100) + ln(94) + ln(97)}${junk('POP-UP')}${ln(100) + ln(88) + ln(72)}${junk('SPONSORED')}${ln(96) + ln(100) + ln(84) + ln(92) + ln(60) + ln(100) + ln(90) + ln(78) + ln(96) + ln(66)}<div class="scan"></div>`;
   const ticks = Array.from({ length: 90 }, (_, i) => `<line x1="200" y1="14" x2="200" y2="${i % 5 ? 24 : 30}" transform="rotate(${i * 4} 200 200)"/>`).join('');
-  $('.hx .dial svg').innerHTML = `<defs><linearGradient id="hx-dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb612"/><stop offset=".5" stop-color="#f0384a"/><stop offset="1" stop-color="#2f6bff"/></linearGradient></defs><g stroke="rgba(255,255,255,.16)" stroke-width="1.5">${ticks}</g><circle cx="200" cy="200" r="150" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/><circle class="arc" cx="200" cy="200" r="150" fill="none" stroke="url(#hx-dg)" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 200 200)"/><g class="wave" stroke="url(#hx-dg)" stroke-width="4" stroke-linecap="round">${Array.from({ length: 23 }, (_, i) => `<line x1="${112 + i * 8}" x2="${112 + i * 8}" y1="270" y2="270"/>`).join('')}</g>`;
+  if ($('.hx .dial')) $('.hx .dial svg').innerHTML = `<defs><linearGradient id="hx-dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb612"/><stop offset=".5" stop-color="#f0384a"/><stop offset="1" stop-color="#2f6bff"/></linearGradient></defs><g stroke="rgba(255,255,255,.16)" stroke-width="1.5">${ticks}</g><circle cx="200" cy="200" r="150" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/><circle class="arc" cx="200" cy="200" r="150" fill="none" stroke="url(#hx-dg)" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 200 200)"/><g class="wave" stroke="url(#hx-dg)" stroke-width="4" stroke-linecap="round">${Array.from({ length: 23 }, (_, i) => `<line x1="${112 + i * 8}" x2="${112 + i * 8}" y1="270" y2="270"/>`).join('')}</g>`;
 
   const state = (sec, text, good) => { const e = $('.state', sec); if (e.textContent !== text) { e.textContent = text; e.classList.toggle('good', good); } };
   const ART = {
@@ -95,24 +96,24 @@
   };
 
   // one clock drives everything that is on screen
-  const eased = new Map(), tall = $$('.hx .tall'), top = $('.hx'), end = $('#end');
+  const eased = new Map(), tall = $$('.hx .tall, .hx .short'), top = $('.hx'), end = $('#end');
   function frame(t) {
     for (const sec of tall) {
       const r = sec.getBoundingClientRect(); if (r.bottom < -100 || r.top > innerHeight + 100) continue;
-      const goal = clamp(-r.top / Math.max(1, r.height - innerHeight)), was = eased.has(sec) ? eased.get(sec) : goal, p = was + (goal - was) * .12;
+      const goal = sec.classList.contains('short') ? 0 : clamp(-r.top / Math.max(1, r.height - innerHeight)), was = eased.has(sec) ? eased.get(sec) : goal, p = was + (goal - was) * .12;
       eased.set(sec, p);
       if (sec.id === 'hx-hero') hero(p);
       else { ART[sec.dataset.art](sec, p, t); $('.meter b', sec).style.transform = `scaleX(${p})`; }
     }
     // the phone download bar would cover these scenes
-    document.body.classList.toggle('no-dlbar', top.getBoundingClientRect().bottom > innerHeight * .4 || end.getBoundingClientRect().top < innerHeight);
+    document.body.classList.toggle('no-dlbar', top.getBoundingClientRect().bottom > innerHeight * .4 || !!end && end.getBoundingClientRect().top < innerHeight);
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 
-  $('.hx .dots').innerHTML = Array.from({ length: 10 }, (_, i) => `<i style="animation-delay:${i * .16}s">&bull;</i>`).join('');
+  if ($('.hx .dots')) $('.hx .dots').innerHTML = Array.from({ length: 10 }, (_, i) => `<i style="animation-delay:${i * .16}s">&bull;</i>`).join('');
   $$('.hx .ghost-list span').forEach((s, i) => s.style.animationDelay = i * .25 + 's');
   const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('wait'); e.target.classList.add('in'); seen.unobserve(e.target); } }), { threshold: .2 });
   $$('.hx .cell').forEach((c, i) => { c.classList.add('wait'); c.style.animationDelay = (i % 3) * .08 + 's'; seen.observe(c); c.onpointermove = e => { const r = c.getBoundingClientRect(); c.style.setProperty('--x', e.clientX - r.left + 'px'); c.style.setProperty('--y', e.clientY - r.top + 'px'); }; });
-  $('.hx [data-go]').onclick = e => { e.preventDefault(); $('.hx .chapter').scrollIntoView({ behavior: 'smooth' }); };
+  const how = $('.hx [data-go]'); if (how) how.onclick = e => { e.preventDefault(); $('.hx .chapter').scrollIntoView({ behavior: 'smooth' }); };
 })();
