@@ -149,11 +149,11 @@ const html = (p, logo, i) => {
   const { tone, side, pattern } = c === LOGO[2] ? { ...look(p, i), tone: 'light' } : look(p, i);
   const platforms = p.visual.platforms ? `<div class="plat">${p.visual.platforms.map(x => `<span>${x}</span>`).join('')}</div>` : '';
   return `<!doctype html><html><head><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&display=block">
 <style>
 :root{--c:${c}}
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1200px;height:630px;overflow:hidden;position:relative;font-family:'Plus Jakarta Sans',Segoe UI,sans-serif}
+body{width:1200px;height:630px;overflow:hidden;position:relative;font-family:'Geist',Segoe UI,sans-serif}
 body.deep{color:#fff;background:linear-gradient(${side === 'right' ? 115 : 245}deg,color-mix(in srgb,var(--c) 30%,#08060c) 0%,color-mix(in srgb,var(--c) 62%,#0c0912) 55%,var(--c) 100%)}
 body.light{color:#17131d;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 5%,#fff),color-mix(in srgb,var(--c) 24%,#fff))}
 body.block{color:#fff;background:#0e0c13}
@@ -268,7 +268,7 @@ function setTags(p) {
     // the home page has its own light picture
     if (p.name === 'home') {
       await page.setContent(shareCard(logo), { waitUntil: 'load', timeout: 60000 });
-      await page.evaluate(() => Promise.all(['500', '700', '800'].map(w => document.fonts.load(w + ' 20px "Plus Jakarta Sans"'))));
+      await page.evaluate(() => Promise.all(['500', '700', '800'].map(w => document.fonts.load(w + ' 20px "Geist"'))));
       await page.evaluate(() => document.fonts.ready);
       await page.screenshot({ path: path.join(outDir, 'home.jpg'), type: 'jpeg', quality: 92 });
       await page.screenshot({ path: path.join(root, 'assets', 'og-image.png') });
@@ -277,7 +277,7 @@ function setTags(p) {
     }
     await page.setContent(html(p, logo, pages.indexOf(p)), { waitUntil: 'load', timeout: 60000 });
     // the web font has to be there before the text is measured
-    await page.evaluate(() => Promise.all(['500', '700', '800'].map(w => document.fonts.load(w + ' 20px "Plus Jakarta Sans"'))));
+    await page.evaluate(() => Promise.all(['500', '700', '800'].map(w => document.fonts.load(w + ' 20px "Geist"'))));
     const fits = await page.evaluate(async () => {
       await document.fonts.ready;
       const h = document.querySelector('h1'), box = document.querySelector('.text');

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chrome Now Asks Before Opening HTTP Sites | Rapid+ Blog</title>
 <meta name="description" content="Chrome 154 now asks before opening public sites without HTTPS. What the warning means, what is exempt, how to turn it off and why certificates expire sooner.">
-<meta name="theme-color" content="#14100e">
+<meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://rapidplusbrowser.online/blog/chrome-https-by-default">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Rapid+ Blog">
@@ -20,10 +20,10 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When did Chrome start asking before opening HTTP sites?","acceptedAnswer":{"@type":"Answer","text":"Chrome 154 reached the stable channel on 22 September 2026. Its release notes list \"Ask before HTTP on by default\". Updates reach users gradually, so some people received it later than others. An earlier step in Chrome 147, in April 2026, covered users of Enhanced Safe Browsing."}},{"@type":"Question","name":"Does the warning mean the website is dangerous?","acceptedAnswer":{"@type":"Answer","text":"No. It means the connection to the site cannot be protected, so anyone able to watch or change your traffic could read or alter what is sent. A harmless old site can trigger it. What matters is what you do on the page, and logging in or paying on an unprotected page is the real risk."}},{"@type":"Question","name":"Will I see this warning all the time?","acceptedAnswer":{"@type":"Answer","text":"Unlikely. Google's experiment found that the median user saw fewer than one warning a week. Chrome also avoids repeating the warning for sites you visit regularly."}},{"@type":"Question","name":"Does this apply to my home router or a company intranet?","acceptedAnswer":{"@type":"Answer","text":"No. Local IP addresses, single-word hostnames and internal shortlinks are excluded, because they cannot get certificates that browsers trust. Public websites are the target of the default."}},{"@type":"Question","name":"Can I turn it off?","acceptedAnswer":{"@type":"Answer","text":"Yes. Open chrome://settings/security and switch off \"Always use secure connections\". Managed devices can be configured by an administrator with the HttpsOnlyMode policy."}},{"@type":"Question","name":"Does this affect Edge, Brave or other browsers?","acceptedAnswer":{"@type":"Answer","text":"The announcement and the release notes we read describe Chrome. Other browsers set their own defaults, so check the security settings of the browser you use rather than assuming it behaves the same."}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&display=swap">
 <link rel="alternate" type="application/rss+xml" title="Rapid+ Blog" href="/blog/feed.xml">
-<link rel="stylesheet" href="/style.css?v=4766ac76">
-<link rel="stylesheet" href="/blog.css?v=ebc8700d">
+<link rel="stylesheet" href="/style.css?v=749b1428">
+<link rel="stylesheet" href="/blog.css?v=75a8b832">
 </head>
 <body>
 <header class="bnav" id="bnav"><div class="wrap">
@@ -218,7 +218,7 @@
 if(/\.html$/.test(location.pathname)){var cp=location.pathname.replace(/index\.html$/,'').replace(/\.html$/,'')||'/';history.replaceState(null,'',cp+location.search+location.hash)}
 </script>
 <script src="/firebase-config.js?v=13587a92"></script>
-<script type="module" src="/analytics.js?v=8c282a68"></script>
+<script type="module" src="/analytics.js?v=6586f919"></script>
 <script type="module" src="/blog.js?v=0d83bd12"></script>
 <script type="module" src="/push.js?v=37ae4576"></script>
 </body></html>

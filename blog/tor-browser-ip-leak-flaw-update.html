@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tor Browser IP Leak: Which Versions Are Safe | Rapid+ Blog</title>
 <meta name="description" content="A one-click attack made Tor Browser 15.0.22 leak users' real IP addresses. What was found, which versions are fixed and how to update.">
-<meta name="theme-color" content="#14100e">
+<meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://rapidplusbrowser.online/blog/tor-browser-ip-leak-flaw-update">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Rapid+ Blog">
@@ -20,10 +20,10 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Was anyone actually unmasked by this flaw?","acceptedAnswer":{"@type":"Answer","text":"No source we read reports that. CyberInsider says Calif's report is a proof of concept and does not indicate attacks on users. Wisevoter says whether it was used before the patch was not reported."}},{"@type":"Question","name":"Is the Tor network itself broken?","acceptedAnswer":{"@type":"Answer","text":"No. The flaw was in the browser, which comes from Firefox code. The attack worked by making the browser open a connection outside Tor, not by breaking Tor's relays."}},{"@type":"Question","name":"Which version should I be on?","acceptedAnswer":{"@type":"Answer","text":"At least 15.0.23, which fixed this bug on 15 September 2026. The Tor Project released 16.0.3 on 24 November with more Firefox security fixes, so the latest version is the safest choice."}},{"@type":"Question","name":"Does just visiting a bad site leak my IP?","acceptedAnswer":{"@type":"Answer","text":"Not in this case. According to CyberInsider, the visitor had to click once because Tor Browser blocked the pop-up otherwise. Other bugs could work differently, which is why updates matter."}},{"@type":"Question","name":"Does regular Firefox need an update too?","acceptedAnswer":{"@type":"Answer","text":"Mozilla fixed the Streams bug in Firefox ESR 140.16, announced on 15 September 2026. If your Firefox updates automatically, it has long since moved past that version. You can check under Help, About Firefox."}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&display=swap">
 <link rel="alternate" type="application/rss+xml" title="Rapid+ Blog" href="/blog/feed.xml">
-<link rel="stylesheet" href="/style.css?v=4766ac76">
-<link rel="stylesheet" href="/blog.css?v=ebc8700d">
+<link rel="stylesheet" href="/style.css?v=749b1428">
+<link rel="stylesheet" href="/blog.css?v=75a8b832">
 </head>
 <body>
 <header class="bnav" id="bnav"><div class="wrap">
@@ -180,7 +180,7 @@
 if(/\.html$/.test(location.pathname)){var cp=location.pathname.replace(/index\.html$/,'').replace(/\.html$/,'')||'/';history.replaceState(null,'',cp+location.search+location.hash)}
 </script>
 <script src="/firebase-config.js?v=13587a92"></script>
-<script type="module" src="/analytics.js?v=8c282a68"></script>
+<script type="module" src="/analytics.js?v=6586f919"></script>
 <script type="module" src="/blog.js?v=0d83bd12"></script>
 <script type="module" src="/push.js?v=37ae4576"></script>
 </body></html>

@@ -111,7 +111,7 @@ const shell = ({ title, desc, canonical, robots, ogImage, ogAlt, ld, current, bo
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="theme-color" content="#0c0d14">
+<meta name="theme-color" content="#000000">
 <link rel="canonical" href="${SITE}${canonical}">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Rapid+ Blog">
@@ -123,7 +123,7 @@ const shell = ({ title, desc, canonical, robots, ogImage, ogAlt, ld, current, bo
 ${(ld || []).map(j => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&display=swap">
 ${RSS_LINK}
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/blog.css">

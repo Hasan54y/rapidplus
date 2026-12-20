@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI Browsers and Prompt Injection Explained | Rapid+ Blog</title>
 <meta name="description" content="Hidden text on a web page can steer an AI browser that acts as you. How indirect prompt injection works, a documented case, and habits that reduce the risk.">
-<meta name="theme-color" content="#14100e">
+<meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://rapidplusbrowser.online/blog/ai-browser-prompt-injection">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Rapid+ Blog">
@@ -20,10 +20,10 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is a normal browser affected?","acceptedAnswer":{"@type":"Answer","text":"Not by this problem. Indirect prompt injection needs an AI assistant that reads pages and can act. Browsers without one do not have that attack surface, though they have other risks such as the zero-day bugs we covered earlier."}},{"@type":"Question","name":"Has this been used against real people?","acceptedAnswer":{"@type":"Answer","text":"The cases we read about are research demonstrations by security teams and were disclosed to the vendors. We did not find evidence in those reports of attacks on real users."}},{"@type":"Question","name":"Can a company fully fix it?","acceptedAnswer":{"@type":"Answer","text":"Brave describes it as an unsolved problem across AI browsers. Mitigations reduce the risk but, according to the researchers, do not remove it."}},{"@type":"Question","name":"Are summaries safe?","acceptedAnswer":{"@type":"Answer","text":"Safer than actions, but not risk-free. In Brave's Comet example, a summary request was the trigger. The danger depends on what tools the assistant can use afterwards."}},{"@type":"Question","name":"What is the single best habit?","acceptedAnswer":{"@type":"Answer","text":"Do not give an assistant access to accounts you cannot afford to lose, and approve actions yourself."}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&display=swap">
 <link rel="alternate" type="application/rss+xml" title="Rapid+ Blog" href="/blog/feed.xml">
-<link rel="stylesheet" href="/style.css?v=4766ac76">
-<link rel="stylesheet" href="/blog.css?v=ebc8700d">
+<link rel="stylesheet" href="/style.css?v=749b1428">
+<link rel="stylesheet" href="/blog.css?v=75a8b832">
 </head>
 <body>
 <header class="bnav" id="bnav"><div class="wrap">
@@ -175,7 +175,7 @@
 if(/\.html$/.test(location.pathname)){var cp=location.pathname.replace(/index\.html$/,'').replace(/\.html$/,'')||'/';history.replaceState(null,'',cp+location.search+location.hash)}
 </script>
 <script src="/firebase-config.js?v=13587a92"></script>
-<script type="module" src="/analytics.js?v=8c282a68"></script>
+<script type="module" src="/analytics.js?v=6586f919"></script>
 <script type="module" src="/blog.js?v=0d83bd12"></script>
 <script type="module" src="/push.js?v=37ae4576"></script>
 </body></html>

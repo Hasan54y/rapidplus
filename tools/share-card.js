@@ -5,11 +5,11 @@
 const chip = (label, colour, x, y) => `<div class="chip" style="left:${x}px;top:${y}px"><i style="background:${colour}"></i>${label}</div>`;
 
 module.exports = icon => `<!doctype html><html><head><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&display=block">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1200px;height:630px;overflow:hidden;position:relative;color:#16121c;font-family:'Plus Jakarta Sans',Segoe UI,sans-serif;
-  background:radial-gradient(620px 460px at 76% 48%,rgba(255,120,60,.14),transparent 70%),linear-gradient(180deg,#fffdfb,#fff3ea)}
+body{width:1200px;height:630px;overflow:hidden;position:relative;color:#16121c;font-family:'Geist',Segoe UI,sans-serif;
+  background:radial-gradient(620px 460px at 76% 48%,rgba(240,56,74,.14),transparent 70%),linear-gradient(180deg,#fffdfb,#fff3ea)}
 .orbit{position:absolute;left:0;top:0}
 .brand{position:absolute;left:84px;top:66px;display:flex;align-items:center;gap:13px;font-size:28px;font-weight:800;letter-spacing:-.6px}
 .brand img{width:46px;height:46px;border-radius:13px}
@@ -18,7 +18,7 @@ b{color:#ff5a3c}
 h1{font-size:70px;line-height:1.1;letter-spacing:-2.6px;font-weight:800}
 p{margin-top:24px;font-size:24px;line-height:1.55;font-weight:500;color:#6d6877;width:520px}
 .url{position:absolute;left:84px;bottom:60px;font-size:20px;font-weight:600;color:#9a95a3}
-.icon{position:absolute;left:792px;top:197px;width:236px;height:236px;border-radius:58px;box-shadow:0 44px 70px -30px rgba(240,80,50,.45),0 0 0 14px rgba(255,255,255,.75),0 0 0 15px rgba(22,18,28,.05)}
+.icon{position:absolute;left:792px;top:197px;width:236px;height:236px;border-radius:58px;box-shadow:0 44px 70px -30px rgba(240,56,74,.45),0 0 0 14px rgba(255,255,255,.75),0 0 0 15px rgba(22,18,28,.05)}
 .chip{position:absolute;display:flex;align-items:center;gap:11px;padding:13px 22px 13px 18px;border-radius:99px;background:#fff;border:1px solid #f0e2d6;
   font-size:19px;font-weight:700;box-shadow:0 18px 30px -20px rgba(60,20,10,.22)}
 .chip i{width:11px;height:11px;border-radius:50%}
