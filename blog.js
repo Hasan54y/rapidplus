@@ -263,32 +263,38 @@ function textMark() {
   return (h >>> 0).toString(16).padStart(8, "0");
 }
 
-// The QR code on paper: round dots, the three corners in the logo's colours, the logo in the middle
+// The QR code on paper: upright pill shapes, three leaf-shaped corners in deep logo colours,
+// and a single part of the logo in the middle
 function qrSvg(text) {
   const q = window.qrcode(0, "Q");
   q.addData(text); q.make();
-  const n = q.getModuleCount(), hole = Math.floor(n * .22) | 1, from = (n - hole) / 2;
+  const n = q.getModuleCount(), hole = Math.floor(n * .2) | 1, from = (n - hole) / 2;
   const corner = (r, c) => (r < 7 && (c < 7 || c >= n - 7)) || (r >= n - 7 && c < 7);
   const middle = (r, c) => r >= from && r < from + hole && c >= from && c < from + hole;
-  let dots = "";
-  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++)
-    if (q.isDark(r, c) && !corner(r, c) && !middle(r, c)) dots += `M${c + .03} ${r + .5}a.47 .47 0 1 0 .94 0a.47 .47 0 1 0-.94 0`;
-  const eye = (x, y, col) => `<rect x="${x + .5}" y="${y + .5}" width="6" height="6" rx="1.8" fill="none" stroke="${col}" stroke-width="1"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3" rx=".9" fill="#111"/>`;
-  return `<svg viewBox="-1 -1 ${n + 2} ${n + 2}" aria-hidden="true"><rect x="-1" y="-1" width="${n + 2}" height="${n + 2}" fill="#fff"/><path d="${dots}" fill="#111"/>${eye(0, 0, "#d7263d")}${eye(n - 7, 0, "#1f55d9")}${eye(0, n - 7, "#a86400")}</svg>`;
+  const dark = (r, c) => r < n && q.isDark(r, c) && !corner(r, c) && !middle(r, c);
+  let bars = "";
+  for (let c = 0; c < n; c++) for (let r = 0; r < n; r++) {
+    if (!dark(r, c)) continue;
+    let end = r;
+    while (dark(end + 1, c)) end++;
+    bars += `<rect x="${c + .11}" y="${r + .06}" width=".78" height="${end - r + .88}" rx=".39"/>`;
+    r = end;
+  }
+  // a square with three round corners and one sharp one, which points to the middle
+  const leaf = (x, y, s, round, sharp, at) => {
+    const k = [0, 1, 2, 3].map(i => (i === at ? sharp : round));
+    return `M${x + k[0]} ${y}H${x + s - k[1]}Q${x + s} ${y} ${x + s} ${y + k[1]}V${y + s - k[2]}Q${x + s} ${y + s} ${x + s - k[2]} ${y + s}H${x + k[3]}Q${x} ${y + s} ${x} ${y + s - k[3]}V${y + k[0]}Q${x} ${y} ${x + k[0]} ${y}Z`;
+  };
+  const eye = (x, y, col, at) => `<path fill="${col}" fill-rule="evenodd" d="${leaf(x, y, 7, 2.6, .5, at)}${leaf(x + 1, y + 1, 5, 1.7, .35, at)}"/><path fill="${col}" d="${leaf(x + 2, y + 2, 3, 1.3, .3, at)}"/>`;
+  return `<svg viewBox="-1 -1 ${n + 2} ${n + 2}" aria-hidden="true"><rect x="-1" y="-1" width="${n + 2}" height="${n + 2}" fill="#fff"/><g fill="#0b0b0f">${bars}</g>${eye(0, 0, "#c3102f", 2)}${eye(n - 7, 0, "#1742b8", 3)}${eye(0, n - 7, "#8a5200", 1)}</svg>`;
 }
 
-function printQr(link) {
-  const byline = article.querySelector(".byline");
-  if (!byline) return;
-  const draw = () => {
-    const code = el("div", { class: "pr-qr-code" });
-    code.innerHTML = qrSvg(link);
-    code.append(el("img", { src: "/assets/logo.png", alt: "" }));
-    byline.append(el("div", { class: "pr-qr" },
-      el("div", {}, el("b", { text: "Verified original" }), el("span", { text: "Scan to open the official post" })), code));
-  };
+function printQr(holder, link) {
   const lib = el("script", { src: "/qrcode.js" });
-  lib.onload = draw;
+  lib.onload = () => {
+    holder.innerHTML = qrSvg(link);
+    holder.append(el("img", { src: "/assets/part-red.svg", alt: "" }));
+  };
   document.head.append(lib);
 }
 
@@ -307,19 +313,20 @@ function verifyPanel(mark) {
       el("p", { class: "vfy-note", text: "A QR code can be copied. If something on paper differs from this page, trust this page." }))));
 }
 
-// On paper only: a masthead with the blog's logo, a watermark of the logo's three parts, and where to find us
+// On paper only: a plain masthead, a watermark of the logo's three parts, and at the end a QR code to the original
 function printExtras(mark) {
   const url = (document.querySelector('link[rel="canonical"]') || {}).href || location.origin + location.pathname;
   const logo = document.querySelector(".bbrand .blg");
   const part = c => el("img", { src: `/assets/part-${c}.svg`, alt: "" });
   article.prepend(el("div", { class: "pr-head" }, logo ? logo.cloneNode(true) : el("b", { text: "Rapid+ Blog" }),
-    el("div", { class: "pr-site" }, el("b", { text: "rapidplusbrowser.online/blog" }), el("span", { text: "Privacy, security and the web, from the team behind Rapid+ Browser" }))));
-  article.append(el("div", { class: "pr-foot" },
-    el("div", { class: "pr-parts" }, ["yellow", "blue", "red"].map(part)),
-    el("div", {}, el("b", { text: "Read this article online" }), el("p", { class: "pr-url", text: url }),
-      el("p", { text: "Rapid+ Browser is free for Android and Windows: rapidplusbrowser.online" }),
-      el("p", { text: "© 2026 HM Dev Studio · admin@rapidplusbrowser.online" }))));
-  printQr(`${url}?p=${mark}`);
+    el("b", { class: "pr-site", text: "rapidplusbrowser.online/blog" })));
+  const code = el("div", { class: "pr-qr-code" });
+  article.append(el("div", { class: "pr-foot" }, code,
+    el("div", {}, el("b", { text: "Verified original" }), el("p", { text: "Scan to open the official post and check your copy." }),
+      el("p", { class: "pr-url", text: url }),
+      el("p", { class: "pr-small", text: "Rapid+ Browser is free for Android and Windows: rapidplusbrowser.online" }),
+      el("p", { class: "pr-small", text: "© 2026 HM Dev Studio · admin@rapidplusbrowser.online" }))));
+  printQr(code, `${url}?p=${mark}`);
   document.body.append(el("div", { class: "pr-mark", "aria-hidden": "true" }, ["yellow", "blue", "red"].map(part)));
   // answers folded on screen must be open on paper, and pictures further down must be loaded
   let folded = [];
