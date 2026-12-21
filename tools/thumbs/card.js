@@ -214,7 +214,7 @@ function altText(card) {
   return parts.join(' ').replace(/["<>]/g, '').replace(/\s+/g, ' ').trim();
 }
 
-module.exports = { CARDS, altText, cardHtml, CATS, BLOG_LOGO, D };
+module.exports = { CARDS, altText, cardHtml, CATS, BLOG_LOGO, D, ICONS, logoUri, icon };
 
 if (require.main === module) (async () => {
   const args = process.argv.slice(2), check = args.includes('--check');
