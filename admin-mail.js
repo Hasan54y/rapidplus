@@ -23,9 +23,9 @@
   // The email itself: tables and inline styles only, because mail apps ignore everything else.
   function buildEmail(v) {
     const p = "margin:0 0 16px";
-    const dots = ["#f0384a", "#2f6bff", "#ffb612"];
+    // each list line starts with one of the three logo parts (red, blue, yellow)
     const items = String(v.points).split("\n").map(x => x.trim()).filter(Boolean);
-    const list = items.length ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 18px;background:#16161b;border-radius:10px"><tr><td style="padding:16px 20px;font-family:${FONT};font-size:14.5px;line-height:1.6;color:#d8d8de">${items.map((t, i) => `<p style="margin:0 0 ${i === items.length - 1 ? 0 : 8}px"><b style="color:${dots[i % 3]}">&#9679;</b>&nbsp; ${esc(t)}</p>`).join("")}</td></tr></table>` : "";
+    const list = items.length ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 18px;background:#16161b;border-radius:10px"><tr><td style="padding:16px 20px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${items.map((t, i) => `<tr><td width="30" valign="top" style="width:30px;padding:${i === items.length - 1 ? 0 : 0}px 0 ${i === items.length - 1 ? 0 : 9}px 0"><img src="${BASE}part-${i % 3}.png" width="20" height="24" alt="" style="display:block;border:0;margin-top:1px"></td><td valign="top" style="padding:0 0 ${i === items.length - 1 ? 0 : 9}px;font-family:${FONT};font-size:14.5px;line-height:1.6;color:#d8d8de">${esc(t)}</td></tr>`).join("")}</table></td></tr></table>` : "";
     const label = v.label.trim(), heading = v.heading.trim(), greet = v.greet.trim();
     return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#000000"><tr><td align="center" class="rp-out" style="padding:20px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#0b0b0f;border-radius:14px;overflow:hidden;border:1px solid #1f1f26">
@@ -93,7 +93,7 @@
           <label class="mf"><span>Heading</span><input class="field" id="f_heading"></label>
           <label class="mf"><span>Greeting</span><input class="field" id="f_greet"></label>
           <label class="mf"><span>Main text (a blank line starts a new paragraph)</span><textarea class="field mail-ta" id="f_body" rows="8"></textarea></label>
-          <label class="mf"><span>List with coloured dots (one line each, can be empty)</span><textarea class="field mail-ta" id="f_points" rows="3"></textarea></label>
+          <label class="mf"><span>List with logo bullets (one line each, can be empty)</span><textarea class="field mail-ta" id="f_points" rows="3"></textarea></label>
           <label class="mf"><span>Text after the list (can be empty)</span><textarea class="field mail-ta" id="f_after" rows="4"></textarea></label>
           <div class="mail-grid2">
             <label class="mf"><span>Closing line</span><input class="field" id="f_bye"></label>
