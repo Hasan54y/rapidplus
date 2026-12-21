@@ -27,34 +27,34 @@
     const items = String(v.points).split("\n").map(x => x.trim()).filter(Boolean);
     const list = items.length ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 18px;background:#16161b;border-radius:10px"><tr><td style="padding:16px 20px;font-family:${FONT};font-size:14.5px;line-height:1.6;color:#d8d8de">${items.map((t, i) => `<p style="margin:0 0 ${i === items.length - 1 ? 0 : 8}px"><b style="color:${dots[i % 3]}">&#9679;</b>&nbsp; ${esc(t)}</p>`).join("")}</td></tr></table>` : "";
     const label = v.label.trim(), heading = v.heading.trim(), greet = v.greet.trim();
-    return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#000000"><tr><td align="center" style="padding:24px 0">
-<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:100%;background:#0b0b0f;border-radius:14px;overflow:hidden;border:1px solid #1f1f26">
- <tr><td style="padding:0;font-size:0;line-height:0"><img src="${BASE}banner.png" width="600" height="130" alt="Rapid+ Browser" style="display:block;border:0;width:100%;height:auto"></td></tr>
- <tr><td style="padding:32px 32px 10px;font-family:${FONT};color:#d8d8de;font-size:15px;line-height:1.65">
+    return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#000000"><tr><td align="center" class="rp-out" style="padding:20px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#0b0b0f;border-radius:14px;overflow:hidden;border:1px solid #1f1f26">
+ <tr><td style="padding:0;font-size:0;line-height:0"><img src="${BASE}banner2.png" width="600" height="150" alt="Rapid+ Browser" style="display:block;border:0;width:100%;height:auto"></td></tr>
+ <tr><td class="rp-pad" style="padding:30px 28px 8px;font-family:${FONT};color:#d8d8de;font-size:15.5px;line-height:1.65">
   ${label ? `<p style="margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#5a9bff">${esc(label)}</p>` : ""}
-  ${heading ? `<h1 style="margin:0 0 20px;font-size:24px;line-height:1.25;font-weight:800;color:#ffffff">${esc(heading)}</h1>` : ""}
+  ${heading ? `<h1 style="margin:0 0 18px;font-size:25px;line-height:1.25;font-weight:800;color:#ffffff">${esc(heading)}</h1>` : ""}
   ${greet ? `<p style="${p}">${esc(greet)}</p>` : ""}
   ${paras(v.body, p)}
   ${list}
   ${paras(v.after, p)}
   <p style="margin:10px 0 2px">${esc(v.bye)}</p>
-  <p style="margin:0 0 30px;font-weight:700;color:#ffffff">${esc(v.who)}</p>
+  <p style="margin:0 0 28px;font-weight:700;color:#ffffff">${esc(v.who)}</p>
  </td></tr>
- <tr><td style="background:#000000;border-top:1px solid #1f1f26;padding:26px 32px 22px;font-family:${FONT}">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-   <td style="vertical-align:middle;padding-right:16px">
-    <p style="margin:0 0 4px;font-size:17px;font-weight:800;color:#ffffff">Get Rapid+ Browser</p>
-    <p style="margin:0 0 16px;font-size:13.5px;line-height:1.5;color:#8a8a94">For Android and Windows. Tap the button, or scan the code with your phone.</p>
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="background:#ffffff;border-radius:99px"><a href="https://rapidplusbrowser.online/download.html" style="display:inline-block;padding:12px 26px;font-family:${FONT};font-size:14.5px;font-weight:700;color:#0a0a0c;text-decoration:none">Download Rapid+ Browser</a></td></tr></table>
-   </td>
-   <td width="124" align="right" style="vertical-align:middle;width:124px">
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="background:#ffffff;border-radius:14px;padding:6px"><img src="${BASE}qr.png" width="110" height="110" alt="QR code to download Rapid+ Browser" style="display:block;border:0"></td></tr></table>
-   </td>
+ <tr><td class="rp-pad" style="background:#000000;border-top:1px solid #1f1f26;padding:26px 28px 24px;font-family:${FONT}">
+  <p style="margin:0 0 4px;font-size:19px;line-height:1.3;font-weight:800;color:#ffffff">Get Rapid+ Browser</p>
+  <p style="margin:0 0 16px;font-size:14px;line-height:1.55;color:#9a9aa4">Free for Android and Windows.</p>
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 22px"><tr><td style="background:#ffffff;border-radius:99px"><a href="https://rapidplusbrowser.online/download.html" style="display:inline-block;padding:13px 28px;font-family:${FONT};font-size:15px;font-weight:700;color:#0a0a0c;text-decoration:none;white-space:nowrap">Download Rapid+ Browser</a></td></tr></table>
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+   <td style="background:#ffffff;border-radius:14px;padding:6px;width:100px"><img src="${BASE}qr.png" width="100" height="100" alt="QR code to download Rapid+ Browser" style="display:block;border:0"></td>
+   <td style="padding-left:16px;vertical-align:middle;font-family:${FONT};font-size:13.5px;line-height:1.55;color:#9a9aa4">Or scan this code<br>with your phone camera.</td>
   </tr></table>
-  <p style="margin:18px 0 0;font-size:12px;line-height:1.6;color:#8a8a94"><b style="color:#ffffff">Rapid+ Browser</b> by HM Dev Studio &nbsp;&middot;&nbsp; <a href="https://rapidplusbrowser.online" style="color:#7fa6ff;text-decoration:none">rapidplusbrowser.online</a> &nbsp;&middot;&nbsp; <a href="mailto:admin@rapidplusbrowser.online" style="color:#7fa6ff;text-decoration:none">admin@rapidplusbrowser.online</a></p>
+  <p style="margin:22px 0 0;font-size:12px;line-height:1.7;color:#8a8a94"><b style="color:#ffffff">Rapid+ Browser</b> by HM Dev Studio<br><a href="https://rapidplusbrowser.online" style="color:#7fa6ff;text-decoration:none">rapidplusbrowser.online</a> &nbsp;&middot;&nbsp; <a href="mailto:admin@rapidplusbrowser.online" style="color:#7fa6ff;text-decoration:none">admin@rapidplusbrowser.online</a></p>
  </td></tr>
 </table></td></tr></table>`;
   }
+
+  // What goes out by mail: a full page, so phones size it right and keep it dark.
+  const wrapDoc = inner => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>Rapid+ Browser</title><style>@media only screen and (max-width:480px){.rp-out{padding:0!important}.rp-pad{padding-left:20px!important;padding-right:20px!important}}</style></head><body style="margin:0;padding:0;background:#000000">${inner}</body></html>`;
 
   async function call(path, body) {
     const u = window.rpAuth && window.rpAuth.currentUser;
@@ -167,7 +167,7 @@
     if (!confirm(`Send this email to ${to}?\n\nSubject: ${subject}`)) return;
     msg($("mMsg"), "Sending...");
     $("mSend").disabled = $("mTest").disabled = true;
-    try { const r = await call("/send", { to, subject, html: buildEmail(V), bccMe: V.bcc }); msg($("mMsg"), "Sent to " + r.accepted.join(", "), true); await refresh(); }
+    try { const r = await call("/send", { to, subject, html: wrapDoc(buildEmail(V)), bccMe: V.bcc }); msg($("mMsg"), "Sent to " + r.accepted.join(", "), true); await refresh(); }
     catch (e) { msg($("mMsg"), "Not sent: " + e.message); }
     $("mSend").disabled = $("mTest").disabled = false;
   }
