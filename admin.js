@@ -153,6 +153,23 @@ try {
   const saved = JSON.parse(localStorage.getItem("rp_admin") || "null");
   if (saved) { S.preset = saved.preset || "7"; S.scope = ["all", "site", "blog"].includes(saved.scope) ? saved.scope : "all"; if (S.preset === "custom") { S.from = saved.from; S.to = saved.to; } }
 } catch { }
+// The dashboard's own settings (date range, scope, tab, "new since") follow the admin account, so every browser
+// shows the same view. The browser copy is only a fallback for when the account copy cannot be read.
+const PREFS = doc(db, "admin_prefs", "main");
+let prefsCache = {}, prefsTimer;
+async function loadPrefs() {
+  try { const sn = await getDoc(PREFS); if (sn.exists()) prefsCache = sn.data(); } catch { }
+  const p = prefsCache;
+  if (p.preset) {
+    S.preset = p.preset; S.scope = ["all", "site", "blog"].includes(p.scope) ? p.scope : "all";
+    if (S.preset === "custom") { S.from = p.from || null; S.to = p.to || null; }
+  }
+}
+function savePrefs(patch) {
+  Object.assign(prefsCache, patch);
+  clearTimeout(prefsTimer);
+  prefsTimer = setTimeout(() => { setDoc(PREFS, { ...prefsCache, updated: serverTimestamp() }).catch(() => { }); }, 600);
+}
 const inScope = e => S.scope === "all" || (S.scope === "blog" ? isBlogPath(e.path) : !isBlogPath(e.path));
 
 function resolveRange() {
@@ -586,7 +603,7 @@ function renderExt() {
 const B = { posts: [], comments: [], requests: [], feedback: [], subs: [], filter: "all", loaded: false };
 let seen = Date.now() - 7 * 864e5;
 try { seen = Number(localStorage.getItem("rp_admin_seen")) || seen; } catch { }
-const markSeen = () => { try { localStorage.setItem("rp_admin_seen", String(Date.now())); } catch { } };
+const markSeen = () => { const t = Date.now(); try { localStorage.setItem("rp_admin_seen", String(t)); } catch { } if (auth.currentUser) savePrefs({ seen: t }); };
 
 const SPAMRE = /(https?:|www\.|\.com|\.net|\.org|\.ru|\.xyz|\.top|\.cn|\.io|bit\.ly|casino|viagra|porn|loan offer|click here|[a-z0-9_.]+@[a-z0-9-]+\.[a-z]{2,})/i;
 function spamWhy(c) {
@@ -785,6 +802,7 @@ function syncControls() {
   $("custom").hidden = S.preset !== "custom";
   $("fromDate").value = R.from ? dayKey(R.from) : ""; $("toDate").value = dayKey(R.to);
   try { localStorage.setItem("rp_admin", JSON.stringify({ preset: S.preset, from: S.from, to: S.to, scope: S.scope })); } catch { }
+  if (auth.currentUser) savePrefs({ preset: S.preset, from: S.from || null, to: S.to || null, scope: S.scope });
 }
 $("presets").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
@@ -875,6 +893,7 @@ function setTab(t) {
   $("note").hidden = t === "startpage" || t === "mail";
   renderTodo();
   try { localStorage.setItem("rp_admin_tab", t); } catch { }
+  if (auth.currentUser && prefsCache.tab !== t) savePrefs({ tab: t });
   if (t === "startpage" && !startPageLoaded && auth.currentUser) { startPageLoaded = true; startPage.load(); }
   if (t === "mail" && auth.currentUser && window.rpMail) window.rpMail.open();
   if (location.hash.slice(1) !== t) history.replaceState(null, "", "#" + t);
@@ -890,19 +909,23 @@ fetch("version.json", { cache: "no-store" }).then(r => r.json()).then(v => {
   $("vers").hidden = false;
 }).catch(() => { });
 
-$("ignoreChk").addEventListener("change", e => { try { e.target.checked ? localStorage.setItem("rp_ignore", "1") : localStorage.removeItem("rp_ignore"); } catch { } });
+// "Don't count my visits" is kept per browser (a website cannot see another browser's storage), but it is switched
+// on again at every sign-in, so each browser you sign in to stops counting. Only an untick in that browser keeps it off.
+$("ignoreChk").addEventListener("change", e => { try { if (e.target.checked) { localStorage.setItem("rp_ignore", "1"); localStorage.removeItem("rp_ignore_off"); } else { localStorage.removeItem("rp_ignore"); localStorage.setItem("rp_ignore_off", "1"); } } catch { } });
 let timer;
-onAuthStateChanged(auth, user => {
+onAuthStateChanged(auth, async user => {
   if (user) {
     try {
-      if (!localStorage.getItem("rp_ignore_asked")) { localStorage.setItem("rp_ignore_asked", "1"); localStorage.setItem("rp_ignore", "1"); }
+      if (!localStorage.getItem("rp_ignore_off")) localStorage.setItem("rp_ignore", "1");
       $("ignoreChk").checked = localStorage.getItem("rp_ignore") === "1";
     } catch { }
+    await loadPrefs();
+    if (prefsCache.seen) seen = Math.max(seen, Number(prefsCache.seen) || 0);
   }
   $("loginView").hidden = !!user; $("dashView").hidden = !user;
   clearInterval(timer);
   if (user) {
-    let start = "overview"; try { start = location.hash.slice(1) || localStorage.getItem("rp_admin_tab") || "overview"; } catch { }
+    let start = "overview"; try { start = location.hash.slice(1) || prefsCache.tab || localStorage.getItem("rp_admin_tab") || "overview"; } catch { }
     syncControls(); setTab(start); load();
     timer = setInterval(() => { if (document.visibilityState === "visible") refreshLive(); }, 30000);
   }
