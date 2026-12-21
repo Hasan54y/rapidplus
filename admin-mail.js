@@ -41,11 +41,15 @@
   <p style="margin:0 0 28px;font-weight:700;color:#ffffff">${esc(v.who)}</p>
  </td></tr>
  <tr><td class="rp-pad" style="background:#000000;border-top:1px solid #1f1f26;padding:26px 28px 24px;font-family:${FONT}">
-  <p style="margin:0 0 6px;text-align:center;font-size:20px;line-height:1.3;font-weight:800;color:#ffffff">Get Rapid+ Browser</p>
-  <p style="margin:0 0 20px;text-align:center;font-size:14px;line-height:1.55;color:#9a9aa4">Free for Android and Windows.</p>
-  <table role="presentation" align="center" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:320px;margin:0 auto 24px"><tr><td align="center" style="background:#ffffff;border-radius:99px"><a href="https://rapidplusbrowser.online/download.html" style="display:block;padding:15px 20px;font-family:${FONT};font-size:16px;font-weight:700;color:#0a0a0c;text-decoration:none;text-align:center;white-space:nowrap">Download Rapid+ Browser</a></td></tr></table>
-  <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto"><tr><td align="center" style="background:#ffffff;border-radius:16px;padding:9px"><img src="${BASE}qr.png" width="128" height="128" alt="QR code to download Rapid+ Browser" style="display:block;border:0;margin:0 auto"></td></tr></table>
-  <p style="margin:12px 0 0;text-align:center;font-size:13px;line-height:1.55;color:#9a9aa4">Or scan this code with your phone camera.</p>
+  <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto"><tr>
+   <td valign="middle" style="background:#ffffff;border-radius:12px;padding:6px;width:88px"><img src="${BASE}qr.png" width="88" height="88" alt="QR code to download Rapid+ Browser" style="display:block;border:0"></td>
+   <td valign="middle" style="padding-left:18px;font-family:${FONT}">
+    <p style="margin:0 0 3px;font-size:16px;line-height:1.3;font-weight:800;color:#ffffff;white-space:nowrap">Get Rapid+ Browser</p>
+    <p style="margin:0 0 11px;font-size:12.5px;line-height:1.4;color:#9a9aa4">Free for Android and Windows</p>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="background:#ffffff;border-radius:99px"><a href="https://rapidplusbrowser.online/download.html" style="display:inline-block;padding:9px 22px;font-family:${FONT};font-size:13.5px;font-weight:700;color:#0a0a0c;text-decoration:none;white-space:nowrap">Download</a></td></tr></table>
+   </td>
+  </tr></table>
+  <p style="margin:10px 0 0;text-align:center;font-size:12px;line-height:1.5;color:#8a8a94">Scan the code with your phone camera, or tap Download.</p>
   <p style="margin:26px 0 0;padding-top:18px;border-top:1px solid #1f1f26;text-align:center;font-size:12px;line-height:1.7;color:#8a8a94"><b style="color:#ffffff">Rapid+ Browser</b> by HM Dev Studio<br><a href="https://rapidplusbrowser.online" style="color:#7fa6ff;text-decoration:none">rapidplusbrowser.online</a> &nbsp;&middot;&nbsp; <a href="mailto:admin@rapidplusbrowser.online" style="color:#7fa6ff;text-decoration:none">admin@rapidplusbrowser.online</a></p>
  </td></tr>
 </table></td></tr></table>`;
