@@ -9,7 +9,7 @@
   const DRAFT = "rp_mail_draft";
 
   const DEFAULTS = {
-    to: "", subject: "", label: "", heading: "", greet: "Hello,", body: "", points: "", after: "",
+    to: "", subject: "", label: "", heading: "", greet: "Hello,", body: "", points: "", after: "", btnText: "", btnUrl: "", linkText: "", linkUrl: "",
     bye: "Best regards,", who: "The Rapid+ Browser Team", bcc: true
   };
   let V = Object.assign({}, DEFAULTS);
@@ -21,6 +21,16 @@
   const paras = (text, style) => String(text).split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => `<p style="${style}">${esc(p).replace(/\n/g, "<br>")}</p>`).join("");
 
   // The email itself: tables and inline styles only, because mail apps ignore everything else.
+  // Optional big button and quiet text link, only with an https address.
+  const okUrl = u => /^https:\/\/[^\s"'<>]+$/.test(String(u || "").trim());
+  function action(v) {
+    const bt = v.btnText.trim(), bu = v.btnUrl.trim(), lt = v.linkText.trim(), lu = v.linkUrl.trim();
+    let out = "";
+    if (bt && okUrl(bu)) out += `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 20px"><tr><td style="background:#ffffff;border-radius:99px"><a href="${esc(bu)}" style="display:inline-block;padding:13px 32px;font-family:${FONT};font-size:15px;font-weight:800;color:#0a0a0c;text-decoration:none">${esc(bt)}</a></td></tr></table>`;
+    if (lt && okUrl(lu)) out += `<p style="margin:0 0 18px;font-size:14.5px;line-height:1.6"><a href="${esc(lu)}" style="color:#7fa6ff;text-decoration:underline">${esc(lt)}</a></p>`;
+    return out;
+  }
+
   function buildEmail(v) {
     const p = "margin:0 0 16px";
     // each list line starts with one of the three logo parts (red, blue, yellow)
@@ -37,6 +47,7 @@
   ${paras(v.body, p)}
   ${list}
   ${paras(v.after, p)}
+  ${action(v)}
   <p style="margin:10px 0 2px">${esc(v.bye)}</p>
   <p style="margin:0 0 28px;font-weight:700;color:#ffffff">${esc(v.who)}</p>
  </td></tr>
@@ -98,6 +109,14 @@
           <label class="mf"><span>List with logo bullets (one line each, can be empty)</span><textarea class="field mail-ta" id="f_points" rows="3"></textarea></label>
           <label class="mf"><span>Text after the list (can be empty)</span><textarea class="field mail-ta" id="f_after" rows="4"></textarea></label>
           <div class="mail-grid2">
+            <label class="mf"><span>Big button text (can be empty)</span><input class="field" id="f_btnText"></label>
+            <label class="mf"><span>Big button link (https)</span><input class="field" id="f_btnUrl" autocomplete="off"></label>
+          </div>
+          <div class="mail-grid2">
+            <label class="mf"><span>Small text link (can be empty)</span><input class="field" id="f_linkText"></label>
+            <label class="mf"><span>Small link address (https)</span><input class="field" id="f_linkUrl" autocomplete="off"></label>
+          </div>
+          <div class="mail-grid2">
             <label class="mf"><span>Closing line</span><input class="field" id="f_bye"></label>
             <label class="mf"><span>Signed by</span><input class="field" id="f_who"></label>
           </div>
@@ -116,7 +135,7 @@
           <div class="panel" style="margin-top:14px"><div class="ph"><h3>Recently sent</h3></div><div id="mRecent"></div></div>
         </div>
       </div>`;
-    for (const k of ["to", "subject", "label", "heading", "greet", "body", "points", "after", "bye", "who"]) $("f_" + k).value = V[k];
+    for (const k of ["to", "subject", "label", "heading", "greet", "body", "points", "after", "btnText", "btnUrl", "linkText", "linkUrl", "bye", "who"]) $("f_" + k).value = V[k];
     $("f_bcc").checked = !!V.bcc;
     root.querySelectorAll("[id^=f_]").forEach(el => el.addEventListener("input", onInput));
     $("mbChange").onclick = () => { $("msMsg").textContent = ""; $("mbSetup").hidden = false; $("msPass").focus(); };
@@ -130,7 +149,7 @@
   }
 
   function onInput() {
-    for (const k of ["to", "subject", "label", "heading", "greet", "body", "points", "after", "bye", "who"]) V[k] = $("f_" + k).value;
+    for (const k of ["to", "subject", "label", "heading", "greet", "body", "points", "after", "btnText", "btnUrl", "linkText", "linkUrl", "bye", "who"]) V[k] = $("f_" + k).value;
     V.bcc = $("f_bcc").checked;
     try { localStorage.setItem(DRAFT, JSON.stringify(V)); } catch { }
     paint();
