@@ -5,6 +5,7 @@ import { getFirestore, collection, query, where, orderBy, limit, startAfter, get
 
 const app = getApps().length ? getApp() : initializeApp(window.RAPID_FIREBASE || {});
 const auth = getAuth(app);
+window.rpAuth = auth; // the Email tab asks it for a sign-in token
 const db = getFirestore(app);
 const CHUNK = 5000, CAP_START = 10000, CAP_MAX = 50000;
 const $ = id => document.getElementById(id);
@@ -859,7 +860,7 @@ const startPage = StartPageEditor.mount($("startPageEditor"), {
 let startPageLoaded = false;
 
 // ---------- sections ----------
-const TABS = { overview: "Overview", activity: "Activity", visitors: "Visitors", content: "Content", inbox: "Inbox", startpage: "Start page" };
+const TABS = { overview: "Overview", activity: "Activity", visitors: "Visitors", content: "Content", inbox: "Inbox", startpage: "Start page", mail: "Email" };
 const OLD_TABS = { pages: "content", audience: "visitors", sessions: "activity", blog: "inbox" };
 function setTab(t) {
   t = OLD_TABS[t] || t;
@@ -870,11 +871,12 @@ function setTab(t) {
   document.querySelectorAll(".pane").forEach(p => { p.hidden = p.dataset.pane !== t; });
   document.querySelectorAll("#nav button").forEach(b => { const on = b.dataset.t === t; b.classList.toggle("on", on); b.setAttribute("aria-current", on ? "page" : "false"); });
   $("title").textContent = TABS[t];
-  $("filters").hidden = t === "inbox" || t === "startpage";
-  $("note").hidden = t === "startpage";
+  $("filters").hidden = t === "inbox" || t === "startpage" || t === "mail";
+  $("note").hidden = t === "startpage" || t === "mail";
   renderTodo();
   try { localStorage.setItem("rp_admin_tab", t); } catch { }
   if (t === "startpage" && !startPageLoaded && auth.currentUser) { startPageLoaded = true; startPage.load(); }
+  if (t === "mail" && auth.currentUser && window.rpMail) window.rpMail.open();
   if (location.hash.slice(1) !== t) history.replaceState(null, "", "#" + t);
 }
 $("nav").addEventListener("click", e => { const b = e.target.closest("button[data-t]"); if (b) { setTab(b.dataset.t); window.scrollTo({ top: 0 }); } });

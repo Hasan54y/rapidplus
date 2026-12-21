@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="admin.css?v=4be5e3f7">
+<link rel="stylesheet" href="admin.css?v=a35ff9d5">
 </head>
 <body>
 
@@ -54,6 +54,7 @@
       <button data-t="content"><svg class="i"><use href="#i-doc"/></svg><span>Content</span></button>
       <button data-t="inbox"><svg class="i"><use href="#i-inbox"/></svg><span>Inbox</span><em id="inboxBadge" hidden></em></button>
       <button data-t="startpage"><svg class="i"><use href="#i-grid"/></svg><span>Start page</span></button>
+      <button data-t="mail"><svg class="i"><use href="#i-mail"/></svg><span>Email</span></button>
     </nav>
     <div class="foot">
       <div class="vers" id="vers" hidden></div>
@@ -204,6 +205,7 @@
 
     <!-- Start page -->
     <section class="pane" data-pane="startpage" hidden><div id="startPageEditor"></div></section>
+    <section class="pane" data-pane="mail" hidden><div id="mailEditor"></div></section>
 
     <p class="note" id="note"></p>
     <p class="note"><button class="sbtn" id="moreBtn" hidden>Load more</button></p>
@@ -214,6 +216,7 @@
 <script src="startfeed.js?v=327610c5"></script>
 <script src="admin-upload.js?v=a7249034"></script>
 <script src="admin-startpage.js?v=977d4bec"></script>
-<script type="module" src="admin.js?v=2ac29ff2"></script>
+<script src="admin-mail.js?v=9da6cc0d"></script>
+<script type="module" src="admin.js?v=b622bb17"></script>
 </body>
 </html>
