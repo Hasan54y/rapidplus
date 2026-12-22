@@ -1,0 +1,22 @@
+name: Facebook card trigger
+
+# When a new article lands in the feed, wake the Page robot so the card goes out right away.
+on:
+  push:
+    branches: [main]
+    paths: ['blog/feed.xml']
+
+permissions:
+  contents: read
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Wait for the site to update
+        run: sleep 150
+      - name: Start the robot
+        env:
+          GH_TOKEN: ${{ secrets.RBS_DISPATCH_TOKEN }}
+        run: gh workflow run run.yml --repo Hasan54y/rapid-blog-social -f mode=auto
