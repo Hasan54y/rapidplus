@@ -2,6 +2,7 @@ name: Facebook card trigger
 
 # When a new article lands in the feed, wake the Page robot so the card goes out right away.
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths: ['blog/feed.xml']
