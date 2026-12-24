@@ -28,11 +28,24 @@
 
   const readAsDataUrl = blob => new Promise((resolve, reject) => { const f = new FileReader(); f.onload = () => resolve(f.result); f.onerror = reject; f.readAsDataURL(blob); });
 
+  /** A moving picture (animated WebP or PNG, or a GIF) has to be kept as it is: drawing it on a canvas would keep only its first frame. */
+  async function isAnimated(file) {
+    if (file.type === "image/gif") return true;
+    const head = new Uint8Array(await file.slice(0, 8192).arrayBuffer());
+    const has = tag => { const t = [...tag].map(c => c.charCodeAt(0)); for (let i = 0; i + 4 <= head.length; i++) if (t.every((b, k) => head[i + k] === b)) return true; return false; };
+    return file.type === "image/webp" ? has("ANIM") : file.type === "image/png" ? has("acTL") : false;
+  }
+
   /** A picture no wider than the start page needs, small enough to load quickly on a phone. */
   async function shrink(file, maxSide) {
     if (!/^image\/(jpeg|png|webp|gif|bmp|avif)$/.test(file.type)) throw problem("Choose a JPG, PNG or WebP picture.");
     if (file.size > 25 * 1024 * 1024) throw problem("That picture is too big. Use one under 25 MB.");
     const picture = await createImageBitmap(file).catch(() => { throw problem("That picture could not be opened."); });
+    if (await isAnimated(file)) {
+      if (file.size > 1.5 * 1024 * 1024) throw problem("That moving picture is too big. Use one under 1.5 MB.");
+      if (Math.max(picture.width, picture.height) > maxSide * 1.5) throw problem(`That moving picture is too large. Make it at most ${Math.round(maxSide * 1.5)} pixels wide.`);
+      return file;
+    }
     const scale = Math.min(1, maxSide / Math.max(picture.width, picture.height));
     const canvas = document.createElement("canvas");
     canvas.width = Math.max(1, Math.round(picture.width * scale)); canvas.height = Math.max(1, Math.round(picture.height * scale));
@@ -49,7 +62,7 @@
     if (!key()) throw problem("Add the upload key first.", true);
     const blob = await shrink(file, maxSide);
     const preview = await readAsDataUrl(blob);
-    const ext = blob.type === "image/webp" ? "webp" : "png"; // some browsers can only write PNG
+    const ext = { "image/webp": "webp", "image/gif": "gif" }[blob.type] || "png"; // some browsers can only write PNG
     const random = Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2, "0")).join("");
     const path = `${FOLDER}/${new Date().toISOString().slice(0, 10)}-${random}.${ext}`;
     const send = () => gh(`/contents/${path}`, {

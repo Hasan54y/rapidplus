@@ -13,7 +13,7 @@
     ['hero', 'Big banner'], ['cards', 'Picture cards'], ['list', 'List'], ['carousel', 'Swipe row'], ['app', 'App promo'], ['note', 'Text note']
   ];
   const PLATFORMS = ['all', 'android', 'windows'];
-  const LIMITS = { sections: 6, items: 8, bytes: 48 * 1024, sectionTitle: 40, title: 60, text: 120, button: 20, url: 500 };
+  const LIMITS = { logos: 12, logoName: 40, sections: 6, items: 8, bytes: 48 * 1024, sectionTitle: 40, title: 60, text: 120, button: 20, url: 500 };
 
   const isHttps = u => typeof u === 'string' && u.length <= LIMITS.url && /^https:\/\/[^\s"'<>\\]+$/i.test(u.trim());
   const text = (v, max) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, max);
@@ -42,11 +42,25 @@
     };
   }
 
+  /** A logo of the day: a picture the start page shows in place of the Rapid+ logo between two dates. */
+  function cleanLogo(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const logo = {
+      id: text(raw.id, 40), title: text(raw.title, LIMITS.logoName), image: isHttps(raw.image) ? raw.image.trim() : '',
+      url: isHttps(raw.url) ? raw.url.trim() : '', platform: PLATFORMS.includes(raw.platform) ? raw.platform : 'all',
+      on: flag(raw.on, true), from: day(raw.from), to: day(raw.to)
+    };
+    return logo.image ? logo : null;
+  }
+
   /** Everything cut down to the limits, with no filtering by date or device. */
   function clean(feed) {
     const sections = (feed && Array.isArray(feed.sections) ? feed.sections : []).map(cleanSection).filter(Boolean).slice(0, LIMITS.sections);
+    const logos = (feed && Array.isArray(feed.logos) ? feed.logos : []).map(cleanLogo).filter(Boolean).slice(0, LIMITS.logos);
     // off: the dashboard's switch. The apps then show no Recommended section at all, not even their built-in picks.
-    return feed && feed.off === true ? { v: 1, off: true, sections } : { v: 1, sections };
+    const out = feed && feed.off === true ? { v: 1, off: true, sections } : { v: 1, sections };
+    if (logos.length) out.logos = logos;
+    return out;
   }
 
   const inRange = (o, today) => (!o.from || o.from <= today) && (!o.to || today <= o.to);
@@ -61,6 +75,14 @@
       .filter(s => s.on && inRange(s, today) && (s.platform === 'all' || s.platform === platform))
       .map(s => Object.assign({}, s, { items: s.items.filter(i => i.on && inRange(i, today)) }))
       .filter(s => s.items.length);
+  }
+
+  /** The logo to show today on this device (an occasion logo with dates first, then one that is always on), or null for the normal logo. */
+  function liveLogo(feed, { platform = 'all', now = new Date() } = {}) {
+    const today = localDay(now);
+    const now_ = (clean(feed).logos || []).filter(l => l.on && inRange(l, today) && (l.platform === 'all' || l.platform === platform));
+    // one with its own dates (an occasion) wins over one that is always on
+    return now_.find(l => l.from || l.to) || now_[0] || null;
   }
 
   /** Reads the text of the document. A broken or oversized one shows nothing. */
@@ -95,6 +117,14 @@
         if (i.from && i.to && i.from > i.to) out.push(`${at}: the end date is before the start date.`);
       });
       if (s.from && s.to && s.from > s.to) out.push(`${where}: the end date is before the start date.`);
+    });
+    const logos = feed && Array.isArray(feed.logos) ? feed.logos : [];
+    if (logos.length > LIMITS.logos) out.push(`At most ${LIMITS.logos} logos.`);
+    logos.forEach((l, n) => {
+      const at = `Logo ${n + 1}${l.title ? ` (${l.title})` : ''}`;
+      if (!isHttps(l.image)) out.push(`${at}: needs a picture.`);
+      if (l.url && !isHttps(l.url)) out.push(`${at}: the link must start with https://`);
+      if (l.from && l.to && l.from > l.to) out.push(`${at}: the end date is before the start date.`);
     });
     if (JSON.stringify(clean(feed)).length > LIMITS.bytes) out.push('The whole feed is too big. Remove some items.');
     return out;
@@ -171,5 +201,5 @@
 .fx-note .fx-btn{margin-top:10px}
 `;
 
-  return { TEMPLATES, PLATFORMS, LIMITS, clean, live, parse, problems, render, css, isHttps };
+  return { TEMPLATES, PLATFORMS, LIMITS, clean, live, liveLogo, parse, problems, render, css, isHttps };
 });

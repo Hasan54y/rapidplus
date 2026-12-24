@@ -10,6 +10,10 @@
     ["Free online tools from Memento", "https://mementoapp.online/tools/", "https://mementoapp.online/assets/og/tools.jpg"]
   ];
   const NAMES = Object.fromEntries(F.TEMPLATES);
+  // Ready-made logos that ship with the website: one tap adds them to the list (and Remove logo takes them away again).
+  const READY_LOGOS = [
+    { key: "christmas", button: "+ Christmas logo", title: "Christmas", image: "https://rapidplusbrowser.online/assets/start/christmas-2026.webp", from: "2026-12-24", to: "2026-12-27" }
+  ];
   const OWN_HOSTS = ["rapidplusbrowser.online", "mementoapp.online"];
   const uid = p => p + Math.random().toString(36).slice(2, 8);
   const blankItem = () => ({ id: uid("i"), title: "", text: "", image: "", video: "", button: "", url: "", sponsored: false, on: true, from: "", to: "" });
@@ -28,6 +32,13 @@
   const webLink = v => { v = String(v || "").trim(); if (!v) return ""; if (/^http:\/\//i.test(v)) return "https://" + v.slice(7); return /^[a-z][a-z0-9+.-]*:/i.test(v) ? v : "https://" + v.replace(/^\/+/, ""); };
 
   const STYLE = `
+  .spe-lg{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:12px;border:1px solid var(--line);border-radius:18px;margin-top:10px}
+  .spe-lg.off{opacity:.55}
+  .spe-lg .shot{width:64px;height:64px;border-radius:16px;background:#00000040 center/contain no-repeat;display:grid;place-items:center;font-size:10px;color:var(--muted);text-align:center}
+  .spe-lg .col{display:grid;gap:8px;min-width:0}
+  .spe-lg .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .spe-lg small.bad{color:#ff6b6b}
+  .spe-lghead{display:grid;gap:2px}.spe-lghead small{color:var(--muted);font-size:12px}
   .spe-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:14px;align-items:start}
   @media (max-width:1100px){.spe-grid{grid-template-columns:minmax(0,1fr)}}
   .spe-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px}
@@ -140,6 +151,11 @@
         <div>
           <div class="panel">
             <label class="spe-switch"><span><b>Recommended section</b><small id="speOnState">Loading…</small></span><input type="checkbox" role="switch" id="speOn" checked disabled></label>
+          </div>
+          <div class="panel" id="speLogoPanel">
+            <div class="spe-lghead"><b>Logo of the day</b><small>Shows instead of the Rapid+ logo on the start page between the dates you pick. Leave the dates empty to use it always.</small></div>
+            <div id="speLogos"></div>
+            <div class="spe-or"><button class="sbtn sm" id="speLogoAdd">+ Add a logo</button>${READY_LOGOS.map(r => `<button class="sbtn sm" data-ready="${r.key}">${r.button}</button>`).join("")}</div>
           </div>
           <div class="panel">
             <div class="spe-quick">
@@ -261,7 +277,102 @@
       </div>`;
     }
 
+    // ---------- logo of the day ----------
+    const lstatus = new Map();    // logo id -> { text, bad }
+    let logoKeyFor = null;
+    const logoWaiting = new Map();
+    const logoShot = l => F.isHttps(l.image) ? ` style="background-image:url('${esc(shown(l.image.trim()))}')"` : "";
+    const logoKeyHtml = () => `<div class="spe-key">
+        <b>One time setup for uploads</b>
+        <ol>
+          <li><a href="${esc(U.newKeyUrl)}" target="_blank" rel="noopener">Open GitHub and make a new key</a></li>
+          <li>Repository access: <b>Only select repositories</b>, then <b>rapidplus</b></li>
+          <li>Permissions: <b>Contents</b>, <b>Read and write</b></li>
+          <li><b>Generate token</b>, copy it and paste it here</li>
+        </ol>
+        <div class="row"><input type="password" id="speLogoKey" placeholder="Paste the key" autocomplete="off" aria-label="Upload key"><button class="sbtn pri sm" data-lg="key-save">Save key</button><button class="sbtn sm" data-lg="key-cancel">Cancel</button></div>
+        <small id="speLogoKeyNote" class="err"></small>
+      </div>`;
+    function logoHtml(l) {
+      const st = lstatus.get(l.id);
+      const input_ = (k, label, value, extra = "") => `<label class="f">${label}<input data-lk="${k}" value="${esc(value)}" ${extra}></label>`;
+      return `<div class="spe-lg${l.on === false ? " off" : ""}" data-logo="${l.id}">
+        <span class="shot"${logoShot(l)}>${F.isHttps(l.image) ? "" : "No picture"}</span>
+        <div class="col">
+          <div class="row"><button class="sbtn sm" data-lg="pick">Upload picture</button><button class="sbtn sm" data-lg="del">Remove logo</button><small class="${st?.bad ? "bad" : ""}">${esc(st?.text || "A square picture with a see-through background looks best")}</small><input type="file" data-lgfile accept="image/*" hidden></div>
+          <input data-lk="image" type="url" inputmode="url" maxlength="500" placeholder="or paste a picture link" aria-label="Picture link" value="${esc(l.image)}">
+          ${input_("title", "Name (only you see it)", l.title, 'type="text" maxlength="40" placeholder="Eid Mubarak"')}
+          ${input_("url", "When someone taps it, open (optional)", l.url, 'type="url" inputmode="url" maxlength="500" placeholder="https://"')}
+          <div class="spe-two">${input_("from", "Show from", l.from, 'type="date"')}${input_("to", "Until", l.to, 'type="date"')}</div>
+          <label class="f">Show on<select data-lk="platform"><option value="all">Android and Windows</option><option value="android" ${l.platform === "android" ? "selected" : ""}>Android only</option><option value="windows" ${l.platform === "windows" ? "selected" : ""}>Windows only</option></select></label>
+          <label class="spe-check"><input type="checkbox" data-lk="on" ${l.on !== false ? "checked" : ""}> Show this logo</label>
+          ${logoKeyFor === l.id ? logoKeyHtml() : ""}
+        </div>
+      </div>`;
+    }
+    function drawLogos() {
+      const list = feed.logos || [];
+      $("speLogos").innerHTML = list.map(logoHtml).join("");
+      $("speLogoAdd").disabled = list.length >= F.LIMITS.logos;
+      root.querySelectorAll("[data-ready]").forEach(b => { const r = READY_LOGOS.find(x => x.key === b.dataset.ready); b.disabled = list.length >= F.LIMITS.logos || list.some(l => l.image === r.image); });
+    }
+    const findLogo = el => { const box = el.closest("[data-logo]"); return box && (feed.logos || []).find(l => l.id === box.dataset.logo); };
+    async function putLogo(l, file) {
+      if (!U.hasKey()) { logoKeyFor = l.id; logoWaiting.set(l.id, file); drawLogos(); root.querySelector("#speLogoKey")?.focus(); return; }
+      lstatus.set(l.id, { text: "Uploading…" }); drawLogos();
+      try {
+        const { url, preview } = await U.upload(file, { maxSide: 512 });
+        local.set(url, preview); pending.add(url); l.image = url;
+        lstatus.set(l.id, { text: "Uploaded. Going online, about a minute." }); drawLogos(); refresh();
+        U.whenOnline(url).then(ok => { if (ok) pending.delete(url); lstatus.set(l.id, { text: ok ? "Picture is online" : "Still not online. Upload it again.", bad: !ok }); drawLogos(); });
+      } catch (err) {
+        if (err.needsKey) { logoKeyFor = l.id; logoWaiting.set(l.id, file); }
+        lstatus.set(l.id, { text: err.message, bad: true }); drawLogos();
+      }
+    }
+    $("speLogoAdd").addEventListener("click", () => {
+      feed.logos = feed.logos || [];
+      if (feed.logos.length >= F.LIMITS.logos) return;
+      feed.logos.push({ id: uid("l"), title: "", image: "", url: "", platform: "all", on: true, from: "", to: "" });
+      drawLogos(); refresh();
+    });
+    root.querySelectorAll("[data-ready]").forEach(b => b.addEventListener("click", () => {
+      const r = READY_LOGOS.find(x => x.key === b.dataset.ready);
+      feed.logos = feed.logos || [];
+      if (feed.logos.length >= F.LIMITS.logos || feed.logos.some(l => l.image === r.image)) return;
+      feed.logos.push({ id: uid("l"), title: r.title, image: r.image, url: "", platform: "all", on: true, from: r.from, to: r.to });
+      drawLogos(); refresh();
+    }));
+    $("speLogos").addEventListener("input", e => {
+      const t = e.target, l = findLogo(t); if (!l || t.dataset.lk === undefined) return;
+      l[t.dataset.lk] = t.type === "checkbox" ? t.checked : t.value;
+      if (t.dataset.lk === "on") t.closest(".spe-lg").classList.toggle("off", !t.checked);
+      if (t.dataset.lk === "image") { const shot = t.closest(".spe-lg").querySelector(".shot"), ok = F.isHttps(l.image); shot.style.backgroundImage = ok ? `url("${shown(l.image.trim())}")` : ""; shot.textContent = ok ? "" : "No picture"; }
+      refresh();
+    });
+    $("speLogos").addEventListener("change", e => {
+      const t = e.target, l = findLogo(t); if (!l) return;
+      if (t.dataset.lgfile !== undefined && t.files?.[0]) { putLogo(l, t.files[0]); t.value = ""; return; }
+      if (t.dataset.lk === "url" || t.dataset.lk === "image") { const link = webLink(t.value); if (link !== t.value) { t.value = link; l[t.dataset.lk] = link; refresh(); } }
+    });
+    $("speLogos").addEventListener("click", async e => {
+      const b = e.target.closest("[data-lg]"); if (!b) return;
+      const l = findLogo(b); if (!l) return;
+      const act = b.dataset.lg;
+      if (act === "pick") { if (U.hasKey()) b.closest(".spe-lg").querySelector("[data-lgfile]").click(); else { logoKeyFor = l.id; drawLogos(); root.querySelector("#speLogoKey")?.focus(); } }
+      else if (act === "del") { feed.logos = feed.logos.filter(x => x !== l); if (!feed.logos.length) delete feed.logos; drawLogos(); refresh(); }
+      else if (act === "key-cancel") { logoKeyFor = null; logoWaiting.delete(l.id); drawLogos(); }
+      else if (act === "key-save") {
+        const nt = root.querySelector("#speLogoKeyNote"); nt.textContent = "";
+        try { await U.useKey(root.querySelector("#speLogoKey").value); } catch (err) { nt.textContent = err.message; return; }
+        logoKeyFor = null; lstatus.delete(l.id);
+        const file = logoWaiting.get(l.id); logoWaiting.delete(l.id); drawLogos();
+        if (file) putLogo(l, file);
+      }
+    });
+
     function draw() {
+      drawLogos();
       $("speSections").innerHTML = feed.sections.map(sectionHtml).join("");
       $("speOn").checked = !feed.off;
       if (loaded) $("speOnState").textContent = feed.off ? "Off: hidden on every device" : "On: shown on the start page";
@@ -275,6 +386,11 @@
       refresh();
     }
 
+    function logoPreview() {
+      const l = F.liveLogo(feed, { platform: previewDevice });
+      return l ? `<div class="lg"><img src="${esc(shown(l.image))}" alt=""><small>Logo for today${l.title ? `: ${esc(l.title)}` : ""}</small></div>` : "";
+    }
+
     function previewDoc(sections) {
       const vars = previewDark
         ? "--bg:#000;--card:#17171a;--soft:#26262b;--fg:#f4f4f6;--muted:#9d9da6;--accent:#5b93ff;color-scheme:dark"
@@ -283,12 +399,13 @@
         :root{${vars}} *{box-sizing:border-box} body{margin:0;padding:14px;background:var(--bg);color:var(--fg);font-family:system-ui,"Segoe UI",Roboto,sans-serif}
         .box{background:var(--card);border-radius:26px;padding:18px 14px;margin-top:12px} h3{margin:0 0 15px 6px;font-size:15px;font-weight:700}
         .empty{padding:40px 10px;text-align:center;color:var(--muted);font-size:13px}
-        ${F.css}</style><body>${sections.length ? sections.map(s => F.render(s, { box: "box" })).join("") : `<p class="empty">${feed.off ? "The Recommended section is off." : "The apps show their built-in picks."}</p>`}</body>`;
+        ${F.css}
+        .lg{display:grid;justify-items:center;gap:6px;padding:10px 0 4px}.lg img{width:92px;height:92px;object-fit:contain}.lg small{color:var(--muted);font-size:11px}</style><body>${logoPreview()}${sections.length ? sections.map(s => F.render(s, { box: "box" })).join("") : `<p class="empty">${feed.off ? "The Recommended section is off." : "The apps show their built-in picks."}</p>`}</body>`;
     }
 
     // what is still being typed is previewed with stand-in words, so the layout shows from the first tap
     function previewFeed() {
-      return { v: 1, off: feed.off, sections: feed.sections.map(s => ({ ...s, items: s.items.map(i => ({ ...i, title: i.title || "Your title here", url: F.isHttps(i.url) ? i.url : "https://example.com" })) })) };
+      return { v: 1, off: feed.off, logos: feed.logos, sections: feed.sections.map(s => ({ ...s, items: s.items.map(i => ({ ...i, title: i.title || "Your title here", url: F.isHttps(i.url) ? i.url : "https://example.com" })) })) };
     }
 
     function refresh() {
@@ -547,7 +664,7 @@
       if (off) live.off = true; else delete live.off;
       box.disabled = true;
       try {
-        if (!off && !live.sections.length) { await io.remove(); published = false; }
+        if (!off && !live.sections.length && !(live.logos || []).length) { await io.remove(); published = false; }
         else { await io.save(JSON.stringify(live)); published = true; }
         savedText = JSON.stringify(live);
         if (off) feed.off = true; else delete feed.off;
@@ -567,7 +684,7 @@
         if (m) { const sec = feed.sections[m[1] - 1]; openSec = sec.id; openItem = k ? sec.items[k[1] - 1].id : null; }
         draw(); $("speProblems").scrollIntoView({ behavior: "smooth", block: "nearest" }); return;
       }
-      if (feed.sections.some(s => s.items.some(i => pending.has(i.image)))) { note("A picture is still going online. Publish again in a minute.", true); return; }
+      if (feed.sections.some(s => s.items.some(i => pending.has(i.image))) || (feed.logos || []).some(l => pending.has(l.image))) { note("A picture is still going online. Publish again in a minute.", true); return; }
       const text = JSON.stringify(feed);
       $("speSave").disabled = true;
       try { await io.save(text); savedText = text; published = true; checked = false; note("Published. Apps show it within two hours."); draw(); }
@@ -580,9 +697,10 @@
       b.dataset.armed = ""; b.textContent = "Take down";
       // taking the sections down does not flip the switch: while it is off, that has to stay saved
       const empty = feed.off ? { v: 1, sections: [], off: true } : { v: 1, sections: [] };
+      if ((feed.logos || []).length) empty.logos = feed.logos;
       try {
-        if (empty.off) await io.save(JSON.stringify(empty)); else await io.remove();
-        feed = empty; savedText = JSON.stringify(feed); published = !!empty.off; checked = false; draw(); note("Taken down.");
+        if (empty.off || empty.logos) await io.save(JSON.stringify(empty)); else await io.remove();
+        feed = empty; savedText = JSON.stringify(feed); published = !!(empty.off || empty.logos); checked = false; draw(); note("Taken down.");
       }
       catch (err) { note("Couldn't take it down: " + (err.code || err.message), true); }
     });
@@ -595,6 +713,7 @@
         try {
           const text = await io.load();
           feed = text ? Object.assign({ v: 1, sections: [] }, JSON.parse(text)) : { v: 1, sections: [] };
+          (feed.logos || []).forEach(l => { l.id = l.id || uid("l"); });
           feed.sections.forEach(s => { s.id = s.id || uid("s"); s.items = (s.items || []).map(i => Object.assign(blankItem(), i)); });
           savedText = JSON.stringify(feed); published = !!text; loaded = true; note("");
           $("speOn").disabled = false;
