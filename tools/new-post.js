@@ -5,6 +5,7 @@
 //              "hero" (path to a 1200x630 .jpg, or a .svg that is rendered to one with sharp) }
 // It writes blog/<slug>.html and assets/blog/<slug>.jpg, adds the sitemap line, runs tools/build-blog.js (home, category
 // pages, feed, search index) and checks the text for filler words and dashes. It exits with an error if the checks fail.
+// Before anything is written it runs tools/gate.js (exit 1 = rejected, exit 3 = a person has to approve it first).
 // Needs "sharp" only when the hero is an SVG:  npm i --no-save sharp
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const root = path.join(__dirname, '..'), blogDir = path.join(root, 'blog'), SITE = 'https://rapidplusbrowser.online';
@@ -50,6 +51,20 @@ if (problems.length) { problems.forEach(p => console.error('PROBLEM: ' + p)); fa
 const heroSrc = rel(spec.hero), heroOut = path.join(root, 'assets', 'blog', spec.slug + '.jpg');
 fs.mkdirSync(path.dirname(heroOut), { recursive: true });
 (async () => {
+  // ---- editorial gate (tools/gate.js): dead sources, figures or quotes missing from the cited pages, copies of older articles, wrong dates, risky subjects
+  {
+    const gate = require("./gate");
+    const result = await gate.runGate(spec, body, { offline: process.env.GATE_OFFLINE === "1" });
+    gate.saveAudit(result); gate.print(result);
+    if (result.decision === "REJECT") { console.error("ERROR: the editorial gate rejected this article (nothing was written). Fix the sources or the text, or pick another topic."); process.exitCode = 1; return; }
+    if (result.decision === "REVIEW" && process.env.GATE_APPROVED !== spec.slug) {
+      const keep = path.join(__dirname, ".review", spec.slug); fs.mkdirSync(keep, { recursive: true });
+      fs.copyFileSync(rel(spec.body), path.join(keep, "body.html")); fs.copyFileSync(heroSrc, path.join(keep, path.basename(heroSrc)));
+      fs.writeFileSync(path.join(keep, "spec.json"), JSON.stringify({ ...spec, body: "body.html", hero: path.basename(heroSrc) }, null, 2));
+      console.error("NEEDS REVIEW: not published. A person must read tools/.audit/" + spec.slug + ".json, then publish with GATE_APPROVED=" + spec.slug + " node tools/new-post.js tools/.review/" + spec.slug + "/spec.json");
+      process.exitCode = 3; return;
+    }
+  }
   if (/\.svg$/i.test(heroSrc)) {
     let sharp; try { sharp = require('sharp'); } catch (e) { fail('the hero is an SVG, so install sharp first:  npm i --no-save sharp'); }
     await sharp(fs.readFileSync(heroSrc)).resize(1200, 630).jpeg({ quality: 88 }).toFile(heroOut);

@@ -1,2 +1,4 @@
 .htaccess
 
+tools/.audit/
+tools/.review/
