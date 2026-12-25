@@ -1,0 +1,96 @@
+{
+  "slug": "roblox-ftc-lawsuit-texas-75-million-settlement-parents",
+  "decision": "REVIEW",
+  "score": 100,
+  "scoreNote": "automatic checks only; the content judgement is a separate step",
+  "date": "2026-12-25",
+  "checks": [
+    {
+      "id": "date",
+      "level": "ok",
+      "msg": "publication date is today"
+    },
+    {
+      "id": "sources-independent",
+      "level": "ok",
+      "msg": "5 different source sites opened"
+    },
+    {
+      "id": "numbers",
+      "level": "ok",
+      "msg": "9 of 9 figures found in the cited pages"
+    },
+    {
+      "id": "quotes",
+      "level": "ok",
+      "msg": "4 quotation(s) found in the cited pages"
+    },
+    {
+      "id": "duplicate-text",
+      "level": "ok",
+      "msg": "closest article google-ftc-1-billion-gemini-kids-settlement (0% shared wording)"
+    },
+    {
+      "id": "duplicate-title",
+      "level": "ok",
+      "msg": "headline is distinct"
+    },
+    {
+      "id": "risk",
+      "level": "review",
+      "msg": "a person must approve: legal dispute, fine or criminal allegation",
+      "risks": [
+        {
+          "id": "legal",
+          "why": "legal dispute, fine or criminal allegation",
+          "hit": "sued"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-states-sue-roblox-putting-children-risk-online-sexual-predation-deceiving-users-about-safety",
+      "host": "ftc.gov",
+      "status": 200,
+      "state": "open"
+    },
+    {
+      "url": "https://techcrunch.com/2026/12/22/ftc-sues-roblox-for-allegedly-deceiving-parents-about-child-safety/",
+      "host": "techcrunch.com",
+      "status": 200,
+      "state": "open"
+    },
+    {
+      "url": "https://techcrunch.com/2026/12/24/roblox-to-pay-75m-to-settle-texas-child-safety-lawsuit/",
+      "host": "techcrunch.com",
+      "status": 200,
+      "state": "open"
+    },
+    {
+      "url": "https://www.texastribune.org/2026/12/23/texas-attorney-general-ken-paxton-settlements-roblox-gm/",
+      "host": "texastribune.org",
+      "status": 200,
+      "state": "open"
+    },
+    {
+      "url": "https://ppc.land/roblox-to-pay-texas-75m-and-more-if-another-state-bargains-better/",
+      "host": "ppc.land",
+      "status": 200,
+      "state": "open"
+    },
+    {
+      "url": "https://about.roblox.com/parental-controls",
+      "host": "about.roblox.com",
+      "status": 200,
+      "state": "open"
+    }
+  ],
+  "risks": [
+    {
+      "id": "legal",
+      "why": "legal dispute, fine or criminal allegation",
+      "hit": "sued"
+    }
+  ]
+}
