@@ -1,4 +1,5 @@
 {
+"stop-ai-chatbots-training-on-your-chats-chatgpt-gemini-copilot": {"cat":"ai","a":"New phone?","b":"Stop AI training.","note":"The switches in ChatGPT, Gemini, Copilot and Meta AI","show":"L openai,googlegemini,meta; I lock"},
 "new-console-christmas-parental-controls-switch-2-ps5-xbox": {"cat":"how-to","a":"New console?","b":"Set limits first.","note":"Play time, chat and spending controls on all three","show":"L nintendo,playstation,xbox; I game"},
 "usps-cyberattack-the-cabal-data-claim-what-to-do": {"cat":"hacks-breaches","a":"USPS hacked?","b":"Change passwords.","note":"Hackers claim 5,700 plaintext passwords and addresses","show":"L usps; S DATA CLAIMED"},
 "samsung-galaxy-december-2026-security-update-49-fixes": {"cat":"phones-gadgets","a":"Galaxy update","b":"49 Google fixes.","note":"December patch now on 25+ Galaxy phones and tablets","show":"PH android|December update|Security patch Dec 5, 2026|Download and install; L samsung"},
