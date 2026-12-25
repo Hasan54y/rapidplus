@@ -1,4 +1,5 @@
 {
+"new-console-christmas-parental-controls-switch-2-ps5-xbox": {"cat":"how-to","a":"New console?","b":"Set limits first.","note":"Play time, chat and spending controls on all three","show":"L nintendo,playstation,xbox; I game"},
 "usps-cyberattack-the-cabal-data-claim-what-to-do": {"cat":"hacks-breaches","a":"USPS hacked?","b":"Change passwords.","note":"Hackers claim 5,700 plaintext passwords and addresses","show":"L usps; S DATA CLAIMED"},
 "samsung-galaxy-december-2026-security-update-49-fixes": {"cat":"phones-gadgets","a":"Galaxy update","b":"49 Google fixes.","note":"December patch now on 25+ Galaxy phones and tablets","show":"PH android|December update|Security patch Dec 5, 2026|Download and install; L samsung"},
 "whatsapp-post-quantum-encryption-rollout-what-changes": {"cat":"privacy-vpn","a":"WhatsApp chats","b":"get quantum-safe.","note":"A new encryption layer is rolling out now","show":"L whatsapp; I lock"},
