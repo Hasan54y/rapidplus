@@ -1,0 +1,84 @@
+{
+  "slug": "usps-cyberattack-the-cabal-data-claim-what-to-do",
+  "decision": "REVIEW",
+  "score": 95,
+  "scoreNote": "automatic checks only; the content judgement is a separate step",
+  "date": "2026-12-24",
+  "checks": [
+    {
+      "id": "date",
+      "level": "ok",
+      "msg": "publication date is today"
+    },
+    {
+      "id": "sources-independent",
+      "level": "ok",
+      "msg": "3 different source sites opened"
+    },
+    {
+      "id": "numbers",
+      "level": "ok",
+      "msg": "4 of 5 figures found in the cited pages"
+    },
+    {
+      "id": "quotes",
+      "level": "ok",
+      "msg": "2 quotation(s) found in the cited pages"
+    },
+    {
+      "id": "duplicate-text",
+      "level": "ok",
+      "msg": "closest article usps-holiday-scams-fake-stamps-delivery-texts (2% shared wording)"
+    },
+    {
+      "id": "duplicate-title",
+      "level": "ok",
+      "msg": "headline is distinct"
+    },
+    {
+      "id": "risk",
+      "level": "review",
+      "msg": "a person must approve: category Hacks & Breaches",
+      "risks": [
+        {
+          "id": "category",
+          "why": "category Hacks & Breaches",
+          "hit": ""
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.govinfosecurity.com/usps-hit-by-emerging-data-extortion-group-a-33790",
+      "host": "govinfosecurity.com",
+      "status": 200,
+      "state": "open"
+    },
+    {
+      "url": "https://www.techradar.com/pro/security/usps-confirms-cyberattack-after-criminals-steal-data-but-dont-worry-itll-keep-working-during-christmas",
+      "host": "techradar.com",
+      "status": 200,
+      "state": "open"
+    },
+    {
+      "url": "https://computing.net/usps-confirms-cyberattack-but-has-not-said-if-customer-data-was-stolen/",
+      "host": "computing.net",
+      "status": 200,
+      "state": "open"
+    },
+    {
+      "url": "https://www.uspis.gov/news/scam-article/smishing",
+      "host": "uspis.gov",
+      "status": 0,
+      "state": "error"
+    }
+  ],
+  "risks": [
+    {
+      "id": "category",
+      "why": "category Hacks & Breaches",
+      "hit": ""
+    }
+  ]
+}
