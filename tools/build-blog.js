@@ -92,7 +92,7 @@ const footer = `<footer class="bfoot">
   <nav class="bf-topics" aria-label="Topics">${usedCats.map(([l, s]) => `<a href="/blog/category/${s}">${l}</a>`).join('')}<a href="/blog/">All articles</a></nav>
   <nav class="bf-more" aria-label="More"><a href="/blog/about">About</a><a href="/blog/contact">Contact</a><a href="/blog/advertise">Advertise</a><a href="/">Rapid+ Browser</a><a href="/download-android">Download for Android</a><a href="/download-windows">Download for Windows</a></nav>
   <nav class="bf-more" aria-label="Legal"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/privacy#analytics" data-privacy-choice>Privacy choices</a><a href="mailto:admin@rapidplusbrowser.online">Email us</a></nav>
-  <div class="bf-end"><div class="bf-soc"><a href="https://www.facebook.com/rapidplusbrowser" target="_blank" rel="noopener">Facebook</a><a href="https://www.facebook.com/share/g/1FB6wQ3y61/" target="_blank" rel="noopener">Community</a><a href="/blog/rss">RSS feed</a></div><p>© 2026 HM Dev Studio</p></div>
+  <div class="bf-end"><div class="bf-soc"><a href="https://www.facebook.com/profile.php?id=1542076678983498" target="_blank" rel="noopener">Blog on Facebook</a><a href="https://www.facebook.com/rapidplusbrowser" target="_blank" rel="noopener">Browser on Facebook</a><a href="https://www.facebook.com/share/g/1FB6wQ3y61/" target="_blank" rel="noopener">Community</a><a href="/blog/rss">RSS feed</a></div><p>© 2026 HM Dev Studio</p></div>
 </div></footer>`;
 const DLBAR = '<div class="dlbar"><img src="/assets/logo.png" alt=""><div><b>Rapid+ Browser</b>Free, always</div><a class="btn primary" href="/download">Get app</a></div>';
 const SCRIPTS = `<script>
