@@ -1,7 +1,7 @@
 {
-  "versionCode": 37,
-  "versionName": "1.8",
-  "notes": "Find in page is back in the menu. Add extensions straight from this website and turn them on when you want. A full Timer page with alarm sounds and a Time is up screen. An internet speed meter, history grouped by day and real site logos.",
+  "versionCode": 40,
+  "versionName": "2.1",
+  "notes": "Stronger ad blocking and a Data saver with daily, weekly and monthly stats. App lock with a PIN, fingerprint or face. The address bar suggests visited sites and recent searches and completes them as you type. New home-screen widgets for search, recent sites, data saver and speed. A quiet bar asks before a page sends you to another site.",
   "url": "https://rapidplusbrowser.online/download",
   "minVersionCode": 0,
   "desktop": {
