@@ -27,7 +27,7 @@ function body({ sources = [SRC_A, SRC_B], extra = '', note = 'Written on 25 Dece
 <h2 id="sources">Sources</h2><ol class="sources">${sources.map((u, i) => `<li><a href="${u}" target="_blank" rel="noopener">Publisher ${i}: headline (20 Dec 2026)</a></li>`).join('')}</ol>`;
 }
 const spec = over => ({ slug: 'service-update-customers-notified', title: 'Service tells customers to install a free update', dek: 'A short plain summary of the notice.', description: 'A service told millions of customers about a free update. Here is what changed, who is affected and what to do.', category: 'Tech News', date: TODAY, ...over });
-const run = (s, b, o = {}) => gate.runGate(s, b, { today: TODAY, existing: [], fetchPage: fetchFrom(goodPages), ...o });
+const run = (s, b, o = {}) => gate.runGate(s, b, { today: TODAY, existing: [], fetchPage: fetchFrom(goodPages), v2: false, ...o });   // step 1 tests: the step 2 checks have their own file (gate-v2.test.js)
 const level = (r, id) => (r.checks.find(c => c.id === id) || {}).level;
 
 test('a clean, well sourced article passes', async () => {

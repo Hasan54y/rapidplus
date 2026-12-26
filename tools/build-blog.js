@@ -37,7 +37,7 @@ const I_SEARCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy
 const I_BURGER = '<svg class="ib-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ib-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
 
 // ---------- read the articles
-const SKIP = new Set(['index.html', 'about.html', 'contact.html', 'search.html', 'rss.html', 'advertise.html']);
+const SKIP = new Set(['index.html', 'about.html', 'contact.html', 'search.html', 'rss.html', 'advertise.html', 'editorial-standards.html']);
 const posts = [];
 for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.html') && !SKIP.has(f))) {
   const h = read(path.join(dir, f)), slug = f.replace(/\.html$/, '');
@@ -77,7 +77,7 @@ ${PUSH_ON ? `<button type="button" class="bicon bnotify" id="bnotify" aria-label
       ${usedCats.map(([l, s]) => `<li><a href="/blog/category/${s}"${current === s ? ' aria-current="page"' : ''} style="--cc:${CAT_COLOR[s] || '#ff7a45'}"><span class="bm-ico"><svg viewBox="0 0 24 24" aria-hidden="true">${CAT_ICON[s] || ''}</svg></span>${l}<i>${count(s)}</i></a></li>`).join('')}
     </ul>
     <p class="bmenu-h">Rapid+ Blog</p>
-    <div class="bm-links"><a href="/blog/about">About</a><a href="/blog/contact">Contact</a><a href="/blog/advertise">Advertise</a></div>
+    <div class="bm-links"><a href="/blog/about">About</a><a href="/blog/editorial-standards">Editorial standards</a><a href="/blog/contact">Contact</a><a href="/blog/advertise">Advertise</a></div>
     <div class="bm-gets"><a class="m-get and" href="/download-android"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2 18.5C2.3 13.2 6.7 9 12 9s9.7 4.2 10 9.5zM7.5 13.3a1.2 1.2 0 1 0 0 2.4a1.2 1.2 0 1 0 0-2.4zm9 0a1.2 1.2 0 1 0 0 2.4a1.2 1.2 0 1 0 0-2.4z"/><path d="M6.4 6l2.4 4.2M17.6 6l-2.4 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg><span><small>Get it for</small>Android</span></a><a class="m-get win" href="/download-windows"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8.4v8.4H3zM12.6 3H21v8.4h-8.4zM3 12.6h8.4V21H3zM12.6 12.6H21V21h-8.4z"/></svg><span><small>Get it for</small>Windows</span></a></div>
     <div class="bm-foot"><a href="https://www.facebook.com/rapidplusbrowser" target="_blank" rel="noopener">Facebook</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
   </div>
@@ -90,7 +90,7 @@ const footer = `<footer class="bfoot">
   <i class="bf-hair" aria-hidden="true"></i>
   <p class="bf-line">Clear stories. Real sources.</p>
   <nav class="bf-topics" aria-label="Topics">${usedCats.map(([l, s]) => `<a href="/blog/category/${s}">${l}</a>`).join('')}<a href="/blog/">All articles</a></nav>
-  <nav class="bf-more" aria-label="More"><a href="/blog/about">About</a><a href="/blog/contact">Contact</a><a href="/blog/advertise">Advertise</a><a href="/">Rapid+ Browser</a><a href="/download-android">Download for Android</a><a href="/download-windows">Download for Windows</a></nav>
+  <nav class="bf-more" aria-label="More"><a href="/blog/about">About</a><a href="/blog/editorial-standards">Editorial standards</a><a href="/blog/contact">Contact</a><a href="/blog/advertise">Advertise</a><a href="/">Rapid+ Browser</a><a href="/download-android">Download for Android</a><a href="/download-windows">Download for Windows</a></nav>
   <nav class="bf-more" aria-label="Legal"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/privacy#analytics" data-privacy-choice>Privacy choices</a><a href="mailto:admin@rapidplusbrowser.online">Email us</a></nav>
   <div class="bf-end"><div class="bf-soc"><a href="https://www.facebook.com/profile.php?id=1542076678983498" target="_blank" rel="noopener">Blog on Facebook</a><a href="https://www.facebook.com/rapidplusbrowser" target="_blank" rel="noopener">Browser on Facebook</a><a href="https://www.facebook.com/share/g/1FB6wQ3y61/" target="_blank" rel="noopener">Community</a><a href="/blog/rss">RSS feed</a></div><p>© 2026 HM Dev Studio</p></div>
 </div></footer>`;
@@ -536,6 +536,7 @@ for (const [, s] of usedCats) {
   const loc = `${SITE}/blog/category/${s}`;
   if (!sm.includes(loc)) sm = sm.replace(`  <url><loc>${SITE}/blog/about</loc>`, () => `  <url><loc>${loc}</loc><lastmod>${today}</lastmod><priority>0.6</priority></url>\n  <url><loc>${SITE}/blog/about</loc>`);
 }
+if (!sm.includes(`${SITE}/blog/editorial-standards`)) sm = sm.replace(`  <url><loc>${SITE}/blog/about</loc>`, () => `  <url><loc>${SITE}/blog/editorial-standards</loc><lastmod>2026-12-25</lastmod><priority>0.4</priority></url>\n  <url><loc>${SITE}/blog/about</loc>`);
 if (!sm.includes(`${SITE}/blog/advertise`)) sm = sm.replace(`  <url><loc>${SITE}/blog/about</loc>`, () => `  <url><loc>${SITE}/blog/advertise</loc><lastmod>${today}</lastmod><priority>0.4</priority></url>\n  <url><loc>${SITE}/blog/about</loc>`);
 fs.writeFileSync(smPath, crlf ? sm.split('\n').join('\r\n') : sm);
 

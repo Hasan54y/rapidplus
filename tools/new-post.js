@@ -1,6 +1,8 @@
 // Builds a finished blog article from a text file and a hero picture.
 //   node tools/new-post.js spec.json
-// spec.json: { "slug", "title", "dek", "description", "category", "date" (YYYY-MM-DD), "heroAlt",
+// spec.json: { "slug", "title", "dek", "description", "category", "date" (YYYY-MM-DD), "heroAlt", "type" (article type, see tools/EDITORIAL.md),
+//              "evidence" (the evidence ledger: [{claim, url, excerpt, status}], checked word for word against the cited pages),
+//              "modified" (YYYY-MM-DD, optional: shows an Updated date),
 //              "body" (path to the article HTML: the <p>, <h2 id=..>, tables, FAQ <details>, Sources <ol class="sources">),
 //              "hero" (path to a 1200x630 .jpg, or a .svg that is rendered to one with sharp) }
 // It writes blog/<slug>.html and assets/blog/<slug>.jpg, adds the sitemap line, runs tools/build-blog.js (home, category
@@ -19,6 +21,9 @@ const spec = JSON.parse(fs.readFileSync(specPath, 'utf8'));
 const fail = m => { console.error('ERROR: ' + m); process.exit(1); };
 for (const k of ['slug', 'title', 'dek', 'description', 'category', 'date', 'heroAlt', 'body', 'hero']) if (!spec[k]) fail('spec is missing "' + k + '"');
 if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(spec.slug) || spec.slug.length > 80) fail('slug must be lowercase words joined by hyphens');
+const V2 = require('./gate-v2');
+if (spec.type && !V2.TYPES.includes(spec.type)) fail('type must be one of: ' + V2.TYPES.join(', '));
+if (spec.modified && (!/^\d{4}-\d{2}-\d{2}$/.test(spec.modified) || spec.modified < spec.date)) fail('modified must be YYYY-MM-DD and not before date');
 if (!CATEGORIES[spec.category]) fail('category must be one of: ' + Object.keys(CATEGORIES).join(', '));
 if (!/^\d{4}-\d{2}-\d{2}$/.test(spec.date)) fail('date must be YYYY-MM-DD');
 if (fs.existsSync(path.join(blogDir, spec.slug + '.html'))) fail('an article with this slug already exists');
@@ -26,6 +31,7 @@ if (spec.description.length < 90 || spec.description.length > 160) fail('descrip
 const tagTitle = (spec.seoTitle || spec.title).trim();   // <title>, og:title and twitter:title; the page heading keeps spec.title
 if ((tagTitle + ' | Rapid+ Blog').length > 62) fail('the search title "' + tagTitle + ' | Rapid+ Blog" is ' + (tagTitle + ' | Rapid+ Blog').length + ' characters; add a shorter "seoTitle" so the whole title is 62 or fewer');
 const rel = p => (path.isAbsolute(p) ? p : path.resolve(specDir, p));
+if (typeof spec.evidence === 'string') { try { spec.evidence = JSON.parse(fs.readFileSync(rel(spec.evidence), 'utf8')); } catch (e) { fail('could not read the evidence file: ' + e.message); } }   // a path to the ledger is allowed
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const jsonSafe = s => JSON.stringify(s).replace(/</g, '\\u003c');
 const body = fs.readFileSync(rel(spec.body), 'utf8').replace(/\r\n/g, '\n').trim();
@@ -37,13 +43,13 @@ const words = (visible.match(/\b[\w'’-]+\b/g) || []).length;
 const problems = [];
 const hits = FILLER.filter(w => lower.includes(w) || (spec.title + ' ' + spec.dek).toLowerCase().includes(w));
 if (hits.length) problems.push('filler words or dashes found: ' + hits.map(h => JSON.stringify(h)).join(', '));
-if (words < 900) problems.push('article is only ' + words + ' words; aim for 1,300 to 2,000');
+const floor = Math.min(600, V2.MIN_WORDS[spec.type] || 600);   // no fixed target length: the gate asks whether the topic is covered
+if (words < floor) problems.push('article is only ' + words + ' words, too short to cover a ' + (spec.type || 'article'));
 if (!/<h2 id="sources">/.test(body)) problems.push('missing <h2 id="sources"> section');
 if (!/<ol class="sources">[\s\S]*<a href="https?:/.test(body)) problems.push('the sources list needs real links');
-if (!/<h2 id="faq">/.test(body)) problems.push('missing <h2 id="faq"> section');
 if (/<!--\/?adx/.test(body)) problems.push('remove the ad markers (<!--adx-->): the build places ads itself');
-if ((body.match(/<details><summary>/g) || []).length < 3) problems.push('FAQ needs at least 3 questions as <details><summary>..</summary><p>..</p></details>');
-if ((body.match(/<h2 id="/g) || []).length < 5) problems.push('use at least 5 <h2 id=".."> sections');
+if (/<h2 id="faq">/.test(body) && (body.match(/<details><summary>/g) || []).length < 2) problems.push('an FAQ section needs at least 2 questions as <details><summary>..</summary><p>..</p></details> (or leave the FAQ out)');
+if ((body.match(/<h2 id="/g) || []).length < 3) problems.push('use at least 3 <h2 id=".."> sections');
 if (/\b(lorem|TODO|TBD|XXX)\b/i.test(visible)) problems.push('placeholder text found');
 if (problems.length) { problems.forEach(p => console.error('PROBLEM: ' + p)); fail('fix the text and run again (nothing was written)'); }
 
@@ -56,6 +62,7 @@ fs.mkdirSync(path.dirname(heroOut), { recursive: true });
     const gate = require("./gate");
     const result = await gate.runGate(spec, body, { offline: process.env.GATE_OFFLINE === "1" });
     gate.saveAudit(result); gate.print(result);
+    if (result.decision === "REVISE") { console.error("REVISE: nothing was written. The score is " + result.score + "/100 and 90 is needed. Improve what the warn lines point to, then run the same command again."); process.exitCode = 4; return; }
     if (result.decision === "REJECT") { console.error("ERROR: the editorial gate rejected this article (nothing was written). Fix the sources or the text, or pick another topic."); process.exitCode = 1; return; }
     if (result.decision === "REVIEW" && process.env.GATE_APPROVED !== spec.slug) {
       const keep = path.join(__dirname, ".review", spec.slug); fs.mkdirSync(keep, { recursive: true });
@@ -88,7 +95,7 @@ fs.mkdirSync(path.dirname(heroOut), { recursive: true });
     const d = h.match(/<meta property="article:published_time" content="([^"]+)"/);
     return { slug, title: m(/<h1[^>]*>([\s\S]*?)<\/h1>/), dek: m(/<p class="dek">([\s\S]*?)<\/p>/), cat: m(/<header class="post-head">[\s\S]*?<a class="chip"[^>]*>([^<]+)</), alt: plain((h.match(/<figure class="post-hero">[\s\S]*?alt="([^"]*)"/) || [, ''])[1]), mins: (by.match(/(\d+) min read/) || [, '8'])[1], date: d ? d[1] : '1970-01-01', human: (by.match(/\d{1,2} \w{3} \d{4}/) || [''])[0] };
   };
-  const others = fs.readdirSync(blogDir).filter(f => f.endsWith('.html') && !['index.html', 'about.html', 'contact.html', 'search.html', 'rss.html', 'advertise.html', spec.slug + '.html'].includes(f)).map(meta).filter(p => p.title).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+  const others = fs.readdirSync(blogDir).filter(f => f.endsWith('.html') && !['index.html', 'about.html', 'contact.html', 'search.html', 'rss.html', 'advertise.html', 'editorial-standards.html', spec.slug + '.html'].includes(f)).map(meta).filter(p => p.title).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
   const cards = others.map(p => `<a class="postcard" href="/blog/${p.slug}"><div class="thumb"><img src="/assets/blog/${p.slug}.jpg" width="1200" height="630" alt="${esc(p.alt)}" loading="lazy"></div><div class="txt"><span class="chip">${esc(p.cat)}</span><h3>${esc(p.title)}</h3><p>${esc(p.dek)}</p><div class="postmeta"><span>${esc(p.human)}</span><span class="dot">·</span><span>${p.mins} min read</span></div></div></a>`).join('');
 
   const head = `<!doctype html>
@@ -105,19 +112,19 @@ fs.mkdirSync(path.dirname(heroOut), { recursive: true });
 <meta property="og:title" content="${esc(tagTitle)} | Rapid+ Blog"><meta property="og:description" content="${esc(spec.description)}">
 <meta property="og:url" content="${URL}"><meta property="og:image" content="${SITE}${IMG}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(spec.heroAlt)}"><meta property="og:locale" content="en_US">
-<meta property="article:published_time" content="${spec.date}"><meta property="article:section" content="${esc(spec.category)}">
+<meta property="article:published_time" content="${spec.date}"><meta property="article:modified_time" content="${spec.modified || spec.date}"><meta property="article:section" content="${esc(spec.category)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(tagTitle)} | Rapid+ Blog"><meta name="twitter:description" content="${esc(spec.description)}"><meta name="twitter:image" content="${SITE}${IMG}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 `;
   const tplObj = JSON.parse(tpl.match(/<script type="application\/ld\+json">(\{"@context":"https:\/\/schema.org","@type":"Article"[\s\S]*?)<\/script>/)[1]);
-  const article = { ...tplObj, headline: spec.title, description: spec.description, image: SITE + IMG, datePublished: spec.date, dateModified: spec.date };
+  const article = { ...tplObj, headline: spec.title, description: spec.description, image: SITE + IMG, datePublished: spec.date, dateModified: spec.modified || spec.date };
   if (article.mainEntityOfPage) article.mainEntityOfPage = { ...article.mainEntityOfPage, '@id': URL };
   if (article.articleSection) article.articleSection = spec.category;
   if (article.wordCount) article.wordCount = words;
   const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: SITE + '/blog/' }, { '@type': 'ListItem', position: 3, name: spec.title, item: URL }] };
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
-  const ld = [article, crumbs, faqLd].map(o => `<script type="application/ld+json">${jsonSafe(o)}</script>`).join('\n') + '\n';
+  const ld = [article, crumbs, ...(faq.length ? [faqLd] : [])].map(o => `<script type="application/ld+json">${jsonSafe(o)}</script>`).join('\n') + '\n';
   const afterLd = tpl.slice(tpl.indexOf('<link rel="preconnect"'), tpl.indexOf('<main>'));
   const header = `<main>
 <article>
@@ -126,7 +133,7 @@ fs.mkdirSync(path.dirname(heroOut), { recursive: true });
   <a class="chip" href="/blog/category/${catSlug}">${esc(spec.category)}</a>
   <h1>${esc(spec.title)}</h1>
   <p class="dek">${esc(spec.dek)}</p>
-  <div class="byline"><img src="/assets/logo.png" alt=""><div><span><b>Rapid+ Team</b> · ${dateHuman} · ${mins} min read</span></div></div>
+  <div class="byline"><img src="/assets/logo.png" alt=""><div><span><b>Rapid+ Team</b> · ${dateHuman}${spec.modified && spec.modified !== spec.date ? ' · Updated ' + new Date(spec.modified + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : ''} · ${mins} min read</span></div></div>
 </header>
 <figure class="post-hero"><img src="${IMG}" width="1200" height="630" alt="${esc(spec.heroAlt)}" fetchpriority="high"></figure>
 <div class="post-layout">

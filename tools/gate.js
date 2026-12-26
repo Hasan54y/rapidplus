@@ -241,11 +241,19 @@ async function runGate(spec, bodyHtml, opts = {}) {
   const slugBad = (spec.slug.match(/-/g) || []).length > 12;
   if (slugBad) add('slug', 'warn', 'slug is very long');
 
+  // 7. step 2 checks: source tiers and dates, careful wording, copy check, evidence ledger, links, structure (tools/gate-v2.js)
+  let info = { valueMarks: [] };
+  if (opts.v2 !== false) {
+    const v2 = require('./gate-v2');
+    const meta = opts.blogMeta || loadMeta();
+    info = v2.run({ spec, parts, pages, add, checks, today, existing, blogSlugs: opts.blogSlugs || new Set(fs.readdirSync(blogDir).filter(f => f.endsWith('.html')).map(f => f.replace(/\.html$/, ''))), blogMeta: meta });
+  }
+
   // ---------- decision
   const fails = checks.filter(c => c.level === 'fail'), reviews = checks.filter(c => c.level === 'review');
   const decision = fails.length ? 'REJECT' : reviews.length ? 'REVIEW' : 'PASS';
 
-  // ---------- score (help only)
+  // ---------- score (see the end of this function for how it is used)
   const lvl = id => (checks.find(c => c.id === id) || {}).level;
   const pts = (id, full, review = 0.5) => lvl(id) === 'fail' ? 0 : lvl(id) === 'review' ? full * review : full;
   const nSrc = Math.min(parts.sources.length, 5);
@@ -257,7 +265,19 @@ async function runGate(spec, bodyHtml, opts = {}) {
     10 * (checks.some(c => c.id === 'seo-description') || links < 1 ? 0.7 : 1) +
     5
   );
-  return { slug: spec.slug, decision, score, scoreNote: 'automatic checks only; the content judgement is a separate step', date: today, checks, sources: pages.map(p => ({ url: p.url, host: host(p.url), status: p.status, state: p.state || 'not checked' })), risks };
+  let finalScore = score, scoreParts = null;
+  if (opts.v2 !== false) { const sc = require('./gate-v2').score(checks, info, parts, parts.sources.length); finalScore = sc.total; scoreParts = sc.parts; }
+  // The score can only make a decision stricter: below 75 holds the article, 75 to 89 asks for a revision. It never lifts a FAIL or REVIEW.
+  let finalDecision = decision;
+  if (opts.v2 !== false) {
+    if (decision === 'REJECT') finalDecision = 'REJECT';
+    else if (finalScore < 75 && !(decision === 'REVIEW' && checks.some(c => ['sources-open', 'network', 'sources-independent', 'ledger-unchecked', 'source-limits'].includes(c.id) && c.level !== 'ok'))) {
+    // (when pages could not be opened the low score is not the writer's fault: a person decides, so REVIEW stays)
+    finalDecision = 'REJECT'; add('score', 'fail', `score ${finalScore}/100 is below 75: hold the article`); }
+    else if (decision === 'REVIEW') finalDecision = 'REVIEW';
+    else if (finalScore < 90) { finalDecision = 'REVISE'; add('score', 'warn', `score ${finalScore}/100: revise and run the check again (90 or more is needed to publish)`); }
+  }
+  return { slug: spec.slug, decision: finalDecision, score: finalScore, scoreParts, type: info.kind || null, scoreNote: 'deterministic checks only; the score can hold an article back but never lifts a failed or review check', date: today, checks, sources: pages.map(p => ({ url: p.url, host: host(p.url), tier: p.tier || null, network: p.network || null, status: p.status, state: p.state || 'not checked', published: p.pubDate || null })), risks };
 }
 
 function loadExisting(skipSlug) {
@@ -270,6 +290,18 @@ function loadExisting(skipSlug) {
     const prose = (html.match(/<div class="prose">([\s\S]*?)<div class="post-end">/) || [])[1] || '';
     const parts = articleParts(prose);
     out.push({ slug, title: p.title, shingles: shingles(parts.text), intro: words((parts.text.match(/^(.{0,260})/) || ['', ''])[1]).slice(0, 14).join(' ') });
+  }
+  return out;
+}
+
+function loadMeta() {
+  const idx = JSON.parse(fs.readFileSync(path.join(blogDir, 'search.json'), 'utf8'));
+  const out = [];
+  for (const p of idx) {
+    const slug = p.slug || (p.url || '').split('/').pop(); if (!slug) continue;
+    let sig = '';
+    try { const h = fs.readFileSync(path.join(blogDir, slug + '.html'), 'utf8'); sig = [...h.matchAll(/<h2 id="([^"]+)"/g)].map(m => m[1]).slice(0, 4).join('>'); } catch { continue; }
+    out.push({ slug, title: p.title, cat: p.cat, sig });
   }
   return out;
 }
@@ -297,6 +329,6 @@ if (require.main === module) {
     const result = await runGate(spec, body, { offline: argv.includes('--offline') });
     saveAudit(result);
     if (argv.includes('--json')) console.log(JSON.stringify(result, null, 2)); else print(result);
-    process.exitCode = result.decision === 'PASS' ? 0 : result.decision === 'REVIEW' ? 3 : 1;
+    process.exitCode = result.decision === 'PASS' ? 0 : result.decision === 'REVIEW' ? 3 : result.decision === 'REVISE' ? 4 : 1;
   })().catch(e => { console.error('gate error: ' + e.message); process.exit(1); });
 }
