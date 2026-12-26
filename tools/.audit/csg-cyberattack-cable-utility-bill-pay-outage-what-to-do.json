@@ -1,10 +1,10 @@
 {
   "slug": "csg-cyberattack-cable-utility-bill-pay-outage-what-to-do",
   "decision": "REVIEW",
-  "score": 100,
+  "score": 90,
   "scoreParts": {
     "sources": 25,
-    "accuracy": 25,
+    "accuracy": 15,
     "originality": 20,
     "usefulness": 15,
     "seo": 10,
@@ -22,22 +22,27 @@
     {
       "id": "sources-independent",
       "level": "ok",
-      "msg": "7 different source sites opened"
+      "msg": "6 different source sites opened"
+    },
+    {
+      "id": "sources-homepage",
+      "level": "review",
+      "msg": "source link(s) point to a site's front page, not an article: status.forte.net"
     },
     {
       "id": "numbers",
       "level": "ok",
-      "msg": "1 of 1 figures found in the cited pages"
+      "msg": "5 of 5 figures found in the cited pages"
     },
     {
       "id": "quotes",
       "level": "ok",
-      "msg": "7 quotation(s) found in the cited pages"
+      "msg": "10 quotation(s) found in the cited pages"
     },
     {
       "id": "duplicate-text",
       "level": "ok",
-      "msg": "closest article yotpo-breach-barnes-noble-ledger-order-phishing (0% shared wording)"
+      "msg": "closest article lowes-spectrum-vevor-card-skimmers-holiday-checkout (0% shared wording)"
     },
     {
       "id": "duplicate-title",
@@ -47,24 +52,24 @@
     {
       "id": "risk",
       "level": "review",
-      "msg": "a person must approve: data breach or ransomware",
+      "msg": "a person must approve: category Hacks & Breaches",
       "risks": [
         {
-          "id": "major-breach",
-          "why": "data breach or ransomware",
-          "hit": "ransomware"
+          "id": "category",
+          "why": "category Hacks & Breaches",
+          "hit": ""
         }
       ]
     },
     {
       "id": "source-tier",
       "level": "ok",
-      "msg": "1 primary, 0 established, 6 other source(s); 1 independent publisher(s)"
+      "msg": "3 primary, 1 established, 4 other source(s); 3 independent publisher(s)"
     },
     {
       "id": "source-tier3",
       "level": "warn",
-      "msg": "Tier 3 source(s) used as support: csgi.com, yahoo.com, cordcuttersnews.com, cabletv.com, wjla.com, govtech.com; make sure no critical fact rests only on them"
+      "msg": "Tier 3 source(s) used as support: csgi.com, newsweek.com, yahoo.com, wowt.com; make sure no critical fact rests only on them"
     },
     {
       "id": "claim-headline",
@@ -79,22 +84,17 @@
     {
       "id": "copy-source",
       "level": "ok",
-      "msg": "closest cited page shares 2% of the wording"
+      "msg": "closest cited page shares 3% of the wording"
+    },
+    {
+      "id": "ledger-unchecked",
+      "level": "review",
+      "msg": "1 evidence entry cite pages the checker could not open (theverge.com); a person should check them"
     },
     {
       "id": "ledger-found",
       "level": "ok",
-      "msg": "22 of 22 evidence entries found word for word on the cited pages"
-    },
-    {
-      "id": "ledger",
-      "level": "ok",
-      "msg": "22 of 22 evidence entries found word for word on the cited pages"
-    },
-    {
-      "id": "ledger-conflict",
-      "level": "ok",
-      "msg": "sources differ on directv, restore-start and the text says so"
+      "msg": "23 of 24 evidence entries found word for word on the cited pages"
     },
     {
       "id": "value",
@@ -122,46 +122,55 @@
       "published": null
     },
     {
-      "url": "https://www.yahoo.com/news/us/articles/cyberattack-disrupts-major-cable-internet-162824678.html",
+      "url": "https://status.forte.net/",
+      "host": "status.forte.net",
+      "tier": 1,
+      "network": "forte.net",
+      "status": 200,
+      "state": "open",
+      "published": null
+    },
+    {
+      "url": "https://support.dish.com/getting-started/billing-and-payments",
+      "host": "support.dish.com",
+      "tier": 1,
+      "network": "dish.com",
+      "status": 200,
+      "state": "open",
+      "published": null
+    },
+    {
+      "url": "https://www.newsweek.com/csg-forte-cyberattack-christmas-12868184",
+      "host": "newsweek.com",
+      "tier": 3,
+      "network": "newsweek.com",
+      "status": 200,
+      "state": "open",
+      "published": "2026-12-24"
+    },
+    {
+      "url": "https://www.theverge.com/tech/1062711/formula-1-comcast-dish-spectrum-and-other-services-are-experiencing-issues-after-a-payment-processor-was-hacked",
+      "host": "theverge.com",
+      "tier": 2,
+      "network": "Vox Media",
+      "status": 403,
+      "state": "blocked",
+      "published": null
+    },
+    {
+      "url": "https://www.yahoo.com/news/us/articles/greensboro-faces-thousands-unmailed-water-222356752.html",
       "host": "yahoo.com",
       "tier": 3,
       "network": "yahoo.com",
       "status": 200,
       "state": "open",
-      "published": "2026-12-21"
+      "published": "2026-12-22"
     },
     {
-      "url": "https://cordcuttersnews.com/massive-cyberattack-that-hit-comcast-dish-spectrum-is-still-causing-issues-even-as-systems-come-back-online/",
-      "host": "cordcuttersnews.com",
+      "url": "https://www.wowt.com/2026/12/22/mud-says-billing-problems-caused-by-cyberattack-vendor/",
+      "host": "wowt.com",
       "tier": 3,
-      "network": "cordcuttersnews.com",
-      "status": 200,
-      "state": "open",
-      "published": "2026-12-21"
-    },
-    {
-      "url": "https://www.cabletv.com/news/csg-cyberattack-bill-pay",
-      "host": "cabletv.com",
-      "tier": 3,
-      "network": "cabletv.com",
-      "status": 200,
-      "state": "open",
-      "published": "2026-12-21"
-    },
-    {
-      "url": "https://wjla.com/news/local/dc-water-says-customer-data-not-compromised-in-csg-cybersecurity-billing-incident",
-      "host": "wjla.com",
-      "tier": 3,
-      "network": "wjla.com",
-      "status": 200,
-      "state": "open",
-      "published": "2026-12-19"
-    },
-    {
-      "url": "https://www.govtech.com/security/cyber-attack-disrupts-water-bills-in-greensboro-n-c",
-      "host": "govtech.com",
-      "tier": 3,
-      "network": "govtech.com",
+      "network": "wowt.com",
       "status": 200,
       "state": "open",
       "published": "2026-12-22"
@@ -169,9 +178,9 @@
   ],
   "risks": [
     {
-      "id": "major-breach",
-      "why": "data breach or ransomware",
-      "hit": "ransomware"
+      "id": "category",
+      "why": "category Hacks & Breaches",
+      "hit": ""
     }
   ]
 }

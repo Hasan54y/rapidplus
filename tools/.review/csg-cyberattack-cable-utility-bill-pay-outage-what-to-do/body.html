@@ -1,68 +1,87 @@
-<div class="note"><b>Written on 26 December 2026.</b> This rests on CSG's own service update page (latest entry December 25, 4:15 PM EST), the Forte payments status page, and reporting by WJZY (republished on Yahoo), Cord Cutters News, CableTV.com, WJLA and the Greensboro News &amp; Record (republished by GovTech). The WJZY original on qcnews.com blocked our checker, so we cite the Yahoo copy. Comcast, Charter and DISH have not published statements that we could open. Nobody has confirmed whether customer data was taken, and no attacker has been publicly tied to the attack.</div>
+<div class="note"><b>Written on 26 December 2026.</b> This rests on CSG's own service update page (latest entry December 25, 4:15 PM EST), the incident log and live component status on the CSG Forte status page (checked the morning of December 26), DISH's billing support page (checked December 26; the page carries no date and our checker could not open it), and reporting from December 22 to 25 by Newsweek, The Verge, WGHP and WOWT. We left out older reports that later updates replaced. Comcast and Charter have not posted statements on their own sites that we could open, so we do not quote them. Nobody has confirmed whether customer data was taken, and no one has been publicly named as the attacker.</div>
 
-<p class="lede">A cyberattack on CSG, a billing and payments company most people have never heard of, has kept cable, internet and water customers from paying bills online since mid-December. Here is what CSG and its Forte payments unit have actually said, where the reports differ, and what to do if your bill is due this week.</p>
+<p class="lede">A cyberattack on CSG, a billing and payments company that works behind the scenes for TV providers, utilities, landlords and local governments, has disrupted bill payments across the U.S. since December 16. Here is what CSG, its Forte payments unit and the affected organizations have confirmed as of December 26, what is still unknown, and what to do if a payment failed.</p>
 
-<h2 id="what-happened">What happened, by date</h2>
-<p>CSG runs billing, customer care and payment processing behind the scenes for other companies. Cord Cutters News reports it does this for more than 900 companies worldwide, including Comcast's Xfinity, Spectrum and DISH. Its payments unit, Forte, processes card and bank (ACH) payments for many of them.</p>
+<h2 id="where-things-stand">Where things stand on December 26</h2>
+<p>CSG's most recent update, posted December 25 at 4:15 PM EST, says it expects "to continue bringing customers back online throughout the holiday weekend." It gives no date for a full recovery and says "the timing and sequence of service restoration continue to vary by customer and platform." It also says "this incident did not affect all CSG customers," without listing who was affected.</p>
+<p>The Forte status page still described the service as "Partially Degraded Service" on the morning of December 26. Consumer-facing tools were listed as operational there, including BillPay online payments, Secure Web Pay, the phone payment system (IVR), card authorizations and ACH processing. Card terminals, the virtual terminal, SOAP web services, the application API and several reporting tools were still listed as degraded. Those are mostly tools businesses use to take payments.</p>
+<p>Forte's December 24 update lists the dates services came back:</p>
+<div class="tablewrap"><table class="cmp" style="min-width:0">
+<thead><tr><th>Date (2026)</th><th>Restored, per Forte</th></tr></thead>
+<tbody>
+<tr><td>December 21</td><td>REST, AGI, DEX</td></tr>
+<tr><td>December 22</td><td>BillPay, FCO, Forte.js, Batch</td></tr>
+<tr><td>December 23</td><td>SWP, IVR</td></tr>
+<tr><td>December 22 to 23</td><td>eDynamo, Dynaflex and select Verifone devices</td></tr>
+<tr><td>Also restored</td><td>Scheduled Transactions, Auto Daily</td></tr>
+</tbody></table></div>
+<p>A restored Forte service does not mean your provider's payment page works yet. On December 21 Forte told its business clients that some had to complete access steps first, and "until these actions are completed, all submitted transactions will be declined."</p>
+
+<h2 id="timeline">Timeline</h2>
 <ul>
-<li><b>December 16, late evening (Pacific time):</b> Forte's status page first reported an issue affecting some services.</li>
-<li><b>December 17:</b> Forte called it a security incident, said outside cybersecurity firms were helping, and wrote: "At this time, we are unable to provide a reliable estimate for service restoration."</li>
-<li><b>December 18:</b> According to WJZY, CSG said it believes it was hit by a sophisticated, AI-assisted cyberattack. CSG has not explained how AI was used. That evening Forte moved its updates to CSG's service update page.</li>
-<li><b>December 19:</b> WJZY reports CSG confirmed it was working with the FBI and other federal authorities.</li>
-<li><b>December 20 or 21:</b> CSG began bringing services back in stages. The sources disagree on the day: Cord Cutters News says "Starting Sunday afternoon," which was December 20, while WJZY says the restoration started on Monday.</li>
-<li><b>December 21:</b> Forte told its business customers that some had to complete access steps first, and "until these actions are completed, all submitted transactions will be declined."</li>
-<li><b>December 24:</b> Forte said service "has been successfully restored across multiple applications and services," with remaining services still being worked on.</li>
-<li><b>December 25, 4:15 PM EST:</b> CSG said it expects "to continue bringing customers back online throughout the holiday weekend."</li>
+<li><b>December 16, 10:25 PM Pacific:</b> Forte's status page first reported an issue affecting some services.</li>
+<li><b>December 17:</b> Forte called it a security incident, said third-party cybersecurity firms were helping, and wrote: "At this time, we are unable to provide a reliable estimate for service restoration." Greensboro, North Carolina, says CSG notified it of the breach that day, according to WGHP.</li>
+<li><b>December 18:</b> Forte moved its updates to CSG's service update page.</li>
+<li><b>December 20 (Sunday):</b> CSG began bringing services back in stages. WGHP reports a CSG update from Tuesday, December 22, saying services had been coming back online in stages since Sunday.</li>
+<li><b>December 21 to 23:</b> Forte services came back one group at a time (table above).</li>
+<li><b>December 23, 8:45 PM ET:</b> Newsweek reports CSG said it expected to "continue bringing customers back online through this week and over the holiday weekend."</li>
+<li><b>December 25, 4:15 PM EST:</b> CSG's latest update, quoted above.</li>
 </ul>
-<p>When we checked the Forte status page on the morning of December 26, online bill pay, card authorizations and ACH processing were listed as operational, while card terminals, the virtual terminal and several business APIs were still listed as degraded. That status is for Forte's systems. Whether your own provider's payment page works depends on when CSG reconnected that provider.</p>
 
 <h2 id="confirmed-or-not">What is confirmed and what is not</h2>
 <div class="tablewrap"><table class="cmp" style="min-width:0">
 <thead><tr><th>Question</th><th>What the sources say</th><th>Status</th></tr></thead>
 <tbody>
-<tr><td>Was it a cyberattack?</td><td>Forte called it a security incident; CSG called it a cyberattack and is working with the FBI, per WJZY</td><td>Confirmed by CSG</td></tr>
-<tr><td>Was AI used?</td><td>CSG says it believes the attack was AI-assisted, per WJZY; no details given</td><td>Claimed by CSG</td></tr>
-<tr><td>Was customer data stolen?</td><td>CableTV.com says CSG did not say whether any data was exposed; WJZY says it remains unclear</td><td>Unknown</td></tr>
-<tr><td>Who did it?</td><td>No group has been named in the sources we opened</td><td>Unknown</td></tr>
-<tr><td>Is DIRECTV affected?</td><td>WJZY lists DIRECTV among CSG Forte's clients; CableTV.com says DIRECTV customers shouldn't see these problems because it does not use CSG for billing</td><td>Sources disagree</td></tr>
-<tr><td>When will everything be back?</td><td>CSG has given no end date; it says timing varies by customer and platform</td><td>Unknown</td></tr>
+<tr><td>Was it a security incident?</td><td>Forte's own status page calls it a security incident</td><td>Confirmed</td></tr>
+<tr><td>Is the FBI involved?</td><td>Newsweek reports CSG has been working with the FBI; Greensboro's water director told WGHP that CSG said it had enlisted the FBI</td><td>Confirmed by CSG, as reported</td></tr>
+<tr><td>Was AI used in the attack?</td><td>Newsweek reports CSG said it believed it was targeted in a sophisticated attack involving artificial intelligence; CSG has not explained how</td><td>Claimed by CSG</td></tr>
+<tr><td>Was personal or financial data stolen?</td><td>Newsweek says CSG has not publicly confirmed whether any personal or financial information was stolen</td><td>Unknown</td></tr>
+<tr><td>Who did it?</td><td>Newsweek says CSG has not identified those responsible</td><td>Unknown</td></tr>
+<tr><td>When will everything be back?</td><td>CSG gives no date</td><td>Unknown</td></tr>
 </tbody></table></div>
-<p>CSG also says that "this incident did not affect all CSG customers," but it has not published a list of which companies were affected.</p>
 
 <h2 id="who-is-affected">Who is affected</h2>
-<p><b>Cable, satellite and internet customers.</b> Reports name Xfinity, Spectrum and DISH customers as the most affected. CableTV.com and Cord Cutters News describe failed online bill pay, failed phone payments, and trouble with account changes, equipment activation and new packages. Your TV and internet service itself was not described as cut off in any of these reports; the problem is payments and account changes.</p>
-<p><b>Water and city utility customers.</b> DC Water told WJLA its billing was disrupted and that "we are exploring other ways to process customer bills and payments." Officials told WJLA that no DC Water customer data or payment information had been compromised. In Greensboro, North Carolina, CSG prints and mails the city's water bills; the city suspended late fees and water disconnections for bills due on or after January 8, according to the News &amp; Record, and said card details and passwords were not affected because "the city does not share that information with CSG."</p>
-<p><b>Small businesses and landlords</b> that take card or ACH payments through Forte. The degraded terminal and virtual terminal listings on the status page matter most to them.</p>
+<p><b>TV and internet customers.</b> DISH's billing support page carries a banner saying "We're currently experiencing a system issue caused by an outage at a third-party vendor that provides services to DISH." It says this is affecting account changes and transactions, and tells customers who need to pay to call 800-333-3474. DISH does not name the vendor. Newsweek reports the same DISH problem and number. We could not open a current statement from Comcast or Spectrum.</p>
+<p><b>Renters.</b> Newsweek reports that Rentvine restored card and bank payments on December 22 and declared its incident resolved on December 23. Buildium restored online payments on December 23 but still had trouble with some card transactions, and said late fees would resume on Christmas Eve according to each property manager's policy, while encouraging managers to consider waiving charges for residents who could not pay.</p>
+<p><b>Water and utility customers.</b></p>
+<ul>
+<li><b>Greensboro, North Carolina:</b> "About 25,000 bills have not been able to ... be mailed out," the city's water resources director told WGHP, out of about 112,000 metered accounts. Late fees and cut-off notices are suspended for affected bills due January 8 or later, and customers can still view and pay online through GSO WaterWise. The director said no banking information is exchanged with CSG, but that the city still does not know whether customer billing information was affected.</li>
+<li><b>Omaha, Nebraska:</b> Metropolitan Utilities District told WOWT that customers affected by the billing problems will not be charged late fees, and that disconnections for nonpayment are paused through January 18. "CSG does not process payments for M.U.D. and does not have access to M.U.D. customer payment information," the utility said.</li>
+<li><b>Washington, D.C.:</b> Newsweek reports DC Water has temporarily suspended late fees and disconnections for nonpayment.</li>
+</ul>
+<p><b>Local taxes.</b> Newsweek, citing News 12, reports online property tax payments were still unavailable on December 23 in Huntington, North Hempstead and Riverhead on Long Island, while Henderson County, North Carolina, had restored online tax payments.</p>
+<p><b>Formula 1 (not confirmed).</b> The Verge reports F1TV subscribers were told on December 24 that account changes and sign-ups were on hold for "essential maintenance." The emails did not give a reason. The link to CSG comes from online commenters, not from Formula 1 or CSG.</p>
 
-<h2 id="what-to-do">What to do if a bill is due</h2>
+<h2 id="what-to-do">What to do if a payment failed</h2>
 <ol>
-<li><b>Do not keep pressing "Pay."</b> CableTV.com advises: "If an online payment fails, take a screenshot of the error and try again later instead of resubmitting it repeatedly." The screenshot is your record if you later need a late fee waived.</li>
-<li><b>Check your bank or card app before you try again.</b> If an earlier attempt shows as pending, wait for it to settle or drop off rather than paying a second time.</li>
-<li><b>Ask your provider, not CSG, about late fees.</b> CSG says its teams are in contact with the companies it serves, so your bill is still between you and your provider. WJZY reports DISH has offered phone payments and late fee protection. Greensboro has suspended late fees for water bills. For Xfinity, Spectrum or your utility, call the number on your printed bill or in the official app and ask for the fee to be waived because the delay came from the vendor.</li>
-<li><b>If you use autopay, check it ran once.</b> After your due date, look at your statement to confirm a single payment went through, and call your provider if none did.</li>
-<li><b>Watch your card and bank statements for a few weeks.</b> Nobody has confirmed that data was taken, but nobody has ruled it out either. Report any charge you do not recognize to your bank right away.</li>
-<li><b>Treat "payment failed" messages with suspicion.</b> A widely reported outage is a gift to scammers. CableTV.com warns about suspect email addresses, non-CSG.com links, shortened URLs and random texts. Do not pay through a link in a text or email about this outage. Open your provider's app or type its web address yourself. CSG says it is contacting the businesses it serves directly, not their customers.</li>
+<li><b>Check whether the failed payment is still pending before you retry.</b> Rentvine's advice, as reported by Newsweek, is a good rule: payments that failed between December 17 and 21 need to be resubmitted, but transactions still showing as pending should not be retried, to avoid paying twice. Look in your bank or card app first.</li>
+<li><b>Keep a record.</b> Save a screenshot or the date of each failed attempt. It is your proof if you ask for a late fee to be dropped.</li>
+<li><b>Use the alternative your provider names, not one you find in a search ad.</b> DISH customers: 800-333-3474, the number on DISH's own support page. For other providers, use the number on your paper bill or in the official app.</li>
+<li><b>Ask about late fees directly.</b> Policies differ: Greensboro, M.U.D. and DC Water have suspended late fees for affected customers, while Buildium said late fees would resume on December 24 under each property manager's policy. If you rent through an online portal, ask your manager whether they will waive the fee.</li>
+<li><b>If you use autopay, confirm one payment went through.</b> Forte lists Scheduled Transactions as restored. After your due date, check your statement and call your provider if no payment appears.</li>
+<li><b>Watch your statements for a few weeks.</b> CSG has not said whether data was taken. Report any charge you do not recognize to your bank.</li>
+<li><b>Ignore texts and emails about "failed payments" that push a link.</b> A billing outage in the news is an easy hook for scammers. Open your provider's app or type its address yourself. Our guide to <a href="/blog/christmas-scam-texts-fake-sales-bitdefender-report">this season's scam texts</a> shows the usual patterns. Never send money through a payment app to someone who contacts you about this outage; our <a href="/blog/venmo-zelle-cash-app-holiday-payment-safety">Venmo, Zelle and Cash App guide</a> explains why those payments are hard to get back.</li>
 </ol>
-<p>Our guide to <a href="/blog/christmas-scam-texts-fake-sales-bitdefender-report">this season's scam texts</a> shows what these messages usually look like. If you do pay through a payment app while your provider's page is down, our <a href="/blog/venmo-zelle-cash-app-holiday-payment-safety">Venmo, Zelle and Cash App guide</a> explains what is and is not covered; never send money to a person who contacts you about this outage.</p>
 
 <h2 id="why-it-matters">Why one vendor can stall so many bills</h2>
-<p>Many companies do not run their own billing. They rent it from a specialist, which means one attack can hit customers of several brands and towns at once, and those customers have no direct way to reach the company that was attacked. That is also why statements are thin: CSG speaks to its business clients, and the clients have mostly said little. The same pattern showed up this month with the <a href="/blog/usps-cyberattack-the-cabal-data-claim-what-to-do">USPS cyberattack</a>, where the confirmed facts lagged far behind the claims.</p>
+<p>Many companies and towns rent their billing from a specialist instead of running it themselves. When that vendor goes down, customers of many brands are hit at once and have no direct line to the company that was attacked. Greensboro's water director told WGHP the city's contract with CSG has "no clear, definitive cybersecurity language" and that the city plans to raise it with the company. As with the <a href="/blog/usps-cyberattack-the-cabal-data-claim-what-to-do">USPS cyberattack</a> earlier this week, the facts about what data was exposed are lagging well behind the disruption itself.</p>
 
 <h2 id="what-we-do-not-know">What we still do not know</h2>
 <ul>
-<li>Whether any names, account numbers, card or bank details were accessed.</li>
-<li>Which companies, beyond those named in the reports, rely on the affected CSG systems.</li>
-<li>Whether ransomware was involved and who carried out the attack.</li>
-<li>When every provider will be fully back. CSG says it posts updates twice daily on its service update page.</li>
+<li>Whether names, addresses, account numbers, card or bank details were accessed.</li>
+<li>The full list of companies and towns that rely on the affected CSG systems.</li>
+<li>Who carried out the attack and how.</li>
+<li>When every provider will be fully back. CSG says it updates its service page twice daily.</li>
 </ul>
 
 <h2 id="sources">Sources</h2>
 <ol class="sources">
 <li><a href="https://www.csgi.com/csg-service-update" target="_blank" rel="noopener">CSG: CSG Service Disruption Incident, Customer Update (December 25, 2026)</a></li>
-<li><a href="https://status.forte.net/incidents/wzjdg4q11kvh" target="_blank" rel="noopener">Forte: Forte Status, Forte Degraded Performance incident (December 24, 2026)</a></li>
-<li><a href="https://www.yahoo.com/news/us/articles/cyberattack-disrupts-major-cable-internet-162824678.html" target="_blank" rel="noopener">WJZY via Yahoo News: Cyberattack disrupts major cable and internet providers: What Charlotte-area customers need to know (December 21, 2026)</a></li>
-<li><a href="https://cordcuttersnews.com/massive-cyberattack-that-hit-comcast-dish-spectrum-is-still-causing-issues-even-as-systems-come-back-online/" target="_blank" rel="noopener">Cord Cutters News: Massive Cyberattack That Impacted Comcast, DISH, &amp; Spectrum Systems After a 3rd Party Vendor is Targeted Is Still Causing Issues Even As Systems Come Back Online (December 21, 2026)</a></li>
-<li><a href="https://www.cabletv.com/news/csg-cyberattack-bill-pay" target="_blank" rel="noopener">CableTV.com: Cyberattack Disrupts Bill Pay, What Internet and TV Customers Need to Know (December 21, 2026)</a></li>
-<li><a href="https://wjla.com/news/local/dc-water-says-customer-data-not-compromised-in-csg-cybersecurity-billing-incident" target="_blank" rel="noopener">WJLA: DC Water says customer data not compromised in CSG cybersecurity billing incident (December 19, 2026)</a></li>
-<li><a href="https://www.govtech.com/security/cyber-attack-disrupts-water-bills-in-greensboro-n-c" target="_blank" rel="noopener">GovTech (News &amp; Record): Cyber Attack Disrupts Water Bills in Greensboro, N.C. (December 22, 2026)</a></li>
+<li><a href="https://status.forte.net/incidents/wzjdg4q11kvh" target="_blank" rel="noopener">CSG Forte: Forte Degraded Performance, incident report (December 24, 2026)</a></li>
+<li><a href="https://status.forte.net/" target="_blank" rel="noopener">CSG Forte: Status page, component status (December 26, 2026)</a></li>
+<li><a href="https://support.dish.com/getting-started/billing-and-payments" target="_blank" rel="noopener">DISH: Billing and payment information (December 26, 2026)</a></li>
+<li><a href="https://www.newsweek.com/csg-forte-cyberattack-christmas-12868184" target="_blank" rel="noopener">Newsweek: CSG Forte cyberattack leaves bill Payments disrupted (December 24, 2026)</a></li>
+<li><a href="https://www.theverge.com/tech/1062711/formula-1-comcast-dish-spectrum-and-other-services-are-experiencing-issues-after-a-payment-processor-was-hacked" target="_blank" rel="noopener">The Verge: Formula 1, Comcast, Dish, Spectrum, and other services are experiencing issues after a payment processor was hacked (December 25, 2026)</a></li>
+<li><a href="https://www.yahoo.com/news/us/articles/greensboro-faces-thousands-unmailed-water-222356752.html" target="_blank" rel="noopener">WGHP via Yahoo News: Greensboro faces thousands of unmailed water bills after vendor cybersecurity breach (December 22, 2026)</a></li>
+<li><a href="https://www.wowt.com/2026/12/22/mud-says-billing-problems-caused-by-cyberattack-vendor/" target="_blank" rel="noopener">WOWT: M.U.D. says cyberattack on vendor causing billing problems (December 22, 2026)</a></li>
 </ol>

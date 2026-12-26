@@ -1,154 +1,158 @@
 {
   "slug": "csg-cyberattack-cable-utility-bill-pay-outage-what-to-do",
-  "title": "CSG Cyberattack Stalls Xfinity, Spectrum, DISH and Water Bill Payments: What to Do",
-  "seoTitle": "CSG Cyberattack Stalls Bill Pay: What to Do",
-  "dek": "CSG says it is bringing clients back online through the holiday weekend. Whether customer data was taken is still unknown, and reports differ on who is affected.",
-  "description": "A cyberattack on billing firm CSG has disrupted online bill pay for cable and water customers since December 16. What is confirmed and what to do.",
+  "title": "CSG Cyberattack Disrupts DISH, Utility and Rent Payments: What Is Back and What to Do",
+  "seoTitle": "CSG Cyberattack Disrupts Bill Pay: What to Do",
+  "dek": "CSG says it is still bringing clients back online over the holiday weekend. Whether customer data was taken is unknown. Here is who has confirmed problems and how to handle a failed payment.",
+  "description": "A cyberattack on billing firm CSG has disrupted bill payments since December 16. What CSG, DISH and utilities have confirmed and what to do.",
   "category": "Hacks & Breaches",
   "type": "cyber-alert",
   "date": "2026-12-26",
-  "heroAlt": "Bill pay down? Vendor was hacked. CSG attack stalls Xfinity, Spectrum, DISH and water bills. With the CSG logo.",
+  "heroAlt": "Bill pay down? Vendor was hacked. CSG attack hits DISH, utility and rent payments. With the CSG logo.",
   "body": "body.html",
   "evidence": [
     {
-      "claim": "CSG said on December 25 it expects to keep bringing customers back online through the holiday weekend",
+      "claim": "CSG expects to keep bringing customers back online through the holiday weekend",
       "url": "https://www.csgi.com/csg-service-update",
       "excerpt": "expect to continue bringing customers back online throughout the holiday weekend",
       "status": "confirmed"
     },
     {
-      "claim": "CSG says restoration timing varies by customer and platform",
+      "claim": "Restoration timing varies by customer and platform",
       "url": "https://www.csgi.com/csg-service-update",
       "excerpt": "the timing and sequence of service restoration continue to vary by customer and platform",
       "status": "confirmed"
     },
     {
-      "claim": "CSG says not all of its customers were affected",
+      "claim": "Not all CSG customers were affected",
       "url": "https://www.csgi.com/csg-service-update",
       "excerpt": "Importantly, this incident did not affect all CSG customers.",
       "status": "confirmed"
     },
     {
-      "claim": "CSG says it posts updates twice daily",
+      "claim": "CSG updates twice daily",
       "url": "https://www.csgi.com/csg-service-update",
       "excerpt": "twice daily and will communicate significant developments as warranted",
       "status": "confirmed"
     },
     {
-      "claim": "Forte said on December 17 it could not estimate restoration",
+      "claim": "Forte could not estimate restoration on December 17",
       "url": "https://status.forte.net/incidents/wzjdg4q11kvh",
       "excerpt": "At this time, we are unable to provide a reliable estimate for service restoration.",
       "status": "confirmed"
     },
     {
-      "claim": "Forte said on December 21 that transactions are declined until customers complete required steps",
+      "claim": "Transactions declined until clients complete access steps",
       "url": "https://status.forte.net/incidents/wzjdg4q11kvh",
       "excerpt": "until these actions are completed, all submitted transactions will be declined.",
       "status": "confirmed"
     },
     {
-      "claim": "Forte said on December 24 service was restored across multiple applications",
+      "claim": "Forte restored services across multiple applications",
       "url": "https://status.forte.net/incidents/wzjdg4q11kvh",
-      "excerpt": "We are pleased to confirm that service has been successfully restored across multiple applications and services",
+      "excerpt": "service has been successfully restored across multiple applications and services as part of our ongoing restoration efforts",
       "status": "confirmed"
     },
     {
-      "claim": "CSG said it believes it was hit by an AI-assisted attack",
-      "url": "https://www.yahoo.com/news/us/articles/cyberattack-disrupts-major-cable-internet-162824678.html",
-      "excerpt": "On December 18, CSG acknowledged that it had been targeted by what it believes was a sophisticated, AI-assisted cyberattack.",
+      "claim": "BillPay restored December 22",
+      "url": "https://status.forte.net/incidents/wzjdg4q11kvh",
+      "excerpt": "December 22: BillPay, FCO, Forte.js, Batch",
+      "status": "confirmed"
+    },
+    {
+      "claim": "SWP and IVR restored December 23",
+      "url": "https://status.forte.net/incidents/wzjdg4q11kvh",
+      "excerpt": "December 23: SWP, IVR December 22",
+      "status": "confirmed"
+    },
+    {
+      "claim": "CSG expected to keep restoring through the week and holiday weekend (Dec 23 update)",
+      "url": "https://www.newsweek.com/csg-forte-cyberattack-christmas-12868184",
+      "excerpt": "continue bringing customers back online through this week and over the holiday weekend",
+      "status": "confirmed"
+    },
+    {
+      "claim": "CSG said AI was involved in the attack",
+      "url": "https://www.newsweek.com/csg-forte-cyberattack-christmas-12868184",
+      "excerpt": "targeted in a sophisticated cyberattack involving artificial intelligence",
       "status": "claimed"
+    },
+    {
+      "claim": "CSG has not confirmed whether data was stolen",
+      "url": "https://www.newsweek.com/csg-forte-cyberattack-christmas-12868184",
+      "excerpt": "CSG has not publicly confirmed whether any personal or financial information was stolen",
+      "status": "unknown"
     },
     {
       "claim": "CSG is working with the FBI",
-      "url": "https://www.yahoo.com/news/us/articles/cyberattack-disrupts-major-cable-internet-162824678.html",
-      "excerpt": "On December 19, the company confirmed it was working with the FBI and other federal authorities.",
+      "url": "https://www.newsweek.com/csg-forte-cyberattack-christmas-12868184",
+      "excerpt": "The company has been working with the FBI and independent cybersecurity specialists.",
       "status": "confirmed"
     },
     {
-      "claim": "It is unclear whether customer data was compromised",
-      "url": "https://www.yahoo.com/news/us/articles/cyberattack-disrupts-major-cable-internet-162824678.html",
-      "excerpt": "It remains unclear whether customer payment information or other personal data was compromised",
+      "claim": "Rentvine advice on failed and pending payments",
+      "url": "https://www.newsweek.com/csg-forte-cyberattack-christmas-12868184",
+      "excerpt": "advised against retrying transactions that were still pending, to avoid duplicate payments",
+      "status": "confirmed"
+    },
+    {
+      "claim": "Buildium late fees resume Christmas Eve",
+      "url": "https://www.newsweek.com/csg-forte-cyberattack-christmas-12868184",
+      "excerpt": "The company said late fees would resume on Christmas Eve",
+      "status": "confirmed"
+    },
+    {
+      "claim": "DC Water suspended late fees and disconnections",
+      "url": "https://www.newsweek.com/csg-forte-cyberattack-christmas-12868184",
+      "excerpt": "DC Water has temporarily suspended late fees and disconnections for nonpayment.",
+      "status": "confirmed"
+    },
+    {
+      "claim": "DISH customers advised to call 800-333-3474",
+      "url": "https://www.newsweek.com/csg-forte-cyberattack-christmas-12868184",
+      "excerpt": "Customers unable to pay their DISH bills online have been advised to call 800-333-3474.",
+      "status": "confirmed"
+    },
+    {
+      "claim": "DISH banner cites outage at a third-party vendor",
+      "url": "https://support.dish.com/getting-started/billing-and-payments",
+      "excerpt": "system issue caused by an outage at a third-party vendor that provides services to DISH",
+      "status": "confirmed"
+    },
+    {
+      "claim": "Greensboro: about 25,000 bills not mailed",
+      "url": "https://www.yahoo.com/news/us/articles/greensboro-faces-thousands-unmailed-water-222356752.html",
+      "excerpt": "About 25,000 bills have not been able to",
+      "status": "confirmed"
+    },
+    {
+      "claim": "Greensboro does not know if billing data was impacted",
+      "url": "https://www.yahoo.com/news/us/articles/greensboro-faces-thousands-unmailed-water-222356752.html",
+      "excerpt": "He added that it remains unclear whether information printed on water bills was exposed.",
       "status": "unknown"
     },
     {
-      "claim": "DISH offered phone payments and late fee protection",
-      "url": "https://www.yahoo.com/news/us/articles/cyberattack-disrupts-major-cable-internet-162824678.html",
-      "excerpt": "DISH has reported offering phone payment options and protections against late fees during the disruption of service.",
-      "status": "claimed"
+      "claim": "CSG says services coming back in stages since Sunday",
+      "url": "https://www.yahoo.com/news/us/articles/greensboro-faces-thousands-unmailed-water-222356752.html",
+      "excerpt": "CSG said its services have been coming back online in stages since Sunday",
+      "status": "confirmed"
     },
     {
-      "claim": "WJZY lists DIRECTV among CSG Forte clients",
-      "url": "https://www.yahoo.com/news/us/articles/cyberattack-disrupts-major-cable-internet-162824678.html",
-      "excerpt": "Xfinity, Spectrum, DISH and DIRECTV.The disruption began late December 16",
-      "status": "disputed",
-      "topic": "directv",
-      "value": "affected"
+      "claim": "M.U.D. no late fees and disconnection moratorium through Jan. 18",
+      "url": "https://www.wowt.com/2026/12/22/mud-says-billing-problems-caused-by-cyberattack-vendor/",
+      "excerpt": "the utility put a moratorium in effect through Jan. 18 on disconnections due to nonpayment",
+      "status": "confirmed"
     },
     {
-      "claim": "CableTV.com says DIRECTV does not use CSG for billing, so its customers should not see problems",
-      "url": "https://www.cabletv.com/news/csg-cyberattack-bill-pay",
-      "excerpt": "use CSG for billing or customer service",
-      "status": "disputed",
-      "topic": "directv",
-      "value": "not affected"
+      "claim": "M.U.D. says CSG does not process its payments",
+      "url": "https://www.wowt.com/2026/12/22/mud-says-billing-problems-caused-by-cyberattack-vendor/",
+      "excerpt": "CSG does not process payments for M.U.D. and does not have access to M.U.D. customer payment information",
+      "status": "confirmed"
     },
     {
-      "claim": "CSG did not say whether customer data was exposed",
-      "url": "https://www.cabletv.com/news/csg-cyberattack-bill-pay",
-      "excerpt": "say whether any customer data was exposed",
+      "claim": "F1TV account changes on hold; link to CSG only noticed by commenters",
+      "url": "https://www.theverge.com/tech/1062711/formula-1-comcast-dish-spectrum-and-other-services-are-experiencing-issues-after-a-payment-processor-was-hacked",
+      "excerpt": "online commenters have noticed that F1’s service is tied to CSG",
       "status": "unknown"
-    },
-    {
-      "claim": "CableTV.com advises screenshotting payment errors",
-      "url": "https://www.cabletv.com/news/csg-cyberattack-bill-pay",
-      "excerpt": "If an online payment fails, take a screenshot of the error and try again later instead of resubmitting it repeatedly.",
-      "status": "confirmed"
-    },
-    {
-      "claim": "CSG serves more than 900 companies",
-      "url": "https://cordcuttersnews.com/massive-cyberattack-that-hit-comcast-dish-spectrum-is-still-causing-issues-even-as-systems-come-back-online/",
-      "excerpt": "handles billing, customer care, and payment processing for more than 900 companies worldwide",
-      "status": "claimed"
-    },
-    {
-      "claim": "Restoration began Sunday afternoon per Cord Cutters News",
-      "url": "https://cordcuttersnews.com/massive-cyberattack-that-hit-comcast-dish-spectrum-is-still-causing-issues-even-as-systems-come-back-online/",
-      "excerpt": "Starting Sunday afternoon, the company began restoring its services in stages.",
-      "status": "confirmed",
-      "topic": "restore-start",
-      "value": "Sunday"
-    },
-    {
-      "claim": "WJZY says restoration began Monday",
-      "url": "https://www.yahoo.com/news/us/articles/cyberattack-disrupts-major-cable-internet-162824678.html",
-      "excerpt": "On Monday, CSG began restoring some services in stages",
-      "status": "disputed",
-      "topic": "restore-start",
-      "value": "Monday"
-    },
-    {
-      "claim": "Greensboro suspended late fees and disconnections",
-      "url": "https://www.govtech.com/security/cyber-attack-disrupts-water-bills-in-greensboro-n-c",
-      "excerpt": "The suspension of late fees and water disconnections applies to customers with bills due on or after Jan. 8",
-      "status": "confirmed"
-    },
-    {
-      "claim": "Greensboro does not share financial info and passwords with CSG",
-      "url": "https://www.govtech.com/security/cyber-attack-disrupts-water-bills-in-greensboro-n-c",
-      "excerpt": "the city does not share that information with CSG",
-      "status": "confirmed"
-    },
-    {
-      "claim": "DC Water said customer data was not compromised",
-      "url": "https://wjla.com/news/local/dc-water-says-customer-data-not-compromised-in-csg-cybersecurity-billing-incident",
-      "excerpt": "Officials said no DC Water customer data or payment information has been compromised.",
-      "status": "claimed"
-    },
-    {
-      "claim": "DC Water exploring other ways to process bills",
-      "url": "https://wjla.com/news/local/dc-water-says-customer-data-not-compromised-in-csg-cybersecurity-billing-incident",
-      "excerpt": "In the meantime, we are exploring other ways to process customer bills and payments.",
-      "status": "confirmed"
     }
   ],
   "hero": "csg-cyberattack-cable-utility-bill-pay-outage-what-to-do.jpg"

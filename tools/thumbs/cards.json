@@ -1,5 +1,5 @@
 {
-"csg-cyberattack-cable-utility-bill-pay-outage-what-to-do": {"cat":"hacks-breaches","a":"Bill pay down?","b":"Vendor was hacked.","note":"CSG attack stalls Xfinity, Spectrum, DISH and water bills","show":"L csg; I card; S CYBERATTACK"},
+"csg-cyberattack-cable-utility-bill-pay-outage-what-to-do": {"cat":"hacks-breaches","a":"Bill pay down?","b":"Vendor was hacked.","note":"CSG attack hits DISH, utility and rent payments","show":"L csg; I card; S CYBERATTACK"},
 "roblox-ftc-lawsuit-texas-75-million-settlement-parents": {"cat":"tech-news","a":"Roblox sued.","b":"Texas gets $75M.","note":"FTC lawsuit plus new chat and age check rules","show":"L roblox; I users"},
 "remove-location-from-photos-before-sharing-iphone-android": {"cat":"privacy-vpn","a":"Holiday photos?","b":"Strip the location.","note":"Your phone may save where each picture was taken","show":"L apple,googlephotos; I eye"},
 "stop-ai-chatbots-training-on-your-chats-chatgpt-gemini-copilot": {"cat":"ai","a":"New phone?","b":"Stop AI training.","note":"The switches in ChatGPT, Gemini, Copilot and Meta AI","show":"L openai,googlegemini,meta; I lock"},
