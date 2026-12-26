@@ -1,0 +1,177 @@
+{
+  "slug": "csg-cyberattack-cable-utility-bill-pay-outage-what-to-do",
+  "decision": "REVIEW",
+  "score": 100,
+  "scoreParts": {
+    "sources": 25,
+    "accuracy": 25,
+    "originality": 20,
+    "usefulness": 15,
+    "seo": 10,
+    "writing": 5
+  },
+  "type": "cyber-alert",
+  "scoreNote": "deterministic checks only; the score can hold an article back but never lifts a failed or review check",
+  "date": "2026-12-26",
+  "checks": [
+    {
+      "id": "date",
+      "level": "ok",
+      "msg": "publication date is today"
+    },
+    {
+      "id": "sources-independent",
+      "level": "ok",
+      "msg": "7 different source sites opened"
+    },
+    {
+      "id": "numbers",
+      "level": "ok",
+      "msg": "1 of 1 figures found in the cited pages"
+    },
+    {
+      "id": "quotes",
+      "level": "ok",
+      "msg": "7 quotation(s) found in the cited pages"
+    },
+    {
+      "id": "duplicate-text",
+      "level": "ok",
+      "msg": "closest article yotpo-breach-barnes-noble-ledger-order-phishing (0% shared wording)"
+    },
+    {
+      "id": "duplicate-title",
+      "level": "ok",
+      "msg": "headline is distinct"
+    },
+    {
+      "id": "risk",
+      "level": "review",
+      "msg": "a person must approve: data breach or ransomware",
+      "risks": [
+        {
+          "id": "major-breach",
+          "why": "data breach or ransomware",
+          "hit": "ransomware"
+        }
+      ]
+    },
+    {
+      "id": "source-tier",
+      "level": "ok",
+      "msg": "1 primary, 0 established, 6 other source(s); 1 independent publisher(s)"
+    },
+    {
+      "id": "source-tier3",
+      "level": "warn",
+      "msg": "Tier 3 source(s) used as support: csgi.com, yahoo.com, cordcuttersnews.com, cabletv.com, wjla.com, govtech.com; make sure no critical fact rests only on them"
+    },
+    {
+      "id": "claim-headline",
+      "level": "ok",
+      "msg": "headline does not state an unverified breach as fact"
+    },
+    {
+      "id": "claim-status",
+      "level": "ok",
+      "msg": "the text separates what is confirmed from what is unknown"
+    },
+    {
+      "id": "copy-source",
+      "level": "ok",
+      "msg": "closest cited page shares 2% of the wording"
+    },
+    {
+      "id": "ledger-found",
+      "level": "ok",
+      "msg": "22 of 22 evidence entries found word for word on the cited pages"
+    },
+    {
+      "id": "ledger",
+      "level": "ok",
+      "msg": "22 of 22 evidence entries found word for word on the cited pages"
+    },
+    {
+      "id": "ledger-conflict",
+      "level": "ok",
+      "msg": "sources differ on directv, restore-start and the text says so"
+    },
+    {
+      "id": "value",
+      "level": "ok",
+      "msg": "adds: action steps, comparison table, what to do next"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.csgi.com/csg-service-update",
+      "host": "csgi.com",
+      "tier": 3,
+      "network": "csgi.com",
+      "status": 200,
+      "state": "open",
+      "published": null
+    },
+    {
+      "url": "https://status.forte.net/incidents/wzjdg4q11kvh",
+      "host": "status.forte.net",
+      "tier": 1,
+      "network": "forte.net",
+      "status": 200,
+      "state": "open",
+      "published": null
+    },
+    {
+      "url": "https://www.yahoo.com/news/us/articles/cyberattack-disrupts-major-cable-internet-162824678.html",
+      "host": "yahoo.com",
+      "tier": 3,
+      "network": "yahoo.com",
+      "status": 200,
+      "state": "open",
+      "published": "2026-12-21"
+    },
+    {
+      "url": "https://cordcuttersnews.com/massive-cyberattack-that-hit-comcast-dish-spectrum-is-still-causing-issues-even-as-systems-come-back-online/",
+      "host": "cordcuttersnews.com",
+      "tier": 3,
+      "network": "cordcuttersnews.com",
+      "status": 200,
+      "state": "open",
+      "published": "2026-12-21"
+    },
+    {
+      "url": "https://www.cabletv.com/news/csg-cyberattack-bill-pay",
+      "host": "cabletv.com",
+      "tier": 3,
+      "network": "cabletv.com",
+      "status": 200,
+      "state": "open",
+      "published": "2026-12-21"
+    },
+    {
+      "url": "https://wjla.com/news/local/dc-water-says-customer-data-not-compromised-in-csg-cybersecurity-billing-incident",
+      "host": "wjla.com",
+      "tier": 3,
+      "network": "wjla.com",
+      "status": 200,
+      "state": "open",
+      "published": "2026-12-19"
+    },
+    {
+      "url": "https://www.govtech.com/security/cyber-attack-disrupts-water-bills-in-greensboro-n-c",
+      "host": "govtech.com",
+      "tier": 3,
+      "network": "govtech.com",
+      "status": 200,
+      "state": "open",
+      "published": "2026-12-22"
+    }
+  ],
+  "risks": [
+    {
+      "id": "major-breach",
+      "why": "data breach or ransomware",
+      "hit": "ransomware"
+    }
+  ]
+}
