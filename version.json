@@ -1,7 +1,7 @@
 {
-  "versionCode": 42,
-  "versionName": "2.3",
-  "notes": "A steadier start page: the logo no longer makes the page jump, the recommended area shows on the first screen, site icons fill their tiles and the top bar stays clear while you scroll. Menus and tabs open more smoothly.",
+  "versionCode": 43,
+  "versionName": "2.4",
+  "notes": "New setting: Allow zoom on every page. Pinch to zoom on sites that block it, including Facebook and other Meta pages. Also a steadier start page and smoother menus.",
   "url": "https://rapidplusbrowser.online/download",
   "minVersionCode": 0,
   "desktop": {
