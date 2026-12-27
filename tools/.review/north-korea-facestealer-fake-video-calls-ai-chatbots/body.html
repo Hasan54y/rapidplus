@@ -1,0 +1,78 @@
+<div class="note"><b>Written on December 27, 2026.</b> This article rests on TechCrunch's December 26 summary of a Wall Street Journal investigation, a TMC Insight analysis of the same report, and coverage of the FBI's November 12 FaceStealer warning by GovInfoSecurity, Patch and BeInCrypto (via Yahoo News). We could not open the Wall Street Journal article itself (paywalled), the FBI alert page on fbi.gov, BleepingComputer or The Register, so the WSJ findings are reported here as the WSJ's claims, as described by other outlets. We could not independently check which chatbot was used for which task.</div>
+
+<p class="lede">North Korean hackers behind a fake video call scheme the FBI calls FaceStealer used American AI chatbots at nearly every stage of their work, according to a Wall Street Journal investigation published on Christmas Day. Below: what the WSJ says is new, what the FBI had already confirmed, why the two victim counts differ, and how to check a video call invite before you click it.</p>
+
+<h2 id="what-the-wsj-reported">What the WSJ reported this week</h2>
+<p>TMC Insight dates the Journal's investigation to December 25, 2026. TechCrunch summarized it on December 26. According to TechCrunch, the WSJ says it reviewed data from servers tied to the North Korean operation, and that data reportedly includes information stolen from more than 1,400 victims.</p>
+<p>TechCrunch writes that the hackers used a variety of AI tools developed by American companies, and names chatbots from Google, OpenAI, Anthropic and xAI. The TMC Insight write-up of the same report does not name a specific chatbot. It points instead to earlier research: Mandiant documented a North Korean group tracked as UNC1069 using Google's Gemini for research and software development, and Microsoft found North Korean groups using generative AI for research, content and fake identities.</p>
+<p>The AI did not replace the people. TechCrunch notes that while AI was involved in "nearly every stage" of the hacks, the attackers also rely on classic social engineering. Microsoft, as cited by TMC Insight, assessed that human operators continued to direct the campaigns.</p>
+<p>The report also ties the group to Binance. TechCrunch says North Korean hackers had compromised the computers of at least five Binance workers before a $6.3 billion hack in the fall. Binance told the WSJ that it was aware of the breaches and had addressed them at the time.</p>
+
+<h2 id="how-the-scheme-works">How a FaceStealer call works</h2>
+<p>None of this is new to the FBI. It disrupted the operation and described it publicly on November 12. Pieced together from GovInfoSecurity, Patch and BeInCrypto, a typical attack runs like this:</p>
+<ol>
+<li><b>A message from someone you know.</b> According to Patch, the hackers take over real accounts on Telegram, LinkedIn, Slack and Discord and write to the owner's contacts about catching up or a business idea.</li>
+<li><b>A meeting link that looks normal.</b> GovInfoSecurity reports that the calendar invite link is typosquatted, meaning the address is a near copy of a real one, and it opens a fake version of Zoom or Microsoft Teams.</li>
+<li><b>A familiar face on screen.</b> The attackers play a recording of someone the victim knows, captured during an earlier fake call, GovInfoSecurity says. BeInCrypto adds that the target's own webcam is secretly recorded once they join.</li>
+<li><b>A fake technical problem.</b> The "contact" cannot hear you. The fix is a link to update your device, a download, or code to paste into the computer's terminal, according to Patch.</li>
+<li><b>Malware and a new set of victims.</b> GovInfoSecurity says the malware looks for crypto wallets and seed phrases, takes over social media accounts and records the webcam. Your face and your contacts then become the bait for the next call.</li>
+</ol>
+<p>The theft does not always happen right away. According to Patch, citing the FBI, the hackers in some cases waited months or more than a year after breaking into a computer before stealing cryptocurrency.</p>
+
+<h2 id="confirmed-vs-reported">What is confirmed and what is reported</h2>
+<div class="tablewrap"><table class="cmp" style="min-width:0">
+<thead><tr><th>Point</th><th>Source</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>More than $400 million in crypto stolen over 18 months</td><td>Department of Justice, via Patch</td><td>Official figure</td></tr>
+<tr><td>More than 900 victim webcam videos seized</td><td>FBI, via GovInfoSecurity</td><td>Official figure</td></tr>
+<tr><td>Attribution to BlueNoroff, also called Sapphire Sleet or Stardust Chollima</td><td>FBI, via GovInfoSecurity</td><td>Official attribution</td></tr>
+<tr><td>More than 1,400 victims in the server data</td><td>WSJ, via TechCrunch</td><td>Reported, not confirmed by the FBI</td></tr>
+<tr><td>AI chatbots used at nearly every stage</td><td>WSJ, via TechCrunch</td><td>Reported</td></tr>
+<tr><td>Deepfakes of well-known crypto figures</td><td>DOJ, via BeInCrypto</td><td>Stated by DOJ; FBI says real recordings were the main tool</td></tr>
+</tbody></table></div>
+
+<h2 id="why-the-numbers-differ">Why the victim numbers do not match</h2>
+<p>Readers will see 900 in one story and 1,400 in another. They measure different things. The FBI says it seized over 900 victim webcam videos from the attackers' cloud storage. The WSJ's 1,400 is the number of victims in the server data it reviewed. TMC Insight makes the same point: the recording archive is a different measurement from the Journal's total.</p>
+<p>The money figure is also a floor, not a total. GovInfoSecurity reports the FBI said its loss estimate is only estimated from victims the FBI could identify.</p>
+<p>The role of deepfakes is described differently too. The DOJ says the group also uses deepfakes of well-known crypto figures, BeInCrypto reports. TMC Insight, citing the FBI's findings, says the operation continued to rely overwhelmingly on genuine recordings of previous victims. Both can be true: the face that convinces you is most often a real clip of a real contact.</p>
+
+<h2 id="who-is-at-risk">Who is at risk</h2>
+<p>The FBI's warning, as reported by BeInCrypto, names crypto holders, Web3 workers and open-source software maintainers as targets. Patch reports the FBI also described a failed attempt against the maintainer of a popular JavaScript library. You do not need to own crypto to be useful to the attackers, though: a hijacked LinkedIn or Telegram account and a few seconds of your webcam are enough to target the people who trust you.</p>
+<p>The FBI framed the danger in plain terms. "It exploits our trust in ubiquitous video conference platforms and valued personal relationships," Patrick Grandy of the FBI's Los Angeles Field Office said, according to Patch.</p>
+
+<h2 id="what-to-do">How to check a video call invite</h2>
+<p>These steps follow the FBI's advice as reported by Patch:</p>
+<ol>
+<li><b>Join through the app, not the link.</b> Open Zoom or Teams yourself and type in the meeting code. A fake page in your browser cannot pass that test.</li>
+<li><b>Confirm the invite another way.</b> Call or text the person on a number you already have. If their account was taken over, the message thread is not proof.</li>
+<li><b>Keep your camera off until you know who is there.</b> That protects your face from being recorded and reused.</li>
+<li><b>Never run code to fix a call.</b> Real meeting apps do not ask you to paste commands into a terminal. Update software only from the official site or app store.</li>
+<li><b>Lock your messaging accounts.</b> Turn on multifactor authentication and login alerts. Our <a href="/blog/turn-on-two-factor-authentication-google-apple-amazon-facebook">guide to two-factor authentication</a> covers the big accounts.</li>
+<li><b>Keep wallet keys off the computer.</b> The FBI advises keeping private keys and recovery phrases off your computer and holding larger amounts in a separate hardware wallet.</li>
+</ol>
+<p>The same rule against acting on a familiar voice or face applies to <a href="/blog/ai-voice-clone-bail-scam-warning">AI voice clone calls</a> and to <a href="/blog/fake-christmas-party-invite-ecard-phishing-gmail-outlook">fake party invites that steal passwords</a>: check through a second channel before you click or pay.</p>
+
+<h2 id="if-you-clicked">If you think you joined one of these calls</h2>
+<ol>
+<li>From a different, clean device, change your passwords, sign out of active sessions and turn on multifactor authentication, as the FBI advises via Patch.</li>
+<li>Move any exposed crypto to a new wallet with a new recovery phrase, created on a device that was not used in the meeting.</li>
+<li>Warn your contacts that your accounts or your face could be used to impersonate you.</li>
+<li>Tell your employer if the computer had work files or company access.</li>
+<li>Report it to the FBI at ic3.gov. The agency asks victims to include the keyword "FaceStealer" in their reports.</li>
+</ol>
+
+<h2 id="what-we-do-not-know">What we still do not know</h2>
+<ul>
+<li>Which chatbot was used for which task, and whether the AI companies named by TechCrunch have responded. TMC Insight says its write-up does not describe any response from AI providers.</li>
+<li>Whether the 1,400 victims in the WSJ's data overlap fully with the victims the FBI identified.</li>
+<li>Whether FaceStealer malware played any part in the Binance theft. GovInfoSecurity reports the FBI does not know.</li>
+</ul>
+
+<h2 id="sources">Sources</h2>
+<ol class="sources">
+<li><a href="https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/" target="_blank" rel="noopener">TechCrunch: North Korean crypto hacks are reportedly powered by AI and social engineering (December 26, 2026)</a></li>
+<li><a href="https://insight.tmcnet.com/insight/north-korean-hackers-used-us-ai-in-400m-crypto-theft-scheme-c5800d" target="_blank" rel="noopener">TMC Insight: North Korean Hackers Used US AI in $400M Crypto Theft Scheme (December 25, 2026)</a></li>
+<li><a href="https://www.govinfosecurity.com/fbi-disrupts-north-korean-deepfake-crypto-theft-scheme-a-33381" target="_blank" rel="noopener">GovInfoSecurity: FBI Disrupts North Korean Deepfake Crypto Theft Scheme (November 12, 2026)</a></li>
+<li><a href="https://patch.com/florida/across-fl/facestealers-use-video-calls-drain-400m-900-victims-what-know-fl" target="_blank" rel="noopener">Patch: 'FaceStealers' Use Video Calls To Drain $400M From 900 Victims: What To Know In FL (November 15, 2026)</a></li>
+<li><a href="https://www.yahoo.com/news/us/articles/got-video-call-invite-crypto-115106709.html" target="_blank" rel="noopener">BeInCrypto via Yahoo News: Got a Video Call Invite From a Crypto Contact? FBI Says It Could Be North Korea (November 13, 2026)</a></li>
+</ol>

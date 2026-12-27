@@ -1,0 +1,139 @@
+{
+  "slug": "north-korea-facestealer-fake-video-calls-ai-chatbots",
+  "title": "WSJ: North Korea's FaceStealer Hackers Used US AI Chatbots. How to Spot a Fake Video Call",
+  "seoTitle": "FaceStealer Video Call Scam Used US AI, WSJ Says",
+  "dek": "The WSJ says server data shows AI at nearly every stage and over 1,400 victims. The FBI counts 900 seized webcam videos. Why the numbers differ and how to check a meeting invite.",
+  "description": "North Korean hackers used US AI chatbots in the FaceStealer fake Zoom call scheme, the WSJ reports. What is confirmed and how to check a video call invite.",
+  "category": "AI",
+  "type": "ai-analysis",
+  "date": "2026-12-27",
+  "heroAlt": "Fake video call? AI-aided hack. FBI says FaceStealer took over $400 million in crypto. With the Zoom logo.",
+  "body": "body.html",
+  "evidence": [
+    {
+      "claim": "The WSJ says it reviewed data from servers tied to the FaceStealer operation",
+      "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+      "excerpt": "The WSJ says it reviewed data from servers tied to a North Korean operation",
+      "status": "claimed"
+    },
+    {
+      "claim": "The data reportedly includes information from more than 1,400 victims",
+      "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+      "excerpt": "the data reportedly includes information stolen from more than 1,400 victims",
+      "status": "claimed",
+      "topic": "victims",
+      "value": "1,400"
+    },
+    {
+      "claim": "Hackers reportedly used AI tools from American companies",
+      "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+      "excerpt": "the hackers used a variety of AI tools developed by American companies",
+      "status": "claimed"
+    },
+    {
+      "claim": "AI was involved in nearly every stage but classic social engineering is still used",
+      "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+      "excerpt": "the perpetrators also rely on classic social engineering",
+      "status": "claimed"
+    },
+    {
+      "claim": "Binance told the WSJ it was aware of the breaches and addressed them",
+      "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+      "excerpt": "Binance told the WSJ that it was aware of the breaches and had addressed them at the time.",
+      "status": "confirmed"
+    },
+    {
+      "claim": "WSJ investigation was published December 25, 2026",
+      "url": "https://insight.tmcnet.com/insight/north-korean-hackers-used-us-ai-in-400m-crypto-theft-scheme-c5800d",
+      "excerpt": "an investigation published by The Wall Street Journal on December 25, 2026.",
+      "status": "confirmed"
+    },
+    {
+      "claim": "Mandiant documented UNC1069 use of Gemini",
+      "url": "https://insight.tmcnet.com/insight/north-korean-hackers-used-us-ai-in-400m-crypto-theft-scheme-c5800d",
+      "excerpt": "documented UNC1069’s use of Google’s Gemini for research and software development",
+      "status": "confirmed"
+    },
+    {
+      "claim": "Microsoft assessed human operators still directed the campaigns",
+      "url": "https://insight.tmcnet.com/insight/north-korean-hackers-used-us-ai-in-400m-crypto-theft-scheme-c5800d",
+      "excerpt": "Microsoft nevertheless assessed that human operators continued to direct the campaigns.",
+      "status": "confirmed"
+    },
+    {
+      "claim": "The 900 seized videos are a different measure from the 1,400 victims reported by the WSJ",
+      "url": "https://insight.tmcnet.com/insight/north-korean-hackers-used-us-ai-in-400m-crypto-theft-scheme-c5800d",
+      "excerpt": "The recording archive represents a different measurement from the Journal’s reported total of more than 1,400 victims.",
+      "status": "disputed",
+      "topic": "victims",
+      "value": "900 videos vs 1,400"
+    },
+    {
+      "claim": "The FBI seized over 900 victim webcam videos",
+      "url": "https://www.govinfosecurity.com/fbi-disrupts-north-korean-deepfake-crypto-theft-scheme-a-33381",
+      "excerpt": "The FBI said it has seized over 900 victim webcam videos from the threat actor's cloud storage.",
+      "status": "confirmed"
+    },
+    {
+      "claim": "Loss estimate only counts victims the FBI could identify",
+      "url": "https://www.govinfosecurity.com/fbi-disrupts-north-korean-deepfake-crypto-theft-scheme-a-33381",
+      "excerpt": "The current estimate of financial loss from FaceStealer is only estimated from victims the FBI could identify.",
+      "status": "confirmed"
+    },
+    {
+      "claim": "Attackers play a recording of someone the victim knows",
+      "url": "https://www.govinfosecurity.com/fbi-disrupts-north-korean-deepfake-crypto-theft-scheme-a-33381",
+      "excerpt": "play a recording of someone the victim knows, captured during an earlier fraudulent call",
+      "status": "confirmed"
+    },
+    {
+      "claim": "Attackers feign audio problems and send an update link",
+      "url": "https://www.govinfosecurity.com/fbi-disrupts-north-korean-deepfake-crypto-theft-scheme-a-33381",
+      "excerpt": "They feign audio problems and instruct the victim to click a link to update their device",
+      "status": "confirmed"
+    },
+    {
+      "claim": "Campaign attributed to BlueNoroff, Sapphire Sleet or Stardust Chollima",
+      "url": "https://www.govinfosecurity.com/fbi-disrupts-north-korean-deepfake-crypto-theft-scheme-a-33381",
+      "excerpt": "is attributed to a Pyongyang group known as BlueNoroff, Sapphire Sleet or Stardust Chollima",
+      "status": "confirmed"
+    },
+    {
+      "claim": "Hackers take over accounts on Telegram, LinkedIn, Slack and Discord",
+      "url": "https://patch.com/florida/across-fl/facestealers-use-video-calls-drain-400m-900-victims-what-know-fl",
+      "excerpt": "Hackers take over legitimate accounts on platforms such as Telegram, LinkedIn, Slack and Discord",
+      "status": "confirmed"
+    },
+    {
+      "claim": "More than $400 million stolen over 18 months per DOJ",
+      "url": "https://patch.com/florida/across-fl/facestealers-use-video-calls-drain-400m-900-victims-what-know-fl",
+      "excerpt": "The scheme has resulted in the theft of more than $400 million in cryptocurrency over the past 18 months",
+      "status": "confirmed"
+    },
+    {
+      "claim": "FBI asks victims to include FaceStealer keyword in reports",
+      "url": "https://patch.com/florida/across-fl/facestealers-use-video-calls-drain-400m-900-victims-what-know-fl",
+      "excerpt": "The agency asks victims to include the keyword",
+      "status": "confirmed"
+    },
+    {
+      "claim": "Some thefts came months or more than a year after compromise",
+      "url": "https://patch.com/florida/across-fl/facestealers-use-video-calls-drain-400m-900-victims-what-know-fl",
+      "excerpt": "In some cases, the hackers waited months or more than a year after compromising a computer",
+      "status": "confirmed"
+    },
+    {
+      "claim": "DOJ says the group also uses deepfakes of well-known crypto figures",
+      "url": "https://www.yahoo.com/news/us/articles/got-video-call-invite-crypto-115106709.html",
+      "excerpt": "The DOJ says the group also uses deepfakes of well-known crypto figures.",
+      "status": "claimed"
+    },
+    {
+      "claim": "Each lure starts with an invite from a stolen account",
+      "url": "https://www.yahoo.com/news/us/articles/got-video-call-invite-crypto-115106709.html",
+      "excerpt": "Each FaceStealer lure starts with a meeting invite sent from an account stolen from an earlier victim.",
+      "status": "confirmed"
+    }
+  ],
+  "hero": "north-korea-facestealer-fake-video-calls-ai-chatbots.jpg"
+}

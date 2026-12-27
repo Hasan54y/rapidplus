@@ -1,0 +1,141 @@
+{
+  "slug": "north-korea-facestealer-fake-video-calls-ai-chatbots",
+  "decision": "PASS",
+  "score": 99,
+  "scoreParts": {
+    "sources": 25,
+    "accuracy": 25,
+    "originality": 20,
+    "usefulness": 15,
+    "seo": 8.5,
+    "writing": 5
+  },
+  "type": "ai-analysis",
+  "scoreNote": "deterministic checks only; the score can hold an article back but never lifts a failed or review check",
+  "date": "2026-12-27",
+  "checks": [
+    {
+      "id": "date",
+      "level": "ok",
+      "msg": "publication date is today"
+    },
+    {
+      "id": "sources-independent",
+      "level": "ok",
+      "msg": "5 different source sites opened"
+    },
+    {
+      "id": "numbers",
+      "level": "ok",
+      "msg": "5 of 5 figures found in the cited pages"
+    },
+    {
+      "id": "quotes",
+      "level": "ok",
+      "msg": "1 quotation(s) found in the cited pages"
+    },
+    {
+      "id": "duplicate-text",
+      "level": "ok",
+      "msg": "closest article ai-voice-clone-bail-scam-warning (0% shared wording)"
+    },
+    {
+      "id": "duplicate-title",
+      "level": "ok",
+      "msg": "headline is distinct"
+    },
+    {
+      "id": "risk",
+      "level": "ok",
+      "msg": "no high-risk subject found"
+    },
+    {
+      "id": "source-tier",
+      "level": "ok",
+      "msg": "0 primary, 2 established, 3 other source(s); 2 independent publisher(s)"
+    },
+    {
+      "id": "source-tier3",
+      "level": "warn",
+      "msg": "Tier 3 source(s) used as support: insight.tmcnet.com, patch.com, yahoo.com; make sure no critical fact rests only on them"
+    },
+    {
+      "id": "copy-source",
+      "level": "ok",
+      "msg": "closest cited page shares 4% of the wording"
+    },
+    {
+      "id": "ledger-found",
+      "level": "ok",
+      "msg": "20 of 20 evidence entries found word for word on the cited pages"
+    },
+    {
+      "id": "ledger",
+      "level": "ok",
+      "msg": "20 of 20 evidence entries found word for word on the cited pages"
+    },
+    {
+      "id": "ledger-conflict",
+      "level": "ok",
+      "msg": "sources differ on victims and the text says so"
+    },
+    {
+      "id": "value",
+      "level": "ok",
+      "msg": "adds: action steps, comparison table, what to do next"
+    },
+    {
+      "id": "links-relevance",
+      "level": "warn",
+      "msg": "link(s) to articles with nothing in common with this topic: /blog/turn-on-two-factor-authentication-google-apple-amazon-facebook"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+      "host": "techcrunch.com",
+      "tier": 2,
+      "network": "techcrunch.com",
+      "status": 200,
+      "state": "open",
+      "published": "2026-12-26"
+    },
+    {
+      "url": "https://insight.tmcnet.com/insight/north-korean-hackers-used-us-ai-in-400m-crypto-theft-scheme-c5800d",
+      "host": "insight.tmcnet.com",
+      "tier": 3,
+      "network": "tmcnet.com",
+      "status": 200,
+      "state": "open",
+      "published": "2026-12-26"
+    },
+    {
+      "url": "https://www.govinfosecurity.com/fbi-disrupts-north-korean-deepfake-crypto-theft-scheme-a-33381",
+      "host": "govinfosecurity.com",
+      "tier": 2,
+      "network": "ISMG",
+      "status": 200,
+      "state": "open",
+      "published": null
+    },
+    {
+      "url": "https://patch.com/florida/across-fl/facestealers-use-video-calls-drain-400m-900-victims-what-know-fl",
+      "host": "patch.com",
+      "tier": 3,
+      "network": "patch.com",
+      "status": 200,
+      "state": "open",
+      "published": "2026-11-15"
+    },
+    {
+      "url": "https://www.yahoo.com/news/us/articles/got-video-call-invite-crypto-115106709.html",
+      "host": "yahoo.com",
+      "tier": 3,
+      "network": "yahoo.com",
+      "status": 200,
+      "state": "open",
+      "published": "2026-11-13"
+    }
+  ],
+  "risks": []
+}
