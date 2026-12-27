@@ -5,8 +5,8 @@
   "url": "https://rapidplusbrowser.online/download",
   "minVersionCode": 0,
   "desktop": {
-    "version": "1.9.2",
+    "version": "1.10.0",
     "url": "https://rapidplusbrowser.online/download-windows",
-    "notes": "A new logo and a calmer, simpler look. New extensions now arrive from our website without an app update. Fixed an error while downloading with a password protected proxy turned on."
+    "notes": "A new look: a clean start page with one big logo, a greeting and search. Rounded tabs, new popups and menus, dark by default. A new opening animation, a new timer and logo profile pictures. Your profiles, tabs, bookmarks and passwords stay as they are."
   }
 }
