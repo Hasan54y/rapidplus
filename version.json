@@ -5,8 +5,8 @@
   "url": "https://rapidplusbrowser.online/download",
   "minVersionCode": 0,
   "desktop": {
-    "version": "1.10.1",
+    "version": "1.10.2",
     "url": "https://rapidplusbrowser.online/download-windows",
-    "notes": "A cleaner, softer look with a new start page and menu. Pick your own tab and toolbar colours for each profile. A stronger ad blocker. Allow or block camera, microphone and location for each site from the padlock. New Check for update in the menu. Your profiles, tabs, bookmarks and passwords stay as they are."
+    "notes": "Split view: show two tabs side by side and drag the bar between them to resize. Tabs stay readable when you have many open. A new start page with a large clock. Updating the app is steadier. Your profiles, tabs, bookmarks and passwords stay as they are."
   }
 }
