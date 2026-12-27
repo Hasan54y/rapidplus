@@ -1,7 +1,7 @@
 {
-  "versionCode": 43,
-  "versionName": "2.4",
-  "notes": "New setting: Allow zoom on every page. Pinch to zoom on sites that block it, including Facebook and other Meta pages. Also a steadier start page and smoother menus.",
+  "versionCode": 47,
+  "versionName": "2.5.2",
+  "notes": "Scrolling up on feeds, chats and app-style sites no longer refreshes the page by mistake. Zoomed-in pages like Facebook no longer press buttons while you pinch or drag. The opening animation now plays only once, after you install.",
   "url": "https://rapidplusbrowser.online/download",
   "minVersionCode": 0,
   "desktop": {
