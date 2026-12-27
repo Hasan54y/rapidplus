@@ -1,4 +1,4 @@
-// The "Email" tab of the admin dashboard: write a reply in the Rapid+ look, see it, and send it from the Hostinger mailbox.
+// The "Email" tab of the admin dashboard: read the Hostinger inbox, write an email or a reply in the Rapid+ look, and send it.
 // Sending goes through a small service on the HM Dev Studio server that only accepts this admin's sign-in.
 (function () {
   const API = "https://hmdevstudio.tech/api/rapid-mail";
@@ -10,12 +10,12 @@
 
   const DEFAULTS = {
     to: "", subject: "", label: "", heading: "", greet: "Hello,", body: "", points: "", after: "", btnText: "", btnUrl: "", linkText: "", linkUrl: "",
-    bye: "Best regards,", who: "The Rapid+ Browser Team", bcc: true
+    bye: "Best regards,", who: "The Rapid+ Browser Team", bcc: false, reply: null
   };
   let V = Object.assign({}, DEFAULTS);
   try { Object.assign(V, JSON.parse(localStorage.getItem(DRAFT) || "{}")); } catch { }
 
-  let built = false, status = { configured: false, email: "", recent: [] };
+  let built = false, view = "inbox", inbox = { rows: [], more: false, loaded: false }, open = null, openNo = 0, status = { configured: false, email: "", recent: [] };
   const $ = id => root.querySelector("#" + id);
 
   const paras = (text, style) => String(text).split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => `<p style="${style}">${esc(p).replace(/\n/g, "<br>")}</p>`).join("");
@@ -69,7 +69,7 @@
   // What goes out by mail: a full page, so phones size it right and keep it dark.
   const wrapDoc = inner => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>Rapid+ Browser</title><style>@media only screen and (max-width:480px){.rp-out{padding:0!important}.rp-pad{padding-left:20px!important;padding-right:20px!important}}</style></head><body style="margin:0;padding:0;background:#000000">${inner}</body></html>`;
 
-  async function call(path, body) {
+  async function call(path, body, file) {
     const u = window.rpAuth && window.rpAuth.currentUser;
     if (!u) throw new Error("Sign in again.");
     const token = await u.getIdToken();
@@ -77,6 +77,7 @@
     try {
       r = await fetch(API + path, { method: body ? "POST" : "GET", headers: { authorization: "Bearer " + token, "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
     } catch { throw new Error("Could not reach the mail service. Check your internet."); }
+    if (file && r.ok) return r.blob();
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j.error || "Something went wrong.");
     return j;
@@ -85,6 +86,7 @@
   function build() {
     root.innerHTML = `
       <div class="panel mail-bar">
+        <div class="seg" id="mvSeg"><button data-v="inbox">Inbox</button><button data-v="write">Write</button></div>
         <div id="mbStatus" class="mb-status">Checking the mailbox...</div>
         <span class="sp"></span>
         <button class="sbtn sm" id="mbChange" hidden></button>
@@ -98,8 +100,13 @@
         </div>
         <div class="mail-act"><button class="sbtn pri" id="msGo">Connect</button><button class="sbtn" id="msCancel">Cancel</button><span class="mail-msg" id="msMsg"></span></div>
       </div>
-      <div class="mail-cols">
+      <div class="mail-box" id="mvInbox">
+        <div class="panel mail-list"><div class="ph"><h3>Inbox</h3><span class="sp"></span><button class="sbtn sm" id="mReload">Refresh</button></div><div id="mList"></div></div>
+        <div class="panel mail-read" id="mRead"><p class="hint">Choose an email to read it.</p></div>
+      </div>
+      <div class="mail-cols" id="mvWrite" hidden>
         <div class="panel mail-form">
+          <div class="mail-re" id="mRe" hidden></div>
           <label class="mf"><span>To</span><input class="field" id="f_to" type="email" autocomplete="off"></label>
           <label class="mf"><span>Subject</span><input class="field" id="f_subject" autocomplete="off"></label>
           <label class="mf"><span>Small label above the heading</span><input class="field" id="f_label"></label>
@@ -120,7 +127,7 @@
             <label class="mf"><span>Closing line</span><input class="field" id="f_bye"></label>
             <label class="mf"><span>Signed by</span><input class="field" id="f_who"></label>
           </div>
-          <label class="mail-chk"><input type="checkbox" id="f_bcc"> Keep a copy in the mailbox inbox</label>
+          <label class="mail-chk"><input type="checkbox" id="f_bcc"> Also send a copy to my inbox (it is always saved in Sent)</label>
           <div class="mail-act">
             <button class="sbtn pri" id="mSend">Send email</button>
             <button class="sbtn" id="mTest">Send test to the mailbox</button>
@@ -135,23 +142,28 @@
           <div class="panel" style="margin-top:14px"><div class="ph"><h3>Recently sent</h3></div><div id="mRecent"></div></div>
         </div>
       </div>`;
-    for (const k of ["to", "subject", "label", "heading", "greet", "body", "points", "after", "btnText", "btnUrl", "linkText", "linkUrl", "bye", "who"]) $("f_" + k).value = V[k];
-    $("f_bcc").checked = !!V.bcc;
+    fillForm();
     root.querySelectorAll("[id^=f_]").forEach(el => el.addEventListener("input", onInput));
     $("mbChange").onclick = () => { $("msMsg").textContent = ""; $("mbSetup").hidden = false; $("msPass").focus(); };
     $("msCancel").onclick = () => { $("mbSetup").hidden = true; };
     $("msGo").onclick = connect;
     $("mSend").onclick = () => deliver($("f_to").value.trim());
-    $("mTest").onclick = () => deliver(status.email);
+    $("mTest").onclick = () => deliver(status.email, true);
     $("mCopy").onclick = copy;
     $("mClear").onclick = () => { if (confirm("Clear the email and start again?")) { V = Object.assign({}, DEFAULTS); try { localStorage.removeItem(DRAFT); } catch { } build(); paintStatus(); paint(); } };
+    root.querySelectorAll("#mvSeg button").forEach(b => { b.onclick = () => show(b.dataset.v); });
+    $("mReload").onclick = () => loadInbox();
+    show(view); paintReply(); paintList(); paintOpen();
     built = true;
   }
 
+  const KEYS = ["to", "subject", "label", "heading", "greet", "body", "points", "after", "btnText", "btnUrl", "linkText", "linkUrl", "bye", "who"];
+  const saveDraft = () => { try { localStorage.setItem(DRAFT, JSON.stringify(V)); } catch { } };
+  function fillForm() { for (const k of KEYS) $("f_" + k).value = V[k]; $("f_bcc").checked = !!V.bcc; }
   function onInput() {
-    for (const k of ["to", "subject", "label", "heading", "greet", "body", "points", "after", "btnText", "btnUrl", "linkText", "linkUrl", "bye", "who"]) V[k] = $("f_" + k).value;
+    for (const k of KEYS) V[k] = $("f_" + k).value;
     V.bcc = $("f_bcc").checked;
-    try { localStorage.setItem(DRAFT, JSON.stringify(V)); } catch { }
+    saveDraft();
     paint();
   }
   const paint = () => { $("mPrev").innerHTML = buildEmail(V); };
@@ -166,8 +178,114 @@
     $("mRecent").innerHTML = rows.length ? rows.map(r => `<div class="mail-row${r.ok ? "" : " bad"}"><div><b>${esc((r.to || []).join(", "))}</b><span>${esc(r.subject)}</span></div><em>${new Date(r.t).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}${r.ok ? "" : " · not sent"}</em></div>`).join("") : '<p class="hint">Nothing sent yet.</p>';
   }
 
+  // ---------- inbox ----------
+  function show(v) {
+    view = v;
+    $("mvInbox").hidden = v !== "inbox"; $("mvWrite").hidden = v !== "write";
+    root.querySelectorAll("#mvSeg button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  }
+  const when = (t, full) => { const d = new Date(t), today = d.toDateString() === new Date().toDateString(); return full ? d.toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) : today ? d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : d.toLocaleDateString([], { day: "numeric", month: "short" }); };
+  const kb = n => n > 1e6 ? (n / 1e6).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1e3)) + " KB";
+
+  function paintList(note) {
+    const rows = inbox.rows;
+    $("mList").innerHTML = (note ? `<p class="hint">${esc(note)}</p>` : "")
+      + rows.map(m => `<button class="mail-it${m.seen ? "" : " new"}${open && open.uid === m.uid ? " on" : ""}" data-uid="${m.uid}"><span><b>${esc(m.from.name || m.from.address || "Unknown sender")}</b><em>${when(m.date)}</em></span><i>${esc(m.subject || "No subject")}</i>${m.answered || m.files ? `<small>${[m.answered ? "Replied" : "", m.files ? (m.files === 1 ? "1 file" : m.files + " files") : ""].filter(Boolean).join(" · ")}</small>` : ""}</button>`).join("")
+      + (inbox.more ? '<button class="sbtn sm mail-more" id="mMore">Older emails</button>' : "")
+      + (!rows.length && !note ? '<p class="hint">The inbox is empty.</p>' : "");
+    root.querySelectorAll(".mail-it").forEach(b => { b.onclick = () => read(Number(b.dataset.uid)); });
+    if ($("mMore")) $("mMore").onclick = () => loadInbox(true);
+  }
+  let loading = false;
+  async function loadInbox(older) {
+    if (loading || !status.configured) return;
+    loading = true;
+    if (older) $("mMore").disabled = true; else if (!inbox.rows.length) paintList("Loading...");
+    $("mReload").disabled = true;
+    try {
+      const last = inbox.rows[inbox.rows.length - 1];
+      const r = await call("/inbox" + (older && last ? "?before=" + last.uid : ""));
+      inbox = { rows: older ? inbox.rows.concat(r.messages) : r.messages, more: r.more, loaded: true };
+      paintList();
+    } catch (e) { paintList(e.message); }
+    loading = false; $("mReload").disabled = false;
+  }
+
+  // The email came from outside: scripts, forms and remote pictures are removed, and the frame may not run anything.
+  function safeDoc(html) {
+    const d = new DOMParser().parseFromString(html, "text/html");
+    d.querySelectorAll("script,meta,base,link,iframe,frame,object,embed,form,input,button,textarea,select,svg,math,template").forEach(n => n.remove());
+    d.querySelectorAll("*").forEach(n => { for (const a of [...n.attributes]) if (/^on/i.test(a.name) || (/^(href|src|action|xlink:href)$/i.test(a.name) && !/^\s*(https?:|mailto:|data:image\/)/i.test(a.value))) n.removeAttribute(a.name); });
+    d.querySelectorAll("img").forEach(i => { if (!/^data:image\//i.test(i.getAttribute("src") || "")) i.remove(); });
+    d.querySelectorAll("a").forEach(a => { a.target = "_blank"; a.rel = "noopener noreferrer"; });
+    return `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src data:;style-src 'unsafe-inline'"><style>body{margin:0;font:14.5px/1.6 'Segoe UI',Arial,sans-serif;color:#1f1410;overflow-wrap:anywhere}img{max-width:100%;height:auto}</style>${[...d.querySelectorAll("style")].map(x => x.outerHTML).join("")}</head><body>${d.body.innerHTML}</body></html>`;
+  }
+
+  async function read(uid) {
+    const no = ++openNo;
+    open = { uid, wait: true }; paintList(); paintOpen();
+    try {
+      const m = await call("/message?uid=" + uid);
+      if (no !== openNo) return;
+      open = m;
+      const row = inbox.rows.find(r => r.uid === uid); if (row) row.seen = true;
+    } catch (e) { if (no !== openNo) return; open = { uid, error: e.message }; }
+    paintList(); paintOpen();
+  }
+  function paintOpen() {
+    const box = $("mRead"); $("mvInbox").classList.toggle("open", !!open);
+    if (!open) { box.innerHTML = '<p class="hint">Choose an email to read it.</p>'; return; }
+    const back = '<button class="sbtn sm mail-back" id="mBack">Back</button>';
+    if (open.wait || open.error) box.innerHTML = back + `<p class="hint">${esc(open.error || "Opening...")}</p>`;
+    else {
+      const m = open, other = m.replyTo.address && m.replyTo.address.toLowerCase() !== m.from.address.toLowerCase();
+      box.innerHTML = back + `<h3 class="mail-sub">${esc(m.subject || "No subject")}</h3>
+        <div class="mail-from"><div><b>${esc(m.from.name || m.from.address)}</b><span>${esc(m.from.address)}</span>${other ? `<span>Replies go to ${esc(m.replyTo.address)}</span>` : ""}</div><em>${when(m.date, true)}</em></div>
+        <div class="mail-body" id="mBody"></div>
+        ${m.files.length ? `<div class="mail-files">${m.files.map((f, i) => `<button class="sbtn sm" data-f="${i}">${esc(f.name)} · ${kb(f.size * .73)}</button>`).join("")}</div>` : ""}
+        <div class="mail-act"><button class="sbtn pri" id="mReply">Reply</button><span class="mail-msg" id="mrMsg"></span></div>`;
+      if (m.html) {
+        const fr = document.createElement("iframe");
+        fr.setAttribute("sandbox", "allow-same-origin allow-popups allow-popups-to-escape-sandbox"); fr.title = "Email";
+        fr.onload = () => { try { fr.style.height = Math.min(4000, Math.max(40, fr.contentDocument.body.scrollHeight + 24)) + "px"; } catch { } };
+        fr.srcdoc = safeDoc(m.html); $("mBody").append(fr);
+      } else { const t = document.createElement("div"); t.className = "mail-text"; t.textContent = m.text || "This email has no text."; $("mBody").append(t); }
+      $("mReply").onclick = () => startReply(m);
+      box.querySelectorAll("[data-f]").forEach(b => { b.onclick = () => saveFile(m, m.files[b.dataset.f], b); });
+    }
+    $("mBack").onclick = () => { openNo++; open = null; paintList(); paintOpen(); };
+  }
+  async function saveFile(m, f, b) {
+    b.disabled = true; msg($("mrMsg"), "Downloading...");
+    try {
+      const blob = await call(`/file?uid=${m.uid}&part=${f.part}`, null, true);
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = f.name; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+      if ($("mrMsg")) msg($("mrMsg"), "Downloaded", true);
+    } catch (e) { if ($("mrMsg")) msg($("mrMsg"), e.message); }
+    b.disabled = false;
+  }
+
+  // ---------- replying ----------
+  function startReply(m) {
+    const sameOne = V.reply && V.reply.uid === m.uid && V.reply.messageId === m.messageId;
+    if (!sameOne) {
+      if ((V.body.trim() || V.points.trim() || V.after.trim()) && !confirm("You have an unsent email in Write. Replace it with this reply?")) return;
+      V = Object.assign({}, DEFAULTS, { to: m.replyTo.address, subject: /^re:/i.test(m.subject) ? m.subject : "Re: " + (m.subject || "your email"), reply: { uid: m.uid, messageId: m.messageId, name: m.from.name || m.from.address, subject: m.subject } });
+      saveDraft();
+      fillForm();
+    }
+    msg($("mMsg"), ""); show("write"); paintReply(); paint(); $("f_body").focus();
+  }
+  function paintReply() {
+    const r = V.reply, el = $("mRe"); el.hidden = !r;
+    if (!r) return;
+    el.innerHTML = `<div><b>Replying to ${esc(r.name)}</b><span>${esc(r.subject || "No subject")}</span></div><button class="sbtn sm" id="mReOff">Make it a new email</button>`;
+    $("mReOff").onclick = () => { V.reply = null; saveDraft(); paintReply(); };
+  }
+
   async function refresh() {
-    try { status = await call("/status"); paintStatus(); }
+    try { status = await call("/status"); paintStatus(); if (status.configured && !inbox.loaded) loadInbox(); else if (!status.configured) paintList("Connect the mailbox to see its emails."); }
     catch (e) { $("mbStatus").textContent = e.message; }
   }
 
@@ -176,19 +294,28 @@
     try {
       await call("/setup", { email: $("msEmail").value, password: $("msPass").value });
       $("msPass").value = ""; $("mbSetup").hidden = true;
+      inbox = { rows: [], more: false, loaded: false }; openNo++; open = null; paintOpen();
       await refresh(); msg($("mMsg"), "Connected.", true);
     } catch (e) { msg($("msMsg"), e.message); }
   }
 
-  async function deliver(to) {
+  async function deliver(to, test) {
     if (!status.configured) { $("mbSetup").hidden = false; $("msPass").focus(); return; }
     if (!to) { msg($("mMsg"), "Type who to send it to."); return; }
     const subject = $("f_subject").value.trim();
     if (!subject) { msg($("mMsg"), "Add a subject."); return; }
-    if (!confirm(`Send this email to ${to}?\n\nSubject: ${subject}`)) return;
+    if (!test && !V.body.trim() && !V.points.trim() && !V.after.trim()) { msg($("mMsg"), "Write the email first."); return; }
+    const reply = !test && V.reply ? { uid: V.reply.uid, messageId: V.reply.messageId } : undefined;
+    if (!confirm(`Send this ${reply ? "reply" : "email"} to ${to}?\n\nSubject: ${subject}`)) return;
     msg($("mMsg"), "Sending...");
     $("mSend").disabled = $("mTest").disabled = true;
-    try { const r = await call("/send", { to, subject, html: wrapDoc(buildEmail(V)), bccMe: V.bcc }); msg($("mMsg"), "Sent to " + r.accepted.join(", "), true); await refresh(); }
+    try { const r = await call("/send", { to, subject, html: wrapDoc(buildEmail(V)), bccMe: !test && V.bcc, reply });
+      if (reply) {
+        // a sent reply leaves the form, so it cannot go out twice
+        const row = inbox.rows.find(x => x.uid === reply.uid); if (row) row.answered = true;
+        V = Object.assign({}, DEFAULTS); saveDraft(); fillForm(); paintReply(); paint(); paintList();
+      }
+      msg($("mMsg"), "Sent to " + r.accepted.join(", ") + (r.saved ? "" : ". It could not be saved in the Sent folder."), true); await refresh(); }
     catch (e) { msg($("mMsg"), "Not sent: " + e.message); }
     $("mSend").disabled = $("mTest").disabled = false;
   }
@@ -202,6 +329,6 @@
   }
 
   window.rpMail = {
-    open() { if (!built) { build(); paint(); } refresh(); }
+    open() { if (!built) { build(); paint(); } else if (view === "inbox" && inbox.loaded) loadInbox(); refresh(); }
   };
 })();
