@@ -5,8 +5,8 @@
   "url": "https://rapidplusbrowser.online/download",
   "minVersionCode": 0,
   "desktop": {
-    "version": "1.10.0",
+    "version": "1.10.1",
     "url": "https://rapidplusbrowser.online/download-windows",
-    "notes": "A new look: a clean start page with one big logo, a greeting and search. Rounded tabs, new popups and menus, dark by default. A new opening animation, a new timer and logo profile pictures. Your profiles, tabs, bookmarks and passwords stay as they are."
+    "notes": "A cleaner, softer look with a new start page and menu. Pick your own tab and toolbar colours for each profile. A stronger ad blocker. Allow or block camera, microphone and location for each site from the padlock. New Check for update in the menu. Your profiles, tabs, bookmarks and passwords stay as they are."
   }
 }
