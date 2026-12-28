@@ -1,0 +1,186 @@
+{
+  "slug": "hellofresh-data-breach-ai-customer-data-what-to-do",
+  "decision": "REVIEW",
+  "score": 75,
+  "scoreParts": {
+    "sources": 9.6,
+    "accuracy": 15,
+    "originality": 20,
+    "usefulness": 15,
+    "seo": 10,
+    "writing": 5
+  },
+  "type": "data-breach",
+  "scoreNote": "deterministic checks only; the score can hold an article back but never lifts a failed or review check",
+  "date": "2026-12-28",
+  "checks": [
+    {
+      "id": "date",
+      "level": "ok",
+      "msg": "publication date is today"
+    },
+    {
+      "id": "sources-independent",
+      "level": "ok",
+      "msg": "7 different source sites opened"
+    },
+    {
+      "id": "numbers",
+      "level": "ok",
+      "msg": "2 of 2 figures found in the cited pages"
+    },
+    {
+      "id": "quotes",
+      "level": "ok",
+      "msg": "5 quotation(s) found in the cited pages"
+    },
+    {
+      "id": "duplicate-text",
+      "level": "ok",
+      "msg": "closest article nestle-data-breach-80-million-ransom (1% shared wording)"
+    },
+    {
+      "id": "duplicate-title",
+      "level": "ok",
+      "msg": "headline is distinct"
+    },
+    {
+      "id": "risk",
+      "level": "review",
+      "msg": "a person must approve: category Hacks & Breaches",
+      "risks": [
+        {
+          "id": "category",
+          "why": "category Hacks & Breaches",
+          "hit": ""
+        }
+      ]
+    },
+    {
+      "id": "source-tier",
+      "level": "review",
+      "msg": "only 1 independent Tier 1/2 publisher (notebookcheck.net); a news article needs two, or one official source"
+    },
+    {
+      "id": "source-primary",
+      "level": "review",
+      "msg": "a breach or security story with no primary source (company, regulator, advisory): a person must confirm the key facts"
+    },
+    {
+      "id": "source-tier3",
+      "level": "warn",
+      "msg": "Tier 3 source(s) used as support: assets.ctfassets.net, hellofreshgroup.com, globalnews.ca, ca.finance.yahoo.com, ca.news.yahoo.com, 1news.co.nz, miragenews.com; make sure no critical fact rests only on them"
+    },
+    {
+      "id": "claim-headline",
+      "level": "ok",
+      "msg": "headline does not state an unverified breach as fact"
+    },
+    {
+      "id": "claim-status",
+      "level": "ok",
+      "msg": "the text separates what is confirmed from what is unknown"
+    },
+    {
+      "id": "copy-source",
+      "level": "ok",
+      "msg": "closest cited page shares 4% of the wording"
+    },
+    {
+      "id": "ledger-unchecked",
+      "level": "review",
+      "msg": "4 evidence entries cite pages the checker could not open (assets.ctfassets.net, ca.finance.yahoo.com); a person should check them"
+    },
+    {
+      "id": "ledger-found",
+      "level": "ok",
+      "msg": "13 of 17 evidence entries found word for word on the cited pages"
+    },
+    {
+      "id": "value",
+      "level": "ok",
+      "msg": "adds: action steps, comparison table, what to do next"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://assets.ctfassets.net/irplh84t0tdt/5IqvmwH3znoiuCm2Vc7ynj/5ff6ce674dfc5f5de3d575637c4a8c01/Security_Incident_-_Group_Page__3_.pdf",
+      "host": "assets.ctfassets.net",
+      "tier": 3,
+      "network": "ctfassets.net",
+      "status": 200,
+      "state": "opaque",
+      "published": null
+    },
+    {
+      "url": "https://www.hellofreshgroup.com/en/",
+      "host": "hellofreshgroup.com",
+      "tier": 3,
+      "network": "hellofreshgroup.com",
+      "status": 200,
+      "state": "open",
+      "published": null
+    },
+    {
+      "url": "https://globalnews.ca/news/12205710/hellofresh-ai-security-incident-customer-info/",
+      "host": "globalnews.ca",
+      "tier": 3,
+      "network": "globalnews.ca",
+      "status": 200,
+      "state": "open",
+      "published": "2026-12-24"
+    },
+    {
+      "url": "https://ca.finance.yahoo.com/news/hellofresh-says-hackers-used-ai-215954667.html",
+      "host": "ca.finance.yahoo.com",
+      "tier": 3,
+      "network": "yahoo.com",
+      "status": 0,
+      "state": "error",
+      "published": null
+    },
+    {
+      "url": "https://ca.news.yahoo.com/hellofresh-says-ai-used-access-165701608.html",
+      "host": "ca.news.yahoo.com",
+      "tier": 3,
+      "network": "yahoo.com",
+      "status": 200,
+      "state": "open",
+      "published": "2026-12-26"
+    },
+    {
+      "url": "https://www.1news.co.nz/2026/12/26/hellofresh-confirms-cyber-attack-no-return-time-yet-for-foodstuffs/",
+      "host": "1news.co.nz",
+      "tier": 3,
+      "network": "co.nz",
+      "status": 200,
+      "state": "open",
+      "published": "2026-12-25"
+    },
+    {
+      "url": "https://www.notebookcheck.net/HelloFresh-data-breach-What-was-exposed-and-what-to-do-now.1489216.0.html",
+      "host": "notebookcheck.net",
+      "tier": 2,
+      "network": "notebookcheck.net",
+      "status": 200,
+      "state": "open",
+      "published": "2026-12-27"
+    },
+    {
+      "url": "https://www.miragenews.com/hellofresh-confirms-hack-days-after-leak-claims-1800321/",
+      "host": "miragenews.com",
+      "tier": 3,
+      "network": "miragenews.com",
+      "status": 200,
+      "state": "open",
+      "published": "2026-12-26"
+    }
+  ],
+  "risks": [
+    {
+      "id": "category",
+      "why": "category Hacks & Breaches",
+      "hit": ""
+    }
+  ]
+}

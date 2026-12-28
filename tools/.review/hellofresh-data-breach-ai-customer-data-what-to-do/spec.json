@@ -1,0 +1,123 @@
+{
+  "slug": "hellofresh-data-breach-ai-customer-data-what-to-do",
+  "title": "HelloFresh Says Attackers Used AI to Access Customer Data: What Was Exposed, What to Do",
+  "seoTitle": "HelloFresh Says AI Used to Access Customer Data",
+  "dek": "Names, addresses, phone numbers and order details may be involved across HelloFresh brands. The company says full payment data and passwords are safe, but has not said how many people are affected.",
+  "description": "HelloFresh says attackers used AI to access customer names, addresses and orders. What is confirmed, what is claimed, and steps for Factor and Green Chef users",
+  "category": "Hacks & Breaches",
+  "type": "data-breach",
+  "date": "2026-12-28",
+  "heroAlt": "HelloFresh: AI-aided breach. Names, addresses and orders accessed, the company says. With the Hellofresh logo.",
+  "body": "body.html",
+  "evidence": [
+    {
+      "claim": "HelloFresh Group says unauthorized actors used AI powered methods to access some customer information across its brands",
+      "url": "https://assets.ctfassets.net/irplh84t0tdt/5IqvmwH3znoiuCm2Vc7ynj/5ff6ce674dfc5f5de3d575637c4a8c01/Security_Incident_-_Group_Page__3_.pdf",
+      "excerpt": "unauthorized actors used AI powered methods to gain access to some information about our customers across our brands",
+      "status": "confirmed"
+    },
+    {
+      "claim": "HelloFresh launched an investigation with outside cybersecurity experts",
+      "url": "https://assets.ctfassets.net/irplh84t0tdt/5IqvmwH3znoiuCm2Vc7ynj/5ff6ce674dfc5f5de3d575637c4a8c01/Security_Incident_-_Group_Page__3_.pdf",
+      "excerpt": "launched an investigation with the support of cybersecurity experts",
+      "status": "confirmed"
+    },
+    {
+      "claim": "HelloFresh is notifying affected customers directly",
+      "url": "https://assets.ctfassets.net/irplh84t0tdt/5IqvmwH3znoiuCm2Vc7ynj/5ff6ce674dfc5f5de3d575637c4a8c01/Security_Incident_-_Group_Page__3_.pdf",
+      "excerpt": "We are notifying affected customers directly and providing them with information",
+      "status": "confirmed"
+    },
+    {
+      "claim": "The company says full payment information and passwords were not exposed",
+      "url": "https://ca.finance.yahoo.com/news/hellofresh-says-hackers-used-ai-215954667.html",
+      "excerpt": "full payment information and passwords were not exposed",
+      "status": "claimed",
+      "topic": "payment data",
+      "value": "not exposed, per company"
+    },
+    {
+      "claim": "Global News reports the company used the words across all brands",
+      "url": "https://globalnews.ca/news/12205710/hellofresh-ai-security-incident-customer-info/",
+      "excerpt": "unauthorized actors used AI powered methods to gain access to some customer information across all brands",
+      "status": "confirmed"
+    },
+    {
+      "claim": "The company became aware of the incident on December 21",
+      "url": "https://www.notebookcheck.net/HelloFresh-data-breach-What-was-exposed-and-what-to-do-now.1489216.0.html",
+      "excerpt": "It became aware of the incident on December 21",
+      "status": "confirmed",
+      "topic": "discovery date",
+      "value": "December 21, 2026"
+    },
+    {
+      "claim": "The customer email lists names, addresses, email, phone numbers and order information",
+      "url": "https://ca.news.yahoo.com/hellofresh-says-ai-used-access-165701608.html",
+      "excerpt": "the information may include names, mailing and billing addresses, email addresses, phone numbers and order information",
+      "status": "confirmed"
+    },
+    {
+      "claim": "HelloFresh has not said how many customers are affected or where they live",
+      "url": "https://www.notebookcheck.net/HelloFresh-data-breach-What-was-exposed-and-what-to-do-now.1489216.0.html",
+      "excerpt": "HelloFresh has not said how many customers are affected or where they live.",
+      "status": "unknown"
+    },
+    {
+      "claim": "HelloFresh has not explained how attackers got in or what role AI played",
+      "url": "https://www.notebookcheck.net/HelloFresh-data-breach-What-was-exposed-and-what-to-do-now.1489216.0.html",
+      "excerpt": "HelloFresh has not explained how the attackers got in or what role AI played.",
+      "status": "unknown"
+    },
+    {
+      "claim": "It is not said whether partial card details such as last digits were visible",
+      "url": "https://www.notebookcheck.net/HelloFresh-data-breach-What-was-exposed-and-what-to-do-now.1489216.0.html",
+      "excerpt": "The company does not say whether partial payment details, such as the last digits of a card number, were visible.",
+      "status": "unknown"
+    },
+    {
+      "claim": "Australian customers received the warning on December 26",
+      "url": "https://www.notebookcheck.net/HelloFresh-data-breach-What-was-exposed-and-what-to-do-now.1489216.0.html",
+      "excerpt": "Australian customers received the warning on December 26.",
+      "status": "confirmed"
+    },
+    {
+      "claim": "Customers in France are reported to be affected",
+      "url": "https://www.notebookcheck.net/HelloFresh-data-breach-What-was-exposed-and-what-to-do-now.1489216.0.html",
+      "excerpt": "customers in France are also reported to be affected",
+      "status": "claimed"
+    },
+    {
+      "claim": "Online claims said more than 12 million records were leaked",
+      "url": "https://www.miragenews.com/hellofresh-confirms-hack-days-after-leak-claims-1800321/",
+      "excerpt": "The alleged leak included more than 12 million records",
+      "status": "claimed",
+      "topic": "records",
+      "value": "more than 12 million, alleged"
+    },
+    {
+      "claim": "The leak claims first appeared between December 15 and 17",
+      "url": "https://www.miragenews.com/hellofresh-confirms-hack-days-after-leak-claims-1800321/",
+      "excerpt": "Claims that Hello Fresh customer data had been leaked first appeared online between Dec. 15 and Dec. 17.",
+      "status": "claimed"
+    },
+    {
+      "claim": "The leaked data has not been independently verified or linked to the confirmed breach",
+      "url": "https://www.miragenews.com/hellofresh-confirms-hack-days-after-leak-claims-1800321/",
+      "excerpt": "it remains unclear whether it is linked to the breach confirmed by HelloFresh",
+      "status": "unknown"
+    },
+    {
+      "claim": "HelloFresh says business operations are unaffected",
+      "url": "https://www.1news.co.nz/2026/12/26/hellofresh-confirms-cyber-attack-no-return-time-yet-for-foodstuffs/",
+      "excerpt": "Our business operations and ability to serve our customers and consumers remain unaffected.",
+      "status": "confirmed"
+    },
+    {
+      "claim": "Green Chef and EveryPlate are HelloFresh Group brands",
+      "url": "https://www.hellofreshgroup.com/en/",
+      "excerpt": "With EveryPlate, we offer great value by delivering familiar, filling, pre-portioned ingredients with simple recipes.",
+      "status": "confirmed"
+    }
+  ],
+  "hero": "hellofresh-data-breach-ai-customer-data-what-to-do.jpg"
+}
