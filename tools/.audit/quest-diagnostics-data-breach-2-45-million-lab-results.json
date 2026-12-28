@@ -1,0 +1,177 @@
+{
+  "slug": "quest-diagnostics-data-breach-2-45-million-lab-results",
+  "decision": "REVIEW",
+  "score": 99,
+  "scoreParts": {
+    "sources": 25,
+    "accuracy": 25,
+    "originality": 20,
+    "usefulness": 15,
+    "seo": 8.5,
+    "writing": 5
+  },
+  "type": "data-breach",
+  "scoreNote": "deterministic checks only; the score can hold an article back but never lifts a failed or review check",
+  "date": "2026-12-28",
+  "checks": [
+    {
+      "id": "date",
+      "level": "ok",
+      "msg": "publication date is today"
+    },
+    {
+      "id": "sources-independent",
+      "level": "ok",
+      "msg": "6 different source sites opened"
+    },
+    {
+      "id": "numbers",
+      "level": "ok",
+      "msg": "4 of 4 figures found in the cited pages"
+    },
+    {
+      "id": "quotes",
+      "level": "ok",
+      "msg": "no direct quotations"
+    },
+    {
+      "id": "duplicate-text",
+      "level": "ok",
+      "msg": "closest article abbott-cologuard-data-breach-letters (3% shared wording)"
+    },
+    {
+      "id": "duplicate-title",
+      "level": "ok",
+      "msg": "headline is distinct"
+    },
+    {
+      "id": "risk",
+      "level": "review",
+      "msg": "a person must approve: legal dispute, fine or criminal allegation",
+      "risks": [
+        {
+          "id": "legal",
+          "why": "legal dispute, fine or criminal allegation",
+          "hit": "Attorney General"
+        }
+      ]
+    },
+    {
+      "id": "source-tier",
+      "level": "ok",
+      "msg": "3 primary, 2 established, 2 other source(s); 4 independent publisher(s)"
+    },
+    {
+      "id": "source-tier3",
+      "level": "warn",
+      "msg": "Tier 3 source(s) used as support: questdiagnostics.com, foxnews.com; make sure no critical fact rests only on them"
+    },
+    {
+      "id": "claim-headline",
+      "level": "ok",
+      "msg": "headline does not state an unverified breach as fact"
+    },
+    {
+      "id": "claim-status",
+      "level": "ok",
+      "msg": "the text separates what is confirmed from what is unknown"
+    },
+    {
+      "id": "copy-source",
+      "level": "ok",
+      "msg": "closest cited page shares 2% of the wording"
+    },
+    {
+      "id": "ledger-found",
+      "level": "ok",
+      "msg": "18 of 18 evidence entries found word for word on the cited pages"
+    },
+    {
+      "id": "ledger",
+      "level": "ok",
+      "msg": "18 of 18 evidence entries found word for word on the cited pages"
+    },
+    {
+      "id": "value",
+      "level": "ok",
+      "msg": "adds: action steps, comparison table, what to do next"
+    },
+    {
+      "id": "links-relevance",
+      "level": "warn",
+      "msg": "link(s) to articles with nothing in common with this topic: /blog/how-to-freeze-your-credit-equifax-experian-transunion"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.questdiagnostics.com/links/quanum-notice",
+      "host": "questdiagnostics.com",
+      "tier": 3,
+      "network": "questdiagnostics.com",
+      "status": 200,
+      "state": "open",
+      "published": null
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1022079/000094787126001111/ss7181133_8k.htm",
+      "host": "sec.gov",
+      "tier": 1,
+      "network": "sec.gov",
+      "status": 200,
+      "state": "open",
+      "published": null
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1022079/000094787126000941/ss6979200_8k.htm",
+      "host": "sec.gov",
+      "tier": 1,
+      "network": "sec.gov",
+      "status": 200,
+      "state": "open",
+      "published": null
+    },
+    {
+      "url": "https://malwarebytes.com/blog/data-breaches/2026/12/quest-diagnostics-reveals-scale-of-breach-as-2-45-million-patients-are-notified",
+      "host": "malwarebytes.com",
+      "tier": 2,
+      "network": "malwarebytes.com",
+      "status": 200,
+      "state": "open",
+      "published": "2026-12-21"
+    },
+    {
+      "url": "https://www.esecurityplanet.com/data-breach/news-quest-diagnostics-data-breach/",
+      "host": "esecurityplanet.com",
+      "tier": 2,
+      "network": "esecurityplanet.com",
+      "status": 200,
+      "state": "open",
+      "published": "2026-12-21"
+    },
+    {
+      "url": "https://www.foxnews.com/tech/blood-test-giant-data-breach-exposes-2-45-million-patients",
+      "host": "foxnews.com",
+      "tier": 3,
+      "network": "foxnews.com",
+      "status": 200,
+      "state": "open",
+      "published": "2026-12-27"
+    },
+    {
+      "url": "https://www.oag.ca.gov/privacy/facts/medical-privacy/med-id-theft",
+      "host": "oag.ca.gov",
+      "tier": 1,
+      "network": "ca.gov",
+      "status": 200,
+      "state": "open",
+      "published": "2013-10-17"
+    }
+  ],
+  "risks": [
+    {
+      "id": "legal",
+      "why": "legal dispute, fine or criminal allegation",
+      "hit": "Attorney General"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 {
+"quest-diagnostics-data-breach-2-45-million-lab-results": {"cat":"hacks-breaches","a":"Quest breach:","b":"2.45M letters.","note":"Lab results, SSNs and insurance IDs may be involved","show":"L questdiagnostics"},
 "north-korea-facestealer-fake-video-calls-ai-chatbots": {"cat":"ai","a":"Fake video call?","b":"AI-aided hack.","note":"FBI says FaceStealer took over $400 million in crypto","show":"L zoom; I bot; S FAKE CALL"},
 "western-union-fraud-refund-deadline-december-31-fake-fee-calls": {"cat":"scams-safety","a":"Scam victims:","b":"file by Dec 31.","note":"Filing is free. Fee requests are fraud, the DOJ says","show":"L westernunion; I dollar"},
 "windows-11-new-pc-privacy-settings-recovery-key": {"cat":"how-to","a":"New Windows PC?","b":"Save your key.","note":"Ad ID, diagnostics, location and your recovery key","show":"T Windows 11; I key"},

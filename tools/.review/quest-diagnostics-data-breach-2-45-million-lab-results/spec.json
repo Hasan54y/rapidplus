@@ -1,0 +1,129 @@
+{
+  "slug": "quest-diagnostics-data-breach-2-45-million-lab-results",
+  "title": "Quest Diagnostics Breach: 2.45 Million Notified as Lab Results and SSNs Exposed",
+  "seoTitle": "Quest Diagnostics Breach Hits 2.45M: What to Do",
+  "dek": "An intruder could see patient records in a Quest lab ordering system for nine days in October. Why you may be on the list without visiting Quest, and the checks that matter.",
+  "description": "Quest Diagnostics is mailing letters to about 2.45 million people after an October breach. What was exposed, what is unknown and what to do now.",
+  "category": "Hacks & Breaches",
+  "type": "data-breach",
+  "date": "2026-12-28",
+  "heroAlt": "Quest breach: 2.45M letters. Lab results, SSNs and insurance IDs may be involved. With the Quest Diagnostics logo.",
+  "body": "body.html",
+  "evidence": [
+    {
+      "claim": "Quest is notifying about 2.45 million people by mail",
+      "url": "https://www.sec.gov/Archives/edgar/data/1022079/000094787126001111/ss7181133_8k.htm",
+      "excerpt": "notifying approximately 2.45 million individuals affected by this incident via direct mailed notices",
+      "status": "confirmed",
+      "topic": "affected count",
+      "value": "2.45 million"
+    },
+    {
+      "claim": "The party responsible obtained access to certain patient information",
+      "url": "https://www.sec.gov/Archives/edgar/data/1022079/000094787126001111/ss7181133_8k.htm",
+      "excerpt": "the party responsible for the incident obtained access to certain patient information",
+      "status": "confirmed"
+    },
+    {
+      "claim": "Quest hired Kroll to provide free identity monitoring",
+      "url": "https://www.sec.gov/Archives/edgar/data/1022079/000094787126001111/ss7181133_8k.htm",
+      "excerpt": "secured the services of Kroll to provide complimentary identity monitoring services to affected individuals",
+      "status": "confirmed"
+    },
+    {
+      "claim": "In October Quest said the full scope was still under investigation",
+      "url": "https://www.sec.gov/Archives/edgar/data/1022079/000094787126000941/ss6979200_8k.htm",
+      "excerpt": "While the full scope of unauthorized access remains under investigation",
+      "status": "confirmed"
+    },
+    {
+      "claim": "Quest found the unauthorized access on October 21, 2026",
+      "url": "https://www.questdiagnostics.com/links/quanum-notice",
+      "excerpt": "On October 21, 2026, Quest Diagnostics identified unauthorized access to its Quanum Lab Services Manager (LSM) system",
+      "status": "confirmed",
+      "topic": "discovery date",
+      "value": "October 21, 2026"
+    },
+    {
+      "claim": "Patient information could be accessed from October 12 to October 21, 2026",
+      "url": "https://www.questdiagnostics.com/links/quanum-notice",
+      "excerpt": "was able to access patient information between October 12 and October 21, 2026",
+      "status": "confirmed",
+      "topic": "access window",
+      "value": "October 12 to October 21, 2026"
+    },
+    {
+      "claim": "The system was restored by October 23, 2026",
+      "url": "https://www.questdiagnostics.com/links/quanum-notice",
+      "excerpt": "remediated and restored the system by October 23, 2026",
+      "status": "confirmed"
+    },
+    {
+      "claim": "Card, bank and driver's license numbers were not involved",
+      "url": "https://www.questdiagnostics.com/links/quanum-notice",
+      "excerpt": "financial information, such as credit card or banking information",
+      "status": "confirmed"
+    },
+    {
+      "claim": "Quest says it has no evidence the data was misused, sold or published",
+      "url": "https://www.questdiagnostics.com/links/quanum-notice",
+      "excerpt": "actually misused, sold, offered for sale, or published, or that there was any attempt to do so",
+      "status": "claimed"
+    },
+    {
+      "claim": "Epic and Cerner interfaces were not compromised but the repository behind Quanum LSM was reachable",
+      "url": "https://www.questdiagnostics.com/links/quanum-notice",
+      "excerpt": "underlying patient data sits in a data repository that was accessible from Quanum LSM",
+      "status": "confirmed"
+    },
+    {
+      "claim": "Quest says the incident is not related to the PHP issue",
+      "url": "https://www.questdiagnostics.com/links/quanum-notice",
+      "excerpt": "the incident is not related to a PHP programming language issue",
+      "status": "claimed"
+    },
+    {
+      "claim": "Call center number and hours",
+      "url": "https://www.questdiagnostics.com/links/quanum-notice",
+      "excerpt": "(844) 971-8703 toll-free Monday through Friday from 8:00 a.m. to 5:30 p.m. Central Time",
+      "status": "confirmed"
+    },
+    {
+      "claim": "The attacker has not been publicly identified",
+      "url": "https://www.esecurityplanet.com/data-breach/news-quest-diagnostics-data-breach/",
+      "excerpt": "The attacker remained publicly unidentified as of Dec",
+      "status": "unknown"
+    },
+    {
+      "claim": "Quest has not said how the attacker got in",
+      "url": "https://www.esecurityplanet.com/data-breach/news-quest-diagnostics-data-breach/",
+      "excerpt": "Quest has not disclosed the initial access method",
+      "status": "unknown"
+    },
+    {
+      "claim": "Letters explain what was exposed and how to enroll with Kroll",
+      "url": "https://malwarebytes.com/blog/data-breaches/2026/12/quest-diagnostics-reveals-scale-of-breach-as-2-45-million-patients-are-notified",
+      "excerpt": "These letters explain what information was exposed for each individual and how to enroll in free credit and identity monitoring services through Kroll",
+      "status": "confirmed"
+    },
+    {
+      "claim": "Patients who never visited a Quest location could be affected",
+      "url": "https://www.foxnews.com/tech/blood-test-giant-data-breach-exposes-2-45-million-patients",
+      "excerpt": "Patients who have never visited a Quest Diagnostics location could still be affected if their doctors sent bloodwork to the company for testing",
+      "status": "claimed"
+    },
+    {
+      "claim": "California AG: flag your health plan number with your insurer if it was in a breach",
+      "url": "https://www.oag.ca.gov/privacy/facts/medical-privacy/med-id-theft",
+      "excerpt": "Tell them about the breach and ask them to note the breach in their records and to flag your account number",
+      "status": "confirmed"
+    },
+    {
+      "claim": "California AG: watch Explanation of Benefits statements",
+      "url": "https://www.oag.ca.gov/privacy/facts/medical-privacy/med-id-theft",
+      "excerpt": "Closely watch your Explanation of Benefits statements for any questionable items",
+      "status": "confirmed"
+    }
+  ],
+  "hero": "quest-diagnostics-data-breach-2-45-million-lab-results.jpg"
+}
