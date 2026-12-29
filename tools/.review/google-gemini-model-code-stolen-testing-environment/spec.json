@@ -1,0 +1,119 @@
+{
+  "slug": "google-gemini-model-code-stolen-testing-environment",
+  "title": "Google Says Attacker Stole Gemini Model Code Over Christmas: What It Means for Users",
+  "seoTitle": "Google Says Attacker Stole Gemini Model Code",
+  "dek": "Google and Alphabet's SEC filing say code from Gemini 4 Hydrogen and Carbon was copied on Dec. 24 and 25. Whether weights went too is still unknown.",
+  "description": "What Google confirmed about the Gemini 4 code theft, why code and weights differ, and why users should watch for fake breach emails, not reset passwords.",
+  "category": "Hacks & Breaches",
+  "type": "cyber-alert",
+  "date": "2026-12-29",
+  "heroAlt": "Gemini code stolen. Google says Hydrogen and Carbon code was copied Dec 24 and 25. With the Google, Gemini logos.",
+  "body": "body.html",
+  "evidence": [
+    {
+      "claim": "Google says the intrusion happened on December 24 and 25, 2026, in a standalone cloud testing environment hosting Gemini models.",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "excerpt": "On December 24 and 25, 2026, Google experienced a cyber intrusion into a standalone cloud testing environment hosting Gemini models.",
+      "status": "confirmed"
+    },
+    {
+      "claim": "The attacker used a vulnerability involving an employee credential and copied code from Gemini 4 Hydrogen and Gemini 4 Carbon.",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "excerpt": "The attacker exploited a vulnerability involving an employee credential to obtain copies of code from versions of two widely available AI models",
+      "status": "confirmed"
+    },
+    {
+      "claim": "Google says there are no signs of tampering, insider involvement or access to customer, user or training data.",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "excerpt": "There are no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data.",
+      "status": "claimed"
+    },
+    {
+      "claim": "Google says it has seen no indication the attacker reached other models, including unreleased ones.",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "excerpt": "We have seen no indication that the perpetrator accessed our other models",
+      "status": "claimed"
+    },
+    {
+      "claim": "Google is working with law enforcement to identify the attacker; the attacker is not named.",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "excerpt": "We are working with law enforcement to investigate the incident and identify the attacker.",
+      "status": "unknown"
+    },
+    {
+      "claim": "Google says it has seen repeated attempts to access, distill or exfiltrate AI model code from Google and other companies.",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "excerpt": "we have seen a number of attempts to access, distill, or exfiltrate code of AI models from Google and other AI companies",
+      "status": "claimed"
+    },
+    {
+      "claim": "Alphabet filed the incident with the SEC under Item 1.05, Material Cybersecurity Incidents, signed December 29, 2026.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+      "excerpt": "Item 1.05. Material Cybersecurity Incidents. On December 24 and 25, 2026, Google LLC",
+      "status": "confirmed"
+    },
+    {
+      "claim": "The SEC filing says products and operations continue to operate normally.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+      "excerpt": "its products and operations continue to operate normally",
+      "status": "claimed"
+    },
+    {
+      "claim": "Google has not said whether model weights were taken.",
+      "url": "https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach",
+      "excerpt": "It says the attacker took “copies of code”, but it does not mention the models’ weights.",
+      "status": "unknown"
+    },
+    {
+      "claim": "TNW explains weights are learned numbers while code describes how the model is built.",
+      "url": "https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach",
+      "excerpt": "Weights are the numbers that a model learns in training. Model code describes how the model is built.",
+      "status": "confirmed"
+    },
+    {
+      "claim": "TNW says Hydrogen was replaced by Helium on December 18 and Google does not say which versions were reached.",
+      "url": "https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach",
+      "excerpt": "Google replaced it with Helium on 18 December.",
+      "status": "confirmed",
+      "topic": "versions reached",
+      "value": "not stated"
+    },
+    {
+      "claim": "CyberScoop says Google did not say whether weights were included and did not respond to further questions.",
+      "url": "https://cyberscoop.com/google-sec-disclosure-gemini-4-carbon-hydrogen-code-theft-breach/",
+      "excerpt": "Google didn’t say much else; for instance, including whether the stolen material included model weights or other specifics.",
+      "status": "unknown"
+    },
+    {
+      "claim": "A Mindgard executive told CyberScoop a stolen copy lets attackers practice attacks unseen.",
+      "url": "https://cyberscoop.com/google-sec-disclosure-gemini-4-carbon-hydrogen-code-theft-breach/",
+      "excerpt": "A copy gives attackers somewhere to practice without being seen,",
+      "status": "claimed"
+    },
+    {
+      "claim": "Engadget notes Google had said it would add stronger guardrails to Carbon and Neon against breaking cryptographic schemes.",
+      "url": "https://www.engadget.com/2358887/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models/",
+      "excerpt": "Google said it would add stronger guardrails to its Carbon and Neon models to prevent their use in breaking common cryptographic schemes",
+      "status": "confirmed"
+    },
+    {
+      "claim": "9to5Google says Carbon started rolling out to consumers on November 10 and Hydrogen was released November 12.",
+      "url": "https://9to5google.com/2026/12/29/google-intrusion-gemini-copied/",
+      "excerpt": "Gemini Carbon was announced on October 28 and started rolling out to consumers on November 10. Hydrogen was released on November 12.",
+      "status": "confirmed"
+    },
+    {
+      "claim": "Mistral told some Vibe users of unauthorized access to sandboxes created November 3 and 4.",
+      "url": "https://www.actuia.com/en/news/mistral-ai-warns-some-vibe-users-of-an-intrusion-in-early-november/",
+      "excerpt": "has just confirmed unauthorised access by an unidentified third party to a limited number of Vibe sandboxes",
+      "status": "claimed"
+    },
+    {
+      "claim": "Google says to be wary of messages asking for usernames or passwords and to check account activity directly.",
+      "url": "https://support.google.com/accounts/answer/6063333?hl=en",
+      "excerpt": "Always be wary of messages that ask for personal information like usernames, passwords, or other identification information",
+      "status": "confirmed"
+    }
+  ],
+  "hero": "google-gemini-model-code-stolen-testing-environment.jpg"
+}

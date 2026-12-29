@@ -1,0 +1,181 @@
+{
+  "slug": "google-gemini-model-code-stolen-testing-environment",
+  "decision": "REVIEW",
+  "score": 100,
+  "scoreParts": {
+    "sources": 25,
+    "accuracy": 25,
+    "originality": 20,
+    "usefulness": 15,
+    "seo": 10,
+    "writing": 5
+  },
+  "type": "cyber-alert",
+  "scoreNote": "deterministic checks only; the score can hold an article back but never lifts a failed or review check",
+  "date": "2026-12-29",
+  "checks": [
+    {
+      "id": "date",
+      "level": "ok",
+      "msg": "publication date is today"
+    },
+    {
+      "id": "sources-independent",
+      "level": "ok",
+      "msg": "8 different source sites opened"
+    },
+    {
+      "id": "numbers",
+      "level": "ok",
+      "msg": "0 of 0 figures found in the cited pages"
+    },
+    {
+      "id": "quotes",
+      "level": "ok",
+      "msg": "10 quotation(s) found in the cited pages"
+    },
+    {
+      "id": "duplicate-text",
+      "level": "ok",
+      "msg": "closest article usps-cyberattack-the-cabal-data-claim-what-to-do (1% shared wording)"
+    },
+    {
+      "id": "duplicate-title",
+      "level": "ok",
+      "msg": "headline is distinct"
+    },
+    {
+      "id": "risk",
+      "level": "review",
+      "msg": "a person must approve: category Hacks & Breaches",
+      "risks": [
+        {
+          "id": "category",
+          "why": "category Hacks & Breaches",
+          "hit": ""
+        }
+      ]
+    },
+    {
+      "id": "source-tier",
+      "level": "ok",
+      "msg": "3 primary, 4 established, 1 other source(s); 7 independent publisher(s)"
+    },
+    {
+      "id": "source-tier3",
+      "level": "warn",
+      "msg": "Tier 3 source(s) used as support: actuia.com; make sure no critical fact rests only on them"
+    },
+    {
+      "id": "claim-headline",
+      "level": "ok",
+      "msg": "headline does not state an unverified breach as fact"
+    },
+    {
+      "id": "claim-status",
+      "level": "ok",
+      "msg": "the text separates what is confirmed from what is unknown"
+    },
+    {
+      "id": "copy-source",
+      "level": "ok",
+      "msg": "closest cited page shares 2% of the wording"
+    },
+    {
+      "id": "ledger-found",
+      "level": "ok",
+      "msg": "17 of 17 evidence entries found word for word on the cited pages"
+    },
+    {
+      "id": "ledger",
+      "level": "ok",
+      "msg": "17 of 17 evidence entries found word for word on the cited pages"
+    },
+    {
+      "id": "value",
+      "level": "ok",
+      "msg": "adds: action steps, comparison table, context or analysis"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "host": "blog.google",
+      "tier": 1,
+      "network": "blog.google",
+      "status": 200,
+      "state": "open",
+      "published": "2026-12-29"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+      "host": "sec.gov",
+      "tier": 1,
+      "network": "sec.gov",
+      "status": 200,
+      "state": "open",
+      "published": null
+    },
+    {
+      "url": "https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach",
+      "host": "thenextweb.com",
+      "tier": 2,
+      "network": "thenextweb.com",
+      "status": 200,
+      "state": "open",
+      "published": "2026-12-29"
+    },
+    {
+      "url": "https://cyberscoop.com/google-sec-disclosure-gemini-4-carbon-hydrogen-code-theft-breach/",
+      "host": "cyberscoop.com",
+      "tier": 2,
+      "network": "cyberscoop.com",
+      "status": 200,
+      "state": "open",
+      "published": "2026-12-29"
+    },
+    {
+      "url": "https://www.engadget.com/2358887/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models/",
+      "host": "engadget.com",
+      "tier": 2,
+      "network": "engadget.com",
+      "status": 200,
+      "state": "open",
+      "published": "2026-12-29"
+    },
+    {
+      "url": "https://9to5google.com/2026/12/29/google-intrusion-gemini-copied/",
+      "host": "9to5google.com",
+      "tier": 2,
+      "network": "9to5",
+      "status": 200,
+      "state": "open",
+      "published": "2026-12-29"
+    },
+    {
+      "url": "https://www.actuia.com/en/news/mistral-ai-warns-some-vibe-users-of-an-intrusion-in-early-november/",
+      "host": "actuia.com",
+      "tier": 3,
+      "network": "actuia.com",
+      "status": 200,
+      "state": "open",
+      "published": "2026-12-27"
+    },
+    {
+      "url": "https://support.google.com/accounts/answer/6063333?hl=en",
+      "host": "support.google.com",
+      "tier": 1,
+      "network": "google.com",
+      "status": 200,
+      "state": "open",
+      "published": null
+    }
+  ],
+  "risks": [
+    {
+      "id": "category",
+      "why": "category Hacks & Breaches",
+      "hit": ""
+    }
+  ]
+}
