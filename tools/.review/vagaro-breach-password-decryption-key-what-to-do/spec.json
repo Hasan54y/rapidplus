@@ -1,0 +1,103 @@
+{
+  "slug": "vagaro-breach-password-decryption-key-what-to-do",
+  "title": "Vagaro Says Attacker Took the Key to Stored Passwords: What Clients Should Do Now",
+  "seoTitle": "Vagaro Breach: Password Key Taken, What to Do",
+  "dek": "The salon and gym booking app told Washington state it is treating stored passwords as readable. Delaware's database lists 16,880,667 affected. What the filings say and the order to fix your accounts.",
+  "description": "Vagaro says an intruder took account data and the key to decrypt stored passwords. What was taken, how the counts differ, and steps to secure your accounts.",
+  "category": "Hacks & Breaches",
+  "type": "data-breach",
+  "date": "2026-12-28",
+  "heroAlt": "Vagaro breach: key taken too. Vagaro says the password decryption key was taken.",
+  "body": "body.html",
+  "evidence": [
+    {
+      "claim": "Delaware's breach database lists 16,880,667 affected in total, 100,788 of them in Delaware",
+      "url": "https://complexdiscovery.com/vagaro-told-washington-the-attacker-took-the-key-to-its-stored-passwords/",
+      "excerpt": "with 16,880,667 affected in total, 100,788 of them in Delaware",
+      "status": "confirmed",
+      "topic": "delaware-count-meaning",
+      "value": "affected, people or accounts not stated"
+    },
+    {
+      "claim": "Open Class Actions describes the Delaware figure as 16,880,667 people",
+      "url": "https://openclassactions.com/news/data-breaches/vagaro-data-breach-2026.php",
+      "excerpt": "lists 16,880,667 people affected in total",
+      "status": "claimed",
+      "topic": "delaware-count-meaning",
+      "value": "people"
+    },
+    {
+      "claim": "The Delaware record does not say whether the figure counts people or accounts",
+      "url": "https://complexdiscovery.com/vagaro-told-washington-the-attacker-took-the-key-to-its-stored-passwords/",
+      "excerpt": "the Delaware record does not say whether its figure counts people or accounts",
+      "status": "unknown"
+    },
+    {
+      "claim": "Vagaro's Washington letter counts about 71,910 Washington residents",
+      "url": "https://complexdiscovery.com/vagaro-told-washington-the-attacker-took-the-key-to-its-stored-passwords/",
+      "excerpt": "The Washington letter counts about 71,910 Washington residents.",
+      "status": "confirmed"
+    },
+    {
+      "claim": "The attacker obtained a file with the key that can decrypt the stored passwords",
+      "url": "https://complexdiscovery.com/vagaro-told-washington-the-attacker-took-the-key-to-its-stored-passwords/",
+      "excerpt": "obtained a file with the key that can decrypt them.",
+      "status": "confirmed"
+    },
+    {
+      "claim": "Vagaro says monitoring has found no evidence the passwords were decrypted or used",
+      "url": "https://complexdiscovery.com/vagaro-told-washington-the-attacker-took-the-key-to-its-stored-passwords/",
+      "excerpt": "its monitoring has so far found no evidence that the passwords were decrypted or used.",
+      "status": "claimed"
+    },
+    {
+      "claim": "The customer notice copies reviewed do not mention encryption or a key",
+      "url": "https://complexdiscovery.com/vagaro-told-washington-the-attacker-took-the-key-to-its-stored-passwords/",
+      "excerpt": "Neither copy reviewed for this article mentions encryption or a key",
+      "status": "confirmed"
+    },
+    {
+      "claim": "A Vagaro support page says some clients' mobile numbers were also involved",
+      "url": "https://complexdiscovery.com/vagaro-told-washington-the-attacker-took-the-key-to-its-stored-passwords/",
+      "excerpt": "mobile numbers were also involved",
+      "status": "claimed"
+    },
+    {
+      "claim": "Vagaro is notifying residents by email or text between Dec. 21 and Dec. 30",
+      "url": "https://complexdiscovery.com/vagaro-told-washington-the-attacker-took-the-key-to-its-stored-passwords/",
+      "excerpt": "Vagaro is notifying residents by email or text between Dec. 21 and Dec. 30",
+      "status": "confirmed"
+    },
+    {
+      "claim": "Vagaro says call center vendors were at capacity because of the volume of recent breaches",
+      "url": "https://complexdiscovery.com/vagaro-told-washington-the-attacker-took-the-key-to-its-stored-passwords/",
+      "excerpt": "the unprecedented volume of recent data breaches has left all such vendors at capacity.",
+      "status": "claimed"
+    },
+    {
+      "claim": "Washington's breach record counts 59 days between discovery and notification",
+      "url": "https://openclassactions.com/news/data-breaches/vagaro-data-breach-2026.php",
+      "excerpt": "counts 59 days between discovery and notification",
+      "status": "confirmed"
+    },
+    {
+      "claim": "Vagaro will offer Have I Been Pwned monitoring for up to three email addresses",
+      "url": "https://openclassactions.com/news/data-breaches/vagaro-data-breach-2026.php",
+      "excerpt": "will contact affected people with an offer to have up to three email addresses monitored through Have I Been Pwned",
+      "status": "confirmed"
+    },
+    {
+      "claim": "No class action had been identified as of December 24, 2026",
+      "url": "https://openclassactions.com/news/data-breaches/vagaro-data-breach-2026.php",
+      "excerpt": "No class action over the Vagaro incident had been identified in the sources reviewed as of December 24, 2026.",
+      "status": "unknown"
+    },
+    {
+      "claim": "The FTC says to contact a company using a phone number or website you know is real",
+      "url": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams",
+      "excerpt": "contact the company using a phone number or website you know is real",
+      "status": "confirmed"
+    }
+  ],
+  "hero": "vagaro-breach-password-decryption-key-what-to-do.jpg"
+}
