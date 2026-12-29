@@ -1,4 +1,5 @@
 {
+"apple-legacy-contact-google-inactive-account-manager-setup": {"cat":"how-to","a":"Who gets your","b":"photos later?","note":"Apple Legacy Contact and Google's inactive account plan","show":"L apple,google; I users"},
 "remove-address-phone-google-people-search-sites-data-brokers": {"cat":"privacy-vpn","a":"Your address","b":"is for sale.","note":"Google, opt-outs and California's DROP can take it down","show":"L google; I home; S REMOVE"},
 "north-korea-facestealer-fake-video-calls-ai-chatbots": {"cat":"ai","a":"Fake video call?","b":"AI-aided hack.","note":"FBI says FaceStealer took over $400 million in crypto","show":"L zoom; I bot; S FAKE CALL"},
 "western-union-fraud-refund-deadline-december-31-fake-fee-calls": {"cat":"scams-safety","a":"Scam victims:","b":"file by Dec 31.","note":"Filing is free. Fee requests are fraud, the DOJ says","show":"L westernunion; I dollar"},
