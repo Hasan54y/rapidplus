@@ -1,4 +1,5 @@
 {
+"ftc-fake-charity-crowdfunding-pages-how-to-check": {"cat":"scams-safety","a":"That charity page","b":"may be fake.","note":"FTC: scammers copy real charities on crowdfunding sites","show":"L gofundme,kickstarter; I gift; S CHECK FIRST"},
 "apple-legacy-contact-google-inactive-account-manager-setup": {"cat":"how-to","a":"Who gets your","b":"photos later?","note":"Apple Legacy Contact and Google's inactive account plan","show":"L apple,google; I users"},
 "remove-address-phone-google-people-search-sites-data-brokers": {"cat":"privacy-vpn","a":"Your address","b":"is for sale.","note":"Google, opt-outs and California's DROP can take it down","show":"L google; I home; S REMOVE"},
 "north-korea-facestealer-fake-video-calls-ai-chatbots": {"cat":"ai","a":"Fake video call?","b":"AI-aided hack.","note":"FBI says FaceStealer took over $400 million in crypto","show":"L zoom; I bot; S FAKE CALL"},
