@@ -538,6 +538,13 @@ for (const [, s] of usedCats) {
 }
 if (!sm.includes(`${SITE}/blog/editorial-standards`)) sm = sm.replace(`  <url><loc>${SITE}/blog/about</loc>`, () => `  <url><loc>${SITE}/blog/editorial-standards</loc><lastmod>2026-12-25</lastmod><priority>0.4</priority></url>\n  <url><loc>${SITE}/blog/about</loc>`);
 if (!sm.includes(`${SITE}/blog/advertise`)) sm = sm.replace(`  <url><loc>${SITE}/blog/about</loc>`, () => `  <url><loc>${SITE}/blog/advertise</loc><lastmod>${today}</lastmod><priority>0.4</priority></url>\n  <url><loc>${SITE}/blog/about</loc>`);
+// the blog home and the category pages change whenever a new article is published: say so in the sitemap
+{
+  const newest = new Date(Math.max(0, ...posts.map(p => p.ms))).toISOString().slice(0, 10);
+  const esc = SITE.replace(/[.+]/g, '\\$&');
+  sm = sm.replace(new RegExp(`(<loc>${esc}/blog/(?:category/[a-z0-9-]+)?</loc><lastmod>)[0-9-]+`, 'g'), `$1${newest}`);
+  sm = sm.replace(new RegExp(`(<loc>${esc}/blog/category/[a-z0-9-]+</loc><lastmod>)[0-9-]+`, 'g'), `$1${newest}`);
+}
 fs.writeFileSync(smPath, crlf ? sm.split('\n').join('\r\n') : sm);
 
 console.log(`${posts.length} articles, ${usedCats.length} categories; home, category pages, search page, feed and search index written (${Math.round(fs.statSync(path.join(dir, 'search.json')).size / 1024)} KB index)`);
