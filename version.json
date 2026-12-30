@@ -5,8 +5,8 @@
   "url": "https://rapidplusbrowser.online/download",
   "minVersionCode": 0,
   "desktop": {
-    "version": "1.10.5",
+    "version": "1.10.6",
     "url": "https://rapidplusbrowser.online/download-windows",
-    "notes": "A new look for the top of the window: the selected tab joins the toolbar, like in Chrome, and the other tabs are flat. The downloads button appears after your first download. Your profiles, tabs, bookmarks and passwords stay as they are."
+    "notes": "Tabs no longer shift or change size when you move the mouse over them, and all tabs now have the same width, like in Chrome. Your profiles, tabs, bookmarks and passwords stay as they are."
   }
 }
