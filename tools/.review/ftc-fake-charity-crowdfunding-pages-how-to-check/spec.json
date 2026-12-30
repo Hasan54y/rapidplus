@@ -1,0 +1,129 @@
+{
+  "slug": "ftc-fake-charity-crowdfunding-pages-how-to-check",
+  "title": "FTC Warns of Fake Charity Pages on Crowdfunding Sites: How to Check Before You Give",
+  "seoTitle": "FTC Warns of Fake Charity Crowdfunding Pages",
+  "dek": "A charity's name on a GoFundMe or Kickstarter page does not mean the charity gets the money. Seven checks to run before a year-end gift, and what to do if you already gave.",
+  "description": "The FTC says scammers pose as real charities on crowdfunding sites. How to check who gets your donation, spot a copied page and report it.",
+  "category": "Scams & Safety",
+  "type": "scam-report",
+  "date": "2026-12-29",
+  "heroAlt": "That charity page may be fake. FTC: scammers copy real charities on crowdfunding sites. With the Gofundme, Kickstarter logos.",
+  "body": "body.html",
+  "evidence": [
+    {
+      "claim": "FTC says scammers pretend to be real charities on crowdfunding sites",
+      "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/scammers-impersonate-real-charities-crowdfunding-sites",
+      "excerpt": "Scammers know that and pretend to be real charities on crowdfunding sites",
+      "status": "confirmed"
+    },
+    {
+      "claim": "The alert names GoFundMe, Kickstarter and Indiegogo as examples of platforms",
+      "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/scammers-impersonate-real-charities-crowdfunding-sites",
+      "excerpt": "crowdfunding campaigns hosted on platforms like GoFundMe, Kickstarter, and Indiegogo",
+      "status": "confirmed"
+    },
+    {
+      "claim": "Money raised on a crowdfunding page goes to the organizer, who controls it",
+      "url": "https://consumer.ftc.gov/articles/donating-through-crowdfunding-and-fundraising-platforms",
+      "excerpt": "The campaign organizer controls how the money is spent",
+      "status": "confirmed"
+    },
+    {
+      "claim": "Donations to individuals are not tax deductible",
+      "url": "https://consumer.ftc.gov/articles/donating-through-crowdfunding-and-fundraising-platforms",
+      "excerpt": "Donations to individuals are not tax deductible",
+      "status": "confirmed"
+    },
+    {
+      "claim": "FTC suggests a reverse image search of campaign photos",
+      "url": "https://consumer.ftc.gov/articles/donating-through-crowdfunding-and-fundraising-platforms",
+      "excerpt": "Do a reverse image search of photos used on the crowdfunding campaign page",
+      "status": "confirmed"
+    },
+    {
+      "claim": "FTC says scammers often use stolen photos and copied stories",
+      "url": "https://consumer.ftc.gov/articles/donating-through-crowdfunding-and-fundraising-platforms",
+      "excerpt": "Scammers often use stolen photos and copy and paste other people",
+      "status": "confirmed"
+    },
+    {
+      "claim": "FTC suggests giving through the charity's own website instead of a crowdfunding page",
+      "url": "https://consumer.ftc.gov/articles/donating-through-crowdfunding-and-fundraising-platforms",
+      "excerpt": "consider donating to your charity of choice through its website, instead of through a crowdfunding page",
+      "status": "confirmed"
+    },
+    {
+      "claim": "Report a crowdfunding scam to the platform first, then the FTC and state attorney general",
+      "url": "https://consumer.ftc.gov/articles/donating-through-crowdfunding-and-fundraising-platforms",
+      "excerpt": "If you spot a crowdfunding scam, first report it to the crowdfunding platform",
+      "status": "confirmed"
+    },
+    {
+      "claim": "Payment only by crypto, wire, payment app or gift card is likely a scam",
+      "url": "https://consumer.ftc.gov/articles/giving-charity",
+      "excerpt": "If a charity says the only way to pay is with cryptocurrency, wiring money through Western Union or MoneyGram, a payment app, or a gift card",
+      "status": "confirmed"
+    },
+    {
+      "claim": "FTC calls credit card or check the safest way to donate",
+      "url": "https://consumer.ftc.gov/articles/giving-charity",
+      "excerpt": "Donate by credit card or check",
+      "status": "confirmed"
+    },
+    {
+      "claim": "Most states require charities and fundraisers to register",
+      "url": "https://consumer.ftc.gov/articles/giving-charity",
+      "excerpt": "Most states require charities and their fundraisers to register with the state regulator",
+      "status": "confirmed"
+    },
+    {
+      "claim": "Look-alike charity websites use slightly different URLs",
+      "url": "https://consumer.ftc.gov/articles/giving-charity",
+      "excerpt": "These fraudulent websites may have URLs that are slightly different from well-known charities",
+      "status": "confirmed"
+    },
+    {
+      "claim": "IRS tool checks eligibility for tax-deductible contributions",
+      "url": "https://www.irs.gov/charities-non-profits/tax-exempt-organization-search",
+      "excerpt": "Check an organization's eligibility to receive tax-deductible charitable contributions",
+      "status": "confirmed"
+    },
+    {
+      "claim": "GoFundMe says its only fee is 2.9% plus 30 cents per donation",
+      "url": "https://www.gofundme.com/c/safety",
+      "excerpt": "The only fee on GoFundMe is a standard transaction fee of 2.9% + $0.30 per donation",
+      "status": "claimed"
+    },
+    {
+      "claim": "GoFundMe says anyone can report a fundraiser",
+      "url": "https://www.gofundme.com/c/safety",
+      "excerpt": "allowing anyone to report a fundraiser at any time",
+      "status": "claimed"
+    },
+    {
+      "claim": "GoFundMe describes a money-back donor guarantee",
+      "url": "https://www.gofundme.com/c/safety",
+      "excerpt": "our money-back donor protection guarantee",
+      "status": "claimed"
+    },
+    {
+      "claim": "The Week, citing WSJ and FTC, reports 3.5 billion dollars in impostor losses in 2025",
+      "url": "https://theweek.com/personal-finance/charity-scams-what-to-watch-out-for-and-how-to-give-safely",
+      "excerpt": "accounted for $3.5 billion in reported consumer losses in 2025, up nearly three times since 2020",
+      "status": "claimed"
+    },
+    {
+      "claim": "The Week lists refusal to give an EIN or address as a red flag",
+      "url": "https://theweek.com/personal-finance/charity-scams-what-to-watch-out-for-and-how-to-give-safely",
+      "excerpt": "Refusal to provide information like a direct contact number, physical address or employer identification number",
+      "status": "confirmed"
+    },
+    {
+      "claim": "The FTC alert gives no count of fake pages or losses from them",
+      "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/scammers-impersonate-real-charities-crowdfunding-sites",
+      "excerpt": "all to trick you into giving your money to them, instead of an actual charity",
+      "status": "unknown"
+    }
+  ],
+  "hero": "ftc-fake-charity-crowdfunding-pages-how-to-check.jpg"
+}

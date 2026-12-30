@@ -1,0 +1,163 @@
+{
+  "slug": "ftc-fake-charity-crowdfunding-pages-how-to-check",
+  "decision": "REVIEW",
+  "score": 93,
+  "scoreParts": {
+    "sources": 17.5,
+    "accuracy": 25,
+    "originality": 20,
+    "usefulness": 15,
+    "seo": 10,
+    "writing": 5
+  },
+  "type": "scam-report",
+  "scoreNote": "deterministic checks only; the score can hold an article back but never lifts a failed or review check",
+  "date": "2026-12-29",
+  "checks": [
+    {
+      "id": "date",
+      "level": "ok",
+      "msg": "publication date is today"
+    },
+    {
+      "id": "sources-independent",
+      "level": "ok",
+      "msg": "4 different source sites opened"
+    },
+    {
+      "id": "numbers",
+      "level": "ok",
+      "msg": "3 of 3 figures found in the cited pages"
+    },
+    {
+      "id": "quotes",
+      "level": "ok",
+      "msg": "no direct quotations"
+    },
+    {
+      "id": "duplicate-text",
+      "level": "ok",
+      "msg": "closest article seasonal-holiday-job-scams-ftc-warning (1% shared wording)"
+    },
+    {
+      "id": "duplicate-title",
+      "level": "ok",
+      "msg": "headline is distinct"
+    },
+    {
+      "id": "risk",
+      "level": "review",
+      "msg": "a person must approve: legal dispute, fine or criminal allegation",
+      "risks": [
+        {
+          "id": "legal",
+          "why": "legal dispute, fine or criminal allegation",
+          "hit": "attorney general"
+        }
+      ]
+    },
+    {
+      "id": "source-tier",
+      "level": "ok",
+      "msg": "4 primary, 0 established, 2 other source(s); 2 independent publisher(s)"
+    },
+    {
+      "id": "source-tier3",
+      "level": "warn",
+      "msg": "Tier 3 source(s) used as support: gofundme.com, theweek.com; make sure no critical fact rests only on them"
+    },
+    {
+      "id": "source-date-label",
+      "level": "warn",
+      "msg": "consumer.ftc.gov: the page says 2026-12-09 but the Sources list says 2026-12-28"
+    },
+    {
+      "id": "source-stale",
+      "level": "review",
+      "msg": "the newest dated source is 14 days old; this looks like old news"
+    },
+    {
+      "id": "copy-source",
+      "level": "ok",
+      "msg": "closest cited page shares 2% of the wording"
+    },
+    {
+      "id": "ledger-found",
+      "level": "ok",
+      "msg": "19 of 19 evidence entries found word for word on the cited pages"
+    },
+    {
+      "id": "ledger",
+      "level": "ok",
+      "msg": "19 of 19 evidence entries found word for word on the cited pages"
+    },
+    {
+      "id": "value",
+      "level": "ok",
+      "msg": "adds: action steps, comparison table, what to do next, context or analysis"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/scammers-impersonate-real-charities-crowdfunding-sites",
+      "host": "consumer.ftc.gov",
+      "tier": 1,
+      "network": "ftc.gov",
+      "status": 200,
+      "state": "open",
+      "published": "2026-12-09"
+    },
+    {
+      "url": "https://consumer.ftc.gov/articles/donating-through-crowdfunding-and-fundraising-platforms",
+      "host": "consumer.ftc.gov",
+      "tier": 1,
+      "network": "ftc.gov",
+      "status": 200,
+      "state": "open",
+      "published": "2021-05-05"
+    },
+    {
+      "url": "https://consumer.ftc.gov/articles/giving-charity",
+      "host": "consumer.ftc.gov",
+      "tier": 1,
+      "network": "ftc.gov",
+      "status": 200,
+      "state": "open",
+      "published": "2021-05-05"
+    },
+    {
+      "url": "https://www.irs.gov/charities-non-profits/tax-exempt-organization-search",
+      "host": "irs.gov",
+      "tier": 1,
+      "network": "irs.gov",
+      "status": 200,
+      "state": "open",
+      "published": null
+    },
+    {
+      "url": "https://www.gofundme.com/c/safety",
+      "host": "gofundme.com",
+      "tier": 3,
+      "network": "gofundme.com",
+      "status": 200,
+      "state": "open",
+      "published": "2021-03-19"
+    },
+    {
+      "url": "https://theweek.com/personal-finance/charity-scams-what-to-watch-out-for-and-how-to-give-safely",
+      "host": "theweek.com",
+      "tier": 3,
+      "network": "theweek.com",
+      "status": 200,
+      "state": "open",
+      "published": "2026-12-15"
+    }
+  ],
+  "risks": [
+    {
+      "id": "legal",
+      "why": "legal dispute, fine or criminal allegation",
+      "hit": "attorney general"
+    }
+  ]
+}
