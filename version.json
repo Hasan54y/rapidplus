@@ -5,8 +5,8 @@
   "url": "https://rapidplusbrowser.online/download",
   "minVersionCode": 0,
   "desktop": {
-    "version": "1.10.4",
+    "version": "1.10.5",
     "url": "https://rapidplusbrowser.online/download-windows",
-    "notes": "A new button at the start of the tab row lists all your open tabs, with a search box. The timer's \"Time is up\" button is easy to read again in the light and the dark theme. Your profiles, tabs, bookmarks and passwords stay as they are."
+    "notes": "A new look for the top of the window: the selected tab joins the toolbar, like in Chrome, and the other tabs are flat. The downloads button appears after your first download. Your profiles, tabs, bookmarks and passwords stay as they are."
   }
 }
