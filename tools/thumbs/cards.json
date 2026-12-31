@@ -1,4 +1,5 @@
 {
+"coinbase-87-million-christmas-hack-solana-deposit-bug": {"cat":"hacks-breaches","a":"Coinbase lost","b":"$87.5 million.","note":"Fake Solana deposits on Christmas Day, Coinbase says","show":"L coinbase,solana; S CORPORATE FUNDS"},
 "apple-account-age-check-california-new-accounts": {"cat":"phones-gadgets","a":"New Apple Account?","b":"Prove you’re 18.","note":"New California accounts must confirm age for 18+ apps","show":"L apple; PH ios|Age Confirmation|California account|Confirm"},
 "snapchat-settlement-teen-time-limits-night-mode-states": {"cat":"tech-news","a":"Snapchat teens","b":"get time limits.","note":"90 minutes a day and no access from midnight to 6 a.m.","show":"L snapchat; I clock; S SETTLEMENT"},
 "playstation-privacy-policy-ai-training-no-opt-out-what-to-do": {"cat":"ai","a":"PlayStation data","b":"can train AI.","note":"Sony policy allows it. No AI opt-out is listed","show":"L playstation,sony; S NO AI OPT-OUT"},
