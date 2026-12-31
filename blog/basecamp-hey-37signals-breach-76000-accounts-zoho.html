@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Basecamp, HEY Breach: 76,000 Accounts Exposed | Rapid+ Blog</title>
+<meta name="description" content="37signals says a public key exposed account and billing details for 76,000 Basecamp, HEY and Fizzy accounts. What was taken and what to do.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://rapidplusbrowser.online/blog/basecamp-hey-37signals-breach-76000-accounts-zoho">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Rapid+ Blog">
+<meta property="og:title" content="Basecamp, HEY Breach: 76,000 Accounts Exposed | Rapid+ Blog"><meta property="og:description" content="37signals says a public key exposed account and billing details for 76,000 Basecamp, HEY and Fizzy accounts. What was taken and what to do.">
+<meta property="og:url" content="https://rapidplusbrowser.online/blog/basecamp-hey-37signals-breach-76000-accounts-zoho"><meta property="og:image" content="https://rapidplusbrowser.online/assets/blog/basecamp-hey-37signals-breach-76000-accounts-zoho.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="76,000 accounts exposed. A key left in public code, 37signals says. Zoho hit too. With the Basecamp, Hey, Zoho logos."><meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-31"><meta property="article:modified_time" content="2026-12-31"><meta property="article:section" content="Hacks &amp; Breaches">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Basecamp, HEY Breach: 76,000 Accounts Exposed | Rapid+ Blog"><meta name="twitter:description" content="37signals says a public key exposed account and billing details for 76,000 Basecamp, HEY and Fizzy accounts. What was taken and what to do."><meta name="twitter:image" content="https://rapidplusbrowser.online/assets/blog/basecamp-hey-37signals-breach-76000-accounts-zoho.jpg">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Basecamp and HEY Breach: 37signals Says Leaked Key Exposed 76,000 Accounts","description":"37signals says a public key exposed account and billing details for 76,000 Basecamp, HEY and Fizzy accounts. What was taken and what to do.","image":"https://rapidplusbrowser.online/assets/blog/basecamp-hey-37signals-breach-76000-accounts-zoho.jpg","datePublished":"2026-12-31","dateModified":"2026-12-31","author":{"@type":"Organization","name":"Rapid+ Team","url":"https://rapidplusbrowser.online/","logo":{"@type":"ImageObject","url":"https://rapidplusbrowser.online/assets/logo.png"}},"publisher":{"@type":"Organization","name":"HM Dev Studio","url":"https://rapidplusbrowser.online/","logo":{"@type":"ImageObject","url":"https://rapidplusbrowser.online/assets/logo.png"}},"mainEntityOfPage":{"0":"h","1":"t","2":"t","3":"p","4":"s","5":":","6":"/","7":"/","8":"r","9":"a","10":"p","11":"i","12":"d","13":"p","14":"l","15":"u","16":"s","17":"b","18":"r","19":"o","20":"w","21":"s","22":"e","23":"r","24":".","25":"o","26":"n","27":"l","28":"i","29":"n","30":"e","31":"/","32":"b","33":"l","34":"o","35":"g","36":"/","37":"b","38":"i","39":"n","40":"a","41":"n","42":"c","43":"e","44":"-","45":"h","46":"a","47":"c","48":"k","@id":"https://rapidplusbrowser.online/blog/basecamp-hey-37signals-breach-76000-accounts-zoho"},"wordCount":1666,"articleSection":"Hacks & Breaches"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rapidplusbrowser.online/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://rapidplusbrowser.online/blog/"},{"@type":"ListItem","position":3,"name":"Basecamp and HEY Breach: 37signals Says Leaked Key Exposed 76,000 Accounts","item":"https://rapidplusbrowser.online/blog/basecamp-hey-37signals-breach-76000-accounts-zoho"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&display=swap">
+<link rel="alternate" type="application/rss+xml" title="Rapid+ Blog" href="/blog/feed.xml">
+<link rel="stylesheet" href="/style.css?v=92b9d978">
+<link rel="stylesheet" href="/blog.css?v=a9d1e60e">
+</head>
+<body>
+<header class="bnav" id="bnav"><div class="wrap">
+  <a class="bbrand" href="/blog/" aria-label="Rapid+ Blog"><span class="blg" aria-hidden="true"><span class="blg-k"><i>R</i><i>A</i><i>P</i><i>I</i><i>D</i><b>+</b></span><span class="blg-w">Bl<img src="/assets/logo.png" alt="">g</span></span></a>
+  <nav class="bnav-cats" aria-label="Categories"><a href="/blog/">All</a><a href="/blog/category/tech-news" style="--cc:#ff7a45">Tech News</a><a href="/blog/category/ai" style="--cc:#d36bd6">AI</a><a href="/blog/category/hacks-breaches" style="--cc:#f0384a">Hacks & Breaches</a><a href="/blog/category/scams-safety" style="--cc:#ffb612">Scams & Safety</a><a href="/blog/category/privacy-vpn" style="--cc:#46c28e">Privacy & VPN</a><a href="/blog/category/phones-gadgets" style="--cc:#f4829a">Phones & Gadgets</a><a href="/blog/category/how-to" style="--cc:#4aa3df">How-To</a></nav>
+  <div class="bnav-r">
+<button type="button" class="bicon bnotify" id="bnotify" aria-label="Get an alert for new articles" title="Get an alert for new articles" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
+    <a class="bicon" id="bsearch" href="/blog/search" aria-label="Search articles" title="Search (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></a>
+    <a class="btn primary sm bnav-dl" href="/download">Download</a>
+    <button type="button" class="bicon bburger" id="bburger" aria-label="Menu" aria-expanded="false" aria-controls="bmenu"><svg class="ib-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ib-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+</div>
+<nav class="bmenu" id="bmenu" aria-label="Menu">
+  <div class="bmenu-in">
+    <form class="bm-search" action="/blog/search" method="get" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input type="search" name="q" placeholder="Search articles" aria-label="Search articles" autocomplete="off"></form>
+    <p class="bmenu-h">Topics</p>
+    <ul class="bm-list">
+      <li><a href="/blog/" style="--cc:#fff"><span class="bm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></span>All articles<i>188</i></a></li>
+      <li><a href="/blog/category/tech-news" style="--cc:#ff7a45"><span class="bm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg></span>Tech News<i>29</i></a></li><li><a href="/blog/category/ai" style="--cc:#d36bd6"><span class="bm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg></span>AI<i>21</i></a></li><li><a href="/blog/category/hacks-breaches" style="--cc:#f0384a"><span class="bm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/><path d="M12 8v5M12 16v.5"/></svg></span>Hacks & Breaches<i>43</i></a></li><li><a href="/blog/category/scams-safety" style="--cc:#ffb612"><span class="bm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2.5 20h19L12 3z"/><path d="M12 10v5M12 17.5v.5"/></svg></span>Scams & Safety<i>26</i></a></li><li><a href="/blog/category/privacy-vpn" style="--cc:#46c28e"><span class="bm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Privacy & VPN<i>24</i></a></li><li><a href="/blog/category/phones-gadgets" style="--cc:#f4829a"><span class="bm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>Phones & Gadgets<i>20</i></a></li><li><a href="/blog/category/how-to" style="--cc:#4aa3df"><span class="bm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span>How-To<i>25</i></a></li>
+    </ul>
+    <p class="bmenu-h">Rapid+ Blog</p>
+    <div class="bm-links"><a href="/blog/about">About</a><a href="/blog/editorial-standards">Editorial standards</a><a href="/blog/contact">Contact</a><a href="/blog/advertise">Advertise</a></div>
+    <div class="bm-gets"><a class="m-get and" href="/download-android"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2 18.5C2.3 13.2 6.7 9 12 9s9.7 4.2 10 9.5zM7.5 13.3a1.2 1.2 0 1 0 0 2.4a1.2 1.2 0 1 0 0-2.4zm9 0a1.2 1.2 0 1 0 0 2.4a1.2 1.2 0 1 0 0-2.4z"/><path d="M6.4 6l2.4 4.2M17.6 6l-2.4 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg><span><small>Get it for</small>Android</span></a><a class="m-get win" href="/download-windows"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8.4v8.4H3zM12.6 3H21v8.4h-8.4zM3 12.6h8.4V21H3zM12.6 12.6H21V21h-8.4z"/></svg><span><small>Get it for</small>Windows</span></a></div>
+    <div class="bm-foot"><a href="https://www.facebook.com/rapidplusbrowser" target="_blank" rel="noopener">Facebook</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+  </div>
+</nav></header>
+<main>
+<article>
+<header class="post-head">
+  <div class="crumbs"><a href="/blog/">Rapid+ Blog</a> / <a href="/blog/category/hacks-breaches">Hacks &amp; Breaches</a></div>
+  <a class="chip" href="/blog/category/hacks-breaches">Hacks &amp; Breaches</a>
+  <h1>Basecamp and HEY Breach: 37signals Says Leaked Key Exposed 76,000 Accounts</h1>
+  <p class="dek">A key left in public code for over a year let someone read names, plans and some billing details. Zoho disclosed its own breach the same day. Both warn of fake invoices.</p>
+  <div class="byline"><i class="crew" aria-hidden="true"><i></i><i></i><i></i></i><div><span><b>Rapid+ Team</b><br>31 Dec 2026 · 8 min read</span></div></div>
+</header>
+<figure class="post-hero"><img src="/assets/blog/basecamp-hey-37signals-breach-76000-accounts-zoho.jpg" width="1200" height="630" alt="76,000 accounts exposed. A key left in public code, 37signals says. Zoho hit too. With the Basecamp, Hey, Zoho logos." fetchpriority="high"></figure>
+<div class="post-layout">
+  <nav class="post-toc" aria-label="On this page"><h4>On this page</h4><a href="#what-happened-at-37signals">What happened at 37signals</a><a href="#what-was-exposed">What was exposed in the 37signals breach</a><a href="#zoho-breach">Zoho disclosed a separate breach the same day</a><a href="#side-by-side">The two breaches side by side</a><a href="#who-is-affected">How to tell if your account is affected</a><a href="#why-it-matters">Why billing data is what scammers want</a><a href="#what-to-do">What to do now</a><a href="#what-we-dont-know">What we still do not know</a><a href="#sources">Sources</a></nav>
+  <div class="prose">
+<div class="note"><b>Written on 31 December 2026.</b> This rests on the breach notices 37signals and Zoho posted on their own websites on December 30, and on reports by 9to5Mac and The Next Web. We opened all four. The Zoho page blocked some of our checks with an access error, so its details were confirmed against a full copy of the page we loaded directly. 37signals has not said who used its key or where the code was published, and Zoho has not said how many customers are affected or when the break-in happened. Neither company has published a list of affected accounts.</div>
+
+<p class="lede">37signals, the company behind Basecamp and the HEY email service, says someone used an internal key it had left in public code to read the account and billing details of about 76,000 accounts on December 30. On the same day Zoho disclosed a separate breach of its customer records, and both companies say the main risk now is a fake bill or renewal notice that quotes your real account details.</p>
+
+<h2 id="what-happened-at-37signals">What happened at 37signals</h2>
+<p>According to the company's notice, "On December 30, someone used one of our internal keys to read the details of about 76,000 accounts across Basecamp, HEY, Fizzy, and our older products." The company says it had published that key in public code by mistake and calls it "our fault."</p>
+<p>A key like this is a password for software: whoever holds it can get into the system it belongs to, in this case the billing system. 37signals says it shut the key off the same day, replaced it, and limited where keys to its billing system can be used from. It is notifying data protection authorities.</p>
+<p>The weak spot is time. The notice says the key "had been public for over a year," while the company's logs go back only about a month. Those logs show nobody outside 37signals using the key before December 30, but 37signals says it cannot check further back, so it cannot rule out earlier use. The Next Web notes that 37signals has not said where the code was, or who used the key.</p>
+
+<h2 id="what-was-exposed">What was exposed in the 37signals breach</h2>
+<p>37signals splits the data into two groups.</p>
+<ul>
+<li><b>Every affected account:</b> the owner's name and email address, the account's name and plan, and the date it was opened.</li>
+<li><b>Some accounts:</b> the renewal date, invoice dates and amounts, when the account was last used and how much storage it used, the billing address, the card's brand, last four digits and expiration date, the extra email address invoices go to, custom invoice notes, and a short internal note the 37signals team kept on the account.</li>
+</ul>
+<p>The company says the card details are "not enough to charge the card," and that the intruder did not get passwords, full card numbers, or anything customers keep in the products, such as Basecamp projects or HEY mail. It also says it has found no changes to customer accounts. Those are the company's own findings, and no outside investigator has published anything yet.</p>
+
+<!--adx--><aside class="adx adx-inline" aria-label="Advertisement"><div class="adx-top"><span>Ad</span><a href="/blog/advertise">Advertise here</a></div><a class="hx hx-inline" href="https://play.google.com/store/apps/details?id=com.hmdevstudio.memento&amp;referrer=utm_source%3Drapidplusbrowser.online%26utm_medium%3Dblog-ad%26utm_campaign%3Darticle-mid" target="_blank" rel="noopener" data-ad="memento-article-mid" style="--b1:#03140a;--b2:#0a3a1c;--ac:#1fe05a;--ink:#04130a">
+  <span class="hx-fx" aria-hidden="true"><i class="hx-b1"></i><i class="hx-b2"></i><i class="hx-beam"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i></span>
+  <span class="hx-txt">
+    <span class="hx-brand"><img src="/assets/ads/memento-logo.png" width="40" height="40" alt=""><b>Memento</b></span>
+    <strong>More than a notepad. Your paperwork, remembered.</strong>
+    <span class="hx-p">Snap a receipt, warranty or ID. Memento fills in the details, finds it in seconds and reminds you before it is due.</span>
+    <span class="hx-chips"><i>Scan any document</i><i>Find it in seconds</i><i>Due-date reminders</i></span>
+    <span class="hx-cta"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M5 3.5v17l14-8.5L5 3.5z"/></svg>Get it on Google Play</span>
+  </span>
+  <span class="hx-art" aria-hidden="true"><span class="hx-glow"></span><span class="hx-ph hx-ph1"><img src="/assets/ads/memento-home.webp" width="360" height="780" alt="" loading="lazy"></span><span class="hx-toast hx-t1"><span class="hx-ti"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Receipt saved</b><small>Details filled in</small></span></span><span class="hx-toast hx-t2"><span class="hx-ti"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Warranty</b><small>22 months left</small></span></span><span class="hx-toast hx-t3"><span class="hx-ti"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><span><b>Reminder</b><small>Bill due on Friday</small></span></span><span class="hx-ring"></span></span>
+</a></aside><!--/adx-->
+<h2 id="zoho-breach">Zoho disclosed a separate breach the same day</h2>
+<p>Zoho, which The Next Web describes as another company that sells software to businesses, posted its own notice on December 30 and updated it on December 31. Zoho says two of its employees in the United States, both in customer-facing roles, fell for a social engineering attack and gave an attacker their Zoho logins. The attacker then copied Zoho's records of its customer interactions. Zoho says it has told US law enforcement.</p>
+<p>The Next Web, which reported both incidents, says neither company links the two. They are different kinds of failure: a key left in public code at 37signals, and staff tricked into handing over logins at Zoho. What they share is the type of data taken, which is who you are, what you pay for, and when you pay.</p>
+
+<h2 id="side-by-side">The two breaches side by side</h2>
+<div class="tablewrap"><table class="cmp" style="min-width:0">
+<thead><tr><th></th><th>37signals (Basecamp, HEY, Fizzy)</th><th>Zoho</th></tr></thead>
+<tbody>
+<tr><td>How it happened, per the company</td><td>An internal key published in public code by mistake</td><td>Two US employees tricked into giving up their logins</td></tr>
+<tr><td>When</td><td>Access seen on December 30; key public for over a year; earlier use cannot be ruled out</td><td>Not stated in the notice</td></tr>
+<tr><td>How many</td><td>About 76,000 accounts</td><td>Not stated</td></tr>
+<tr><td>What was taken</td><td>Names, emails, plans; for some, billing address, invoice amounts, renewal date, card brand and last four digits</td><td>Name, job title, email, phone, company and address; subscription, renewal, invoice, payment and contract details; sales and support history</td></tr>
+<tr><td>Not taken, per the company</td><td>Passwords, full card numbers, data kept in the products</td><td>Data stored in Zoho apps, card and bank account numbers, passwords, password hashes and tokens</td></tr>
+<tr><td>Contact</td><td>privacy@37signals.com</td><td>breach-notification@zohocorp.com, or the US toll-free number in its notice</td></tr>
+</tbody></table></div>
+<p>The notices also differ in one practical way. 37signals has not given a count of people, only accounts, and one account can have several users. Zoho has given no count at all.</p>
+
+<h2 id="who-is-affected">How to tell if your account is affected</h2>
+<p>37signals says it is emailing the owner of each affected account with a subject like "Your Basecamp account details were exposed," and that the email lists what was accessed for that account. The same text is on its notice page, so you can compare the email with the page instead of trusting the email alone. If you are not sure, the company says to write to privacy@37signals.com and it will check.</p>
+<p>Former HEY users are the gap. 37signals warns that if you had a HEY account that is now closed, its email may not reach you, because your old HEY address no longer works. Write to the same privacy address to ask.</p>
+<p>Zoho says it is also contacting affected customers directly through other channels. It says customers of ManageEngine and other Zoho Corp. brands are not affected, because they run on separate systems.</p>
+
+<h2 id="why-it-matters">Why billing data is what scammers want</h2>
+<p>A stolen email address on its own brings generic spam. An email address plus your plan, your renewal date and the amount of your last invoice lets a scammer write a bill that looks exactly like the real one. 37signals warns that someone could use the details "to write a convincing message about your account or your bill." Zoho gives a concrete example: "a fake email or call may mention your real invoice or renewal date and ask you to make a payment." Zoho adds that attackers could also pose as a supplier or a colleague.</p>
+<p>The person who receives a fake bill is often not the person who uses the product. That is why Zoho asks customers to share its notice with their finance team and the people who manage their Zoho account.</p>
+<p>We covered the same pattern this month when <a href="/blog/yotpo-breach-barnes-noble-ledger-order-phishing">a breach at Yotpo exposed shoppers' order details</a>: the leak is rarely used directly, it is used to make the next phishing message believable.</p>
+
+<h2 id="what-to-do">What to do now</h2>
+<ol>
+<li><b>Check the email against the notice page.</b> If a breach email from 37signals arrives, open 37signals.com/notice/2026-12-30 in your browser yourself and compare. Do not click links in the email to get there.</li>
+<li><b>Ask if you are unsure.</b> Basecamp, HEY and Fizzy users, and anyone who closed a HEY account, can write to privacy@37signals.com. Zoho customers can write to breach-notification@zohocorp.com.</li>
+<li><b>Treat any change in payment details as a scam until proven otherwise.</b> Zoho says to ignore any message or call asking you to pay into a different bank account or use another payment method. Pay renewals only from inside your account's own billing page.</li>
+<li><b>Know what these companies will not ask for.</b> 37signals says it will never ask for your password or card number by email. Zoho says it will never ask for your password, one-time code or backup code by call or email, never ask you to approve a sign-in you did not start, and never ask for payment into a personal account, by gift card or in cryptocurrency.</li>
+<li><b>Hang up on calls that seem to come from Zoho's breach line.</b> Zoho says the US toll-free number listed in its notice only receives calls. A call that appears to come from that number is not from Zoho. If you need to reach Zoho by phone, dial the number from the notice page yourself.</li>
+<li><b>Tell your finance team.</b> Forward both notices to whoever pays your software bills, and agree that no invoice gets paid from an emailed link this month.</li>
+</ol>
+<p>Neither company asks customers to change their passwords, and 37signals says you do not need to change anything in your account. If you reuse your Basecamp or Zoho password elsewhere, changing it is still sensible, and our guide shows <a href="/blog/check-if-your-email-or-password-was-leaked">how to check whether your email or password has turned up in a breach</a>.</p>
+
+<h2 id="what-we-dont-know">What we still do not know</h2>
+<ul>
+<li>Who used the 37signals key, and where the public code with the key was. The company has not said.</li>
+<li>Whether the key was used before December 30. 37signals says its logs cannot answer that.</li>
+<li>How many Zoho customers are affected, and when the attack on Zoho's staff took place. Zoho's notice gives neither.</li>
+<li>Whether either set of data has been posted or sold. Neither notice mentions a ransom demand or a leak, and we found no claim from any group.</li>
+</ul>
+<p>Zoho says it will update its post with further details, and 37signals has said it is notifying data protection authorities. More may come out of those filings in the coming weeks. Until then, the safest assumption for any Basecamp, HEY, Fizzy or Zoho customer is that a scammer may know your plan and your billing date.</p>
+
+<!--adx--><aside class="adx adx-banner" aria-label="Advertisement"><div class="adx-top"><span>Ad</span><a href="/blog/advertise">Advertise here</a></div><a class="hx hx-banner hx-hasvid" href="https://play.google.com/store/apps/details?id=com.rapidplus.browser&amp;referrer=utm_source%3Drapidplusbrowser.online%26utm_medium%3Dblog-ad%26utm_campaign%3Darticle-end" target="_blank" rel="noopener" data-ad="rapidplus-article-end" style="--b1:#140d0b;--b2:#6a1d17;--ac:#ff8a3c;--ink:#1f0c06">
+  <span class="hx-fx" aria-hidden="true"><i class="hx-b1"></i><i class="hx-b2"></i><i class="hx-beam"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i><i class="hx-spark"></i></span>
+  <span class="hx-txt">
+    <span class="hx-brand"><img src="/assets/logo.png" width="40" height="40" alt=""><b>Rapid+ Browser</b></span>
+    <strong>One browser, many logins.</strong>
+    <span class="hx-p">Keep work, personal and shopping accounts apart with separate profiles. Add your own proxy, block ads and turn on built-in extensions. Free.</span>
+    <span class="hx-chips"><i>Separate profiles</i><i>Your own proxy</i><i>Built-in extensions</i></span>
+    <span class="hx-cta"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M5 3.5v17l14-8.5L5 3.5z"/></svg>Get it on Google Play</span>
+  </span>
+  <span class="hx-art" aria-hidden="true"><span class="hx-glow"></span><span class="hx-ph hx-ph1"><video muted loop playsinline preload="none" poster="/assets/ads/rapidplus-poster.webp" data-src="/assets/ads/rapidplus-promo.mp4" width="432" height="936"></video></span><span class="hx-ph hx-ph2"><img src="/assets/ads/rapidplus-home.webp" width="360" height="780" alt="" loading="lazy"></span><span class="hx-ring"></span></span>
+</a></aside><!--/adx-->
+<h2 id="sources">Sources</h2>
+<ol class="sources">
+<li><a href="https://37signals.com/notice/2026-12-30" target="_blank" rel="noopener">37signals: Some of our customers' account details were exposed (December 30, 2026)</a></li>
+<li><a href="https://www.zoho.com/blog/general/security-notice.html" target="_blank" rel="noopener">Zoho: Security incident involving some customers' information: application data and logins unaffected (December 30, 2026)</a></li>
+<li><a href="https://9to5mac.com/2026/12/30/basecamp-and-hey-maker-discloses-data-breach-affecting-76000-accounts/" target="_blank" rel="noopener">9to5Mac: Basecamp and HEY maker discloses data breach affecting 76,000 accounts (December 30, 2026)</a></li>
+<li><a href="https://thenextweb.com/news/basecamp-data-breach-37signals-public-key" target="_blank" rel="noopener">The Next Web: Basecamp's maker left a key in public code, exposing 76,000 accounts (December 31, 2026)</a></li>
+</ol>
+<div class="post-end"><i class="crew" aria-hidden="true"><i></i><i></i><i></i></i><p><b>Written by the Rapid+ Team</b>. We build Rapid+ Browser for Android and Windows. Spotted a mistake or have a question? Email us at <a href="mailto:admin@rapidplusbrowser.online">admin@rapidplusbrowser.online</a>.</p></div>
+
+  </div>
+</div>
+</article>
+<section class="alt"><div class="wrap">
+  <h2 class="title">Keep reading</h2>
+  <div class="postgrid"><a class="postcard" href="/blog/california-ab-1709-judge-rejects-google-meta-tiktok-teen-feeds"><div class="thumb"><img src="/assets/blog/california-ab-1709-judge-rejects-google-meta-tiktok-teen-feeds.jpg" width="1200" height="630" alt="Teen feed limits start Jan. 1. Judge rejects Google, Meta and TikTok bid in California. With the Instagram, TikTok, YouTube logos." loading="lazy"></div><div class="txt"><span class="chip">Tech News</span><h3>Judge Rejects Google, Meta, TikTok Bid: California's Teen Feed Law Starts Jan. 1</h3><p>A federal judge in San Jose refused to pause AB 1709, so platforms must drop personalized feeds and autoplay for under-16 users. Google and Meta plan to appeal.</p><div class="postmeta"><span>31 Dec 2026</span><span class="dot">·</span><span>7 min read</span></div></div></a><a class="postcard" href="/blog/apple-account-age-check-california-new-accounts"><div class="thumb"><img src="/assets/blog/apple-account-age-check-california-new-accounts.jpg" width="1200" height="630" alt="New Apple Account? Prove you’re 18. New California accounts must confirm age for 18+ apps. With the Apple logo." loading="lazy"></div><div class="txt"><span class="chip">Phones &amp; Gadgets</span><h3>Apple Now Requires Age Confirmation for New California Accounts: What to Do</h3><p>Apple's December 29 support page sets rules for adults, teens and kids under 13. Here is how each confirmation method works, how California differs from Texas, and where to check your status.</p><div class="postmeta"><span>30 Dec 2026</span><span class="dot">·</span><span>9 min read</span></div></div></a><a class="postcard" href="/blog/coinbase-87-million-christmas-hack-solana-deposit-bug"><div class="thumb"><img src="/assets/blog/coinbase-87-million-christmas-hack-solana-deposit-bug.jpg" width="1200" height="630" alt="Coinbase lost $87.5 million. Fake Solana deposits on Christmas Day, Coinbase says. With the Coinbase, Solana logos." loading="lazy"></div><div class="txt"><span class="chip">Hacks &amp; Breaches</span><h3>Coinbase Says $87.5 Million Christmas Loss Came From a Solana Deposit Bug</h3><p>An attacker made Coinbase credit Solana deposits it never got, then withdrew the balance. The minute-by-minute timeline, where outside counts differ, and the scam calls to ignore.</p><div class="postmeta"><span>30 Dec 2026</span><span class="dot">·</span><span>7 min read</span></div></div></a></div>
+</div></section>
+</main>
+<footer class="bfoot">
+<div class="bf-art" aria-hidden="true"><i class="bf-ring"></i><i class="bf-ring two"></i><i class="bf-p r"></i><i class="bf-p b"></i><i class="bf-p y"></i><i class="bf-p y two"></i></div>
+<div class="wrap">
+  <a class="bbrand" href="/blog/" aria-label="Rapid+ Blog"><span class="blg" aria-hidden="true"><span class="blg-k"><i>R</i><i>A</i><i>P</i><i>I</i><i>D</i><b>+</b></span><span class="blg-w">Bl<img src="/assets/logo.png" alt="">g</span></span></a>
+  <i class="bf-hair" aria-hidden="true"></i>
+  <p class="bf-line">Clear stories. Real sources.</p>
+  <nav class="bf-topics" aria-label="Topics"><a href="/blog/category/tech-news">Tech News</a><a href="/blog/category/ai">AI</a><a href="/blog/category/hacks-breaches">Hacks & Breaches</a><a href="/blog/category/scams-safety">Scams & Safety</a><a href="/blog/category/privacy-vpn">Privacy & VPN</a><a href="/blog/category/phones-gadgets">Phones & Gadgets</a><a href="/blog/category/how-to">How-To</a><a href="/blog/">All articles</a></nav>
+  <nav class="bf-more" aria-label="More"><a href="/blog/about">About</a><a href="/blog/editorial-standards">Editorial standards</a><a href="/blog/contact">Contact</a><a href="/blog/advertise">Advertise</a><a href="/">Rapid+ Browser</a><a href="/download-android">Download for Android</a><a href="/download-windows">Download for Windows</a></nav>
+  <nav class="bf-more" aria-label="Legal"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/privacy#analytics" data-privacy-choice>Privacy choices</a><a href="mailto:admin@rapidplusbrowser.online">Email us</a></nav>
+  <div class="bf-end"><div class="bf-soc"><a href="https://www.facebook.com/profile.php?id=1542076678983498" target="_blank" rel="noopener">Blog on Facebook</a><a href="https://www.facebook.com/rapidplusbrowser" target="_blank" rel="noopener">Browser on Facebook</a><a href="https://www.facebook.com/share/g/1FB6wQ3y61/" target="_blank" rel="noopener">Community</a><a href="/blog/rss">RSS feed</a></div><p>© 2026 HM Dev Studio</p></div>
+</div></footer>
+<div class="dlbar"><img src="/assets/logo.png" alt=""><div><b>Rapid+ Browser</b>Free, always</div><a class="btn primary" href="/download">Get app</a></div>
+<script>
+if(/\.html$/.test(location.pathname)){var cp=location.pathname.replace(/index\.html$/,'').replace(/\.html$/,'')||'/';history.replaceState(null,'',cp+location.search+location.hash)}
+</script>
+<script src="/firebase-config.js?v=13587a92"></script>
+<script type="module" src="/analytics.js?v=6586f919"></script>
+<script type="module" src="/blog.js?v=447ab601"></script>
+<script type="module" src="/push.js?v=37ae4576"></script>
+</body></html>

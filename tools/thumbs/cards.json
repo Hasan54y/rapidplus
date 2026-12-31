@@ -1,4 +1,5 @@
 {
+"basecamp-hey-37signals-breach-76000-accounts-zoho": {"cat":"hacks-breaches","a":"76,000 accounts","b":"exposed.","note":"A key left in public code, 37signals says. Zoho hit too","show":"L basecamp,hey,zoho"},
 "california-ab-1709-judge-rejects-google-meta-tiktok-teen-feeds": {"cat":"tech-news","a":"Teen feed limits","b":"start Jan. 1.","note":"Judge rejects Google, Meta and TikTok bid in California","show":"L instagram,tiktok,youtube"},
 "coinbase-87-million-christmas-hack-solana-deposit-bug": {"cat":"hacks-breaches","a":"Coinbase lost","b":"$87.5 million.","note":"Fake Solana deposits on Christmas Day, Coinbase says","show":"L coinbase,solana; S CORPORATE FUNDS"},
 "apple-account-age-check-california-new-accounts": {"cat":"phones-gadgets","a":"New Apple Account?","b":"Prove you’re 18.","note":"New California accounts must confirm age for 18+ apps","show":"L apple; PH ios|Age Confirmation|California account|Confirm"},
