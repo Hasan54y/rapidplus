@@ -5,8 +5,8 @@
   "url": "https://rapidplusbrowser.online/download",
   "minVersionCode": 0,
   "desktop": {
-    "version": "1.10.6",
+    "version": "1.10.7",
     "url": "https://rapidplusbrowser.online/download-windows",
-    "notes": "Tabs no longer shift or change size when you move the mouse over them, and all tabs now have the same width, like in Chrome. Your profiles, tabs, bookmarks and passwords stay as they are."
+    "notes": "Fixed the profile picture in the toolbar: round icons no longer show stray spikes around them. Your profiles, tabs, bookmarks and passwords stay as they are."
   }
 }
