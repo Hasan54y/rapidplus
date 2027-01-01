@@ -92,7 +92,7 @@ const footer = `<footer class="bfoot">
   <nav class="bf-topics" aria-label="Topics">${usedCats.map(([l, s]) => `<a href="/blog/category/${s}">${l}</a>`).join('')}<a href="/blog/">All articles</a></nav>
   <nav class="bf-more" aria-label="More"><a href="/blog/about">About</a><a href="/blog/editorial-standards">Editorial standards</a><a href="/blog/contact">Contact</a><a href="/blog/advertise">Advertise</a><a href="/">Rapid+ Browser</a><a href="/download-android">Download for Android</a><a href="/download-windows">Download for Windows</a></nav>
   <nav class="bf-more" aria-label="Legal"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/privacy#analytics" data-privacy-choice>Privacy choices</a><a href="mailto:admin@rapidplusbrowser.online">Email us</a></nav>
-  <div class="bf-end"><div class="bf-soc"><a href="https://www.facebook.com/profile.php?id=1542076678983498" target="_blank" rel="noopener">Blog on Facebook</a><a href="https://www.facebook.com/rapidplusbrowser" target="_blank" rel="noopener">Browser on Facebook</a><a href="https://www.facebook.com/share/g/1FB6wQ3y61/" target="_blank" rel="noopener">Community</a><a href="/blog/rss">RSS feed</a></div><p>© 2026 HM Dev Studio</p></div>
+  <div class="bf-end"><div class="bf-soc"><a href="https://www.facebook.com/profile.php?id=1542076678983498" target="_blank" rel="noopener">Blog on Facebook</a><a href="https://www.facebook.com/rapidplusbrowser" target="_blank" rel="noopener">Browser on Facebook</a><a href="https://www.facebook.com/share/g/1FB6wQ3y61/" target="_blank" rel="noopener">Community</a><a href="/blog/rss">RSS feed</a></div><p>© 2027 HM Dev Studio</p></div>
 </div></footer>`;
 const DLBAR = '<div class="dlbar"><img src="/assets/logo.png" alt=""><div><b>Rapid+ Browser</b>Free, always</div><a class="btn primary" href="/download">Get app</a></div>';
 const SCRIPTS = `<script>
@@ -100,7 +100,8 @@ if(/\\.html$/.test(location.pathname)){var cp=location.pathname.replace(/index\\
 </script>
 <script src="/firebase-config.js"></script>
 <script type="module" src="/analytics.js"></script>
-<script type="module" src="/blog.js"></script>${PUSH_ON ? `
+<script type="module" src="/blog.js"></script>
+<script src="/newyear.js" defer></script>${PUSH_ON ? `
 <script type="module" src="/push.js"></script>` : ''}`;
 const OG_DEFAULT = '/assets/blog/og-default.jpg', OG_DEFAULT_ALT = 'Rapid+ Blog: clear stories, real sources';
 const RSS_LINK = '<link rel="alternate" type="application/rss+xml" title="Rapid+ Blog" href="/blog/feed.xml">';
@@ -445,6 +446,8 @@ for (const f of files) {
   // article alerts run on every blog page, not only the home and category pages
   if (PUSH_ON && !s.includes('src="/push.js"')) s = s.replace('<script type="module" src="/blog.js"></script>', () => '<script type="module" src="/blog.js"></script>\n<script type="module" src="/push.js"></script>');
   if (!PUSH_ON) s = s.replace('\n<script type="module" src="/push.js"></script>', '');
+  // temporary New Year page effect (newyear.js switches itself off on 8 Jan 2027)
+  if (!s.includes('/newyear.js')) s = s.replace('<script type="module" src="/blog.js"></script>', () => '<script type="module" src="/blog.js"></script>\n<script src="/newyear.js" defer></script>');
   const p = posts.find(x => f.endsWith(path.sep + x.slug + '.html'));
   if (!p) {
     // about, contact, rss and advertise: point each one at its own preview picture
